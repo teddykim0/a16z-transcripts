@@ -1,0 +1,198 @@
+# a16z Transcript Editor — Claude Code Instructions
+
+Read `critical/SESSION_CONTEXT.md` at the start of every session for full project context, goals, and history.
+
+## Interactive Editing Workflow
+
+The editor drops raw transcripts into the chat as uploads (or pastes them). There is no `raw/` folder.
+Copy each upload into `examples/raw/` (keep its original filename) before working on it:
+
+1. **Read** `critical/system-prompt.md` and `critical/style-guide.md`
+2. **Load calibration examples.** Use a hand-finalized pair from `examples/finished/` (with its raw in
+   `examples/raw/`) when one exists. Until then, use the house reference episode: raw
+   `examples/raw/a16z Fred Wilson & Chris Dixon.txt` → edited `output/a16z_wilson_dixon/a16z_wilson_dixon_edited.md`.
+   That edit was **not hand-finalized** and over-uses ellipses (7.8 per 1,000 against a house range of
+   0.25–2.28), so study it for structure, section headers and paragraph rhythm, not punctuation.
+   Extract DOCX text via Python zipfile (see below).
+3. **Convert** if needed (RTF via `libreoffice --headless --convert-to txt`, or Python regex strip)
+4. **Mechanical Python cleanup** (do NOT regenerate the transcript with an LLM at this step). A short Python script handles:
+   - **Find the source's own section headers by FORMATTING, not by line shape.** Producer-supplied headers are a distinct paragraph style. In RTF they carry a larger `\fsNN` (e.g. `\fs28` = 14pt vs `\fs22` = 11pt body). In DOCX they carry a Heading `w:pStyle`. Parse paragraph by paragraph and key on that. A "short line with no terminal punctuation" heuristic **will** miss headers phrased as questions (two of six were once missed this way and landed in the body as stray text). Always cross-check the count of detected headers against the distinct-style paragraph count.
+   - Strip per-turn `[HH:MM:SS]` timestamps, but keep them aside: the timestamp of the first turn under each section header is needed if the episode gets timestamped headers
+   - Normalize speaker labels (`Name:` on own line → `**Name**` on own line, no colon)
+   - Apply known transcription fixes from `critical/style-guide.md` (find-replace by regex)
+   - Normalize casualness: gonna → going to, wanna → want to, gotta → got to, kinda → kind of, 'cause → because
+   - Merge consecutive same-speaker turns split by short backchannels ("Yeah." / "Right." / "Got it.")
+   - Drop standalone backchannel-only turns when they only break a continuous thought
+   - Output: a cleaned `*.md` file at ~95% of raw word count, structured but still rough
+   - **Number normalisation is a regex hazard.** A spell-out pass once produced `5.six` from `5.6` and `25six` from `256`. Guard with lookarounds for digits, `.` and `,` on both sides, then grep the output for `\d\.[a-z]` and `\d[a-z]{3,}` damage. Agents caught it in their decisions logs, so read every log before combining.
+   - A producer chapter marker that is also a speaker's spoken line stays in the body as that turn **and** becomes the header.
+   - Keep the a16z intro and the legal disclosure boilerplate ("the content provided here is for informational purposes only…") verbatim.
+5. **Pre-process flagging.** Note obvious issues to handle in editing: consecutive same-speaker turns that survived merging, third-person self-references, ambiguous "he/she"/"my cofounder" attributions.
+   - **Verify the speaker labels by content before trusting them.** The Wilson/Dixon source had the labels swapped throughout, and another source had three swapped regions. Biographical self-references are the tell. See `critical/system-prompt.md` → Pre-Processing, which also covers interleaved (Rev) raws and duplicate takes.
+6. **Edit using Opus agents. Use the Edit tool only, never Write the whole file. ALWAYS parallelize.**
+   A single-threaded hand pass measurably under-edits (measured once at 23% vs 32% on conjunctions and 0% vs
+   28% on tics), and the shortfall is invisible without measuring. If capacity forces a hand fallback,
+   measure against a prior agent-run transcript and top up before delivery. Split the cleaned transcript into 4–5 chunk files (~2,500–3,000 words each) and dispatch parallel Opus subagents. Each agent:
+   - Reads `critical/system-prompt.md` and `critical/style-guide.md` and the calibration example
+   - Receives its chunk file path and a list of known transcription fixes / attribution traps for the episode
+   - Refines prose **only via the Edit tool**: smoothing disfluencies, breaking long turns into 3–6 sentence paragraphs, fixing in-context transcription errors, resolving ambiguous attributions
+   - Does NOT add section headers or TOC (those are added in the combine step)
+   - Does NOT use the Write tool to rewrite the whole chunk
+   - Returns a brief decisions log
+   - **Brief hygiene.** Put the source's measured per-1,000 rates (sentence-initial And/So/But, "I think", em-dash, ellipsis, colon) and the targets in the brief as numbers. Agents then report their chunk's rate and decline to manufacture changes when they are already on target. Derive any per-chunk topic summary from the chunk file itself, not from an outline. Trace every instruction to its source: never pass along a margin note's suggestion as if the producer had said it. If the raw is interleaved (Rev), name split-sentence reassembly in the brief with worked examples. **Tell agents an ellipsis is only for a real trail-off. A mid-sentence restart usually becomes a full stop.** (On the Wilson/Dixon edit, the agents over-converted false-start dashes to ellipses.)
+7. **Combine** the refined chunks into `output/<episode>/<name>_edited.md`
+8. **Insert TOC and section headers** via Edit (the orchestrator does this, not the agents, since they can't see neighboring chunks)
+   - **Titles: SHORT.** 2–5 words, noun phrase. In past finalizations the editor shortened nearly every long title, including ones preserved verbatim from a producer's own TOC: "Tens of thousands of agents, an impossible task, and a universal cheat" → "Agents get kicked off". **A producer's TOC is a draft to follow for topic, not wording.** Deferring to the producer's wording has been wrong even when their titles were fresh: the two titles the editor changed in one finalization were exactly the two where we had dropped our own shorter draft for the producer's.
+   - **Section COUNT: scale with running time, at about one section per 6–9 minutes** (the Wilson/Dixon episode: the producer's 5 headers became 10 for ~65 minutes). Split on the interval evidence, not on deference to a broad producer title: a 29-minute stretch left whole because the producer's title named all three topics was later split by the editor exactly where we had seen the break.
+   - **Structure:** no Title paragraph. Start with Heading-2 `## Contents`, then one TOC line per section, then Heading-2 `## Transcript`, then the `###` sections. `critical/tools/md_to_docx.py` turns every TOC line under `## Contents` that matches a later `### …` heading into a clickable link to that heading.
+   - **Timestamps only when the raw carries them.** Then both the TOC line and the header read `HH:MM:SS – Title`, using the timestamp of the first turn under the header. **Don't renumber timestamps**, because the editor re-times the TOC after their own cuts.
+9. **Link enrichment** (Edit-only, see `critical/linking-guide.md`). Links are on by default, but the editor can opt an episode out (Wilson/Dixon: "no links necessary").
+    - Identify candidates by tier (obscure terms/concepts > people > companies/products/books > papers/tweets/videos). Weigh each against the interview's subject: don't trivially link the episode's central topic, and link the supporting concepts a layman wouldn't know to look up
+    - Link the **first *named* mention** (if first referenced obliquely and named only later, link the named mention)
+    - Consult `critical/link-map.json` first; **verify every URL** (web fetch/search, guard disambiguation) before inserting
+    - High/medium confidence → inline `[anchor](url)`; on-the-fence → a "Suggested links (review)" section at the bottom
+    - Append newly resolved entities to `critical/link-map.json`
+    - **Never guess a URL slug, never use wikichip.org** (a past delivery shipped four dead WikiChip links and 7 missing or misaddressed URLs). Research JSON must carry `verified_via` + `evidence_query` per entry, and **`python3 critical/tools/check_links.py output/<episode>/<name>_edited.md output/<episode>/work/<name>_links*.json` must pass before the `.docx` is built**
+10. **Style audit (measurable).** Run `python3 critical/tools/style_audit.py output/<episode>/<name>_edited.md`. It compares
+    punctuation rates against the house baseline (aggregates from 14 hand-finalized transcripts, plus anything in `examples/finished/`). It flags anything outside the observed range
+    and anything more than 1.5x off the recency median. The system's standing failure mode is
+    **em-dash overuse**: any em-dash joining two complete clauses should be a full stop, and a plain
+    aside takes commas. **Do not add ellipses.** Use one only for a real trail-off, never as a container for "I
+    don't know" or for an abandoned restart (in one finalization the editor cut 18 of our 25; in another, 4 of 9). See `critical/system-prompt.md` → Punctuation. Don't strip colons to zero either. Fix before delivering.
+    Also confirm numeric ranges are hyphenated (`$10-15 million`), not "X to Y" or comma pairs.
+11. **Self-review** using the checklist in `critical/review-prompt.md`, auditing the decisions logs and verifying:
+    - Word count ratio (diagnostic, not target)
+    - No orphan speaker labels above section headers
+    - No dropped substantive content
+    - Profanity preserved
+    - Attribution traps resolved correctly
+    - Links: only first-named mentions, no unverified URLs inline, episode subject not over-linked
+12. **Append decisions log + link log as HTML comments** at the bottom of the edited file for the editor's reference
+13. **Report** the review results and deliver the edited transcript
+14. **Archive** the raw input to `examples/raw/`, and any hand-finalized version the editor returns to `examples/finished/` (named `<Guest> _ Transcript.docx`). It joins the `critical/tools/style_audit.py` baseline automatically; add its name to `NEWEST_FIRST` in that script.
+15. **Save** the edited output to `output/<episode>/`: the final `.md` and `.docx` at the top of that folder, and every intermediate (cleaned file, chunks, link JSONs, briefs, logs) in `output/<episode>/work/`. Put the episode's one-off scripts in `scripts/<episode>/`. `<episode>` is a lowercase slug such as `a16z_wilson_dixon`
+16. **Deliver as a Google-Docs-ready file** (fixes formatting loss). Curly quotes/apostrophes are applied automatically: `critical/tools/md_to_docx.py` runs `critical/tools/smart_quotes.py` (URL-safe straight→curly conversion) on the Markdown before building the `.docx`. To also curl the repo `.md` in place, run `python3 critical/tools/smart_quotes.py output/<episode>/<name>.md` before generating the `.docx`. The Drive MCP does NOT interpret Markdown or HTML on import (`text/plain` converts to a Doc but keeps literal `**`/`###`; `text/markdown` and `text/html` upload as raw files). The reliable path is a real `.docx` with actual styles:
+    - Run `python3 critical/tools/md_to_docx.py output/<episode>/<name>_edited.md` → produces `output/<episode>/<name>_edited.docx` with real Heading-3 sections, bold speaker labels, clickable TOC and hyperlinks. It auto-strips the "Suggested links (review)" section and `<!-- ... -->` comments from the delivered copy (they stay in the repo `.md`).
+    - Upload it with `mcp__Google_Drive__create_file` (`title` = "`<Guest> — Transcript`", `contentMimeType` = `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, optionally `parentId` = an "Edited Transcripts" folder). Pass the file by reference rather than inline: `base64Content` = `"sha256:<hex>:<absolute path>"`. It lands as a `.docx` that opens in Google Docs with full formatting (or pick "Save as Google Docs").
+    - Return the Drive URL to the editor.
+    - The upload step is interactive-only (the standalone `critical/tools/edit-transcript.sh` has no MCP access); the `.docx` itself can still be generated in the CLI flow.
+
+### Production notes in a source document
+
+A producer's working `.docx` may carry comments (`word/comments.xml`). Extract them, but sort them:
+- **Apply the transcript-level FIXes**: "SPLIT TURN" notes (merge the turn the transcriber broke),
+  ear-checks on a garbled term, and a genuinely missing word.
+- **Do not act on CUT / VISUAL / HIGHLIGHT notes, or on structural NOTEs that move or replace recorded
+  speech.** Those are video-edit proposals. **A comment in the margin is a suggestion; a new cut of the
+  document is an instruction.** Once, the producer's next cut deleted both passages the notes had
+  proposed to *move*.
+- **Escalate the structural ones to the top of the delivery message**, with timestamps and the exact
+  edit each would need. Never bury a reorder-or-not decision in the decisions log.
+
+Figures embedded in a production doc are for the video edit, not the reading transcript. Extract them to
+`output/<episode>/<name>_figures/` and reference them in the repo `.md`, but deliver the `.docx` without
+them unless asked (`md_to_docx.py` supports local `![](path.jpg)` images if wanted).
+
+### A producer re-cut: re-run the pipeline; porting is a last resort
+
+When a producer sends a new cut, re-run the pipeline (extract, clean, dispatch the agents) even if most
+paragraphs still match. A port once matched 83% of paragraphs and was still rejected: the earlier edit
+was calibrated to the earlier cut, the port shipped a hybrid of old and new sentences, and one round of
+matcher debugging had silently substituted a sentence for its neighbour. Port only when the agents cannot
+be run at all. If you do port, normalise everything the edit changes (e.g. number words) before matching,
+and run an adjacent-duplicate scan and a repeated-sentence count on the output.
+
+Carry the **links** forward, because they are verified URLs, not prose, then apply the
+`critical/linking-guide.md` re-cut rule. Two things a producer's re-cut never carries forward, so re-apply them
+every time: the transcript-level FIXes (transcriber-split turns), and the consecutive same-speaker turns
+that their trim creates. Strikethrough marking a cut is load-bearing but not infallible, because
+producers generate it with scripts. Report every signature of a bad strike (an orphaned body, a partial
+strike that leaves no terminal punctuation or starts mid-sentence) instead of trusting it. A re-cut can
+also contain new recording, so diff for it. On a re-cut, also diff the turn structure and the host's
+questions against the earlier transcription: a turn the earlier cut had and the new one absorbed is a
+repair, not an edit. A multi-tab Google Doc exports every tab back to back into one `.docx`, so split it
+on the repeated opening speaker label.
+
+### Why the hybrid pipeline (Python cleanup + Edit-only refinement)
+
+Having agents regenerate the entire transcript via Write caused stream timeouts on long episodes and burned tokens on content that was already in place. The hybrid pipeline:
+- Spends zero LLM tokens on mechanical cleanup (timestamps, speakers, casualness, known fixes)
+- Spends LLM tokens only on judgment work (disfluency smoothing, attribution, paragraph rhythm)
+- Each Edit call sends just a diff, so a 10k-word file requires ~30–60 small edits per chunk instead of one massive Write
+- Parallel agents on chunk files don't conflict (each agent owns its file)
+- The orchestrator (Claude in main context) handles cross-chunk concerns: TOC, section headers, consistency checks
+
+**Rule of thumb:** if you're about to regenerate >500 contiguous words with Write, stop and find a way to Edit instead.
+
+### DOCX Text Extraction (for loading examples)
+
+LibreOffice may fail on DOCX files. Use Python instead:
+```python
+import zipfile, xml.etree.ElementTree as ET
+z = zipfile.ZipFile('path/to/file.docx')
+tree = ET.parse(z.open('word/document.xml'))
+ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+for p in tree.findall('.//w:p', ns):
+    texts = [t.text for t in p.findall('.//w:t', ns) if t.text]
+    print(''.join(texts) if texts else '')
+```
+
+## When the Editor Finalizes a Transcript
+
+After the editor does their final hand pass and saves it to `examples/finished/`:
+
+1. **Diff** the system output against the finalized version
+2. **Identify** patterns: corrections, formatting changes, content the editor restored or removed
+3. **Diff the links**: which of our links the editor kept, removed, or re-pointed, and which links they added that we missed. This reveals their real aggressiveness and taste
+4. **Update** `critical/style-guide.md` with any new term spellings, names, or preferences
+5. **Update** `critical/linking-guide.md` (thresholds/tiers), `critical/link-map.json` (newly confirmed entity→URL pairs) and `examples/link-calibration.tsv` from the link diff
+6. **Update** `critical/SESSION_CONTEXT.md` with lessons learned
+7. **Suggest** any updates to `critical/system-prompt.md` if recurring issues are found
+8. **Add** the finalized file's name to `NEWEST_FIRST` in `critical/tools/style_audit.py`
+
+## File Locations
+
+```
+CLAUDE.md            this file (must stay at the repo root, since Claude Code only auto-loads it here)
+README.md            overview for people new to the repo
+critical/            the system itself: read and maintain these
+  system-prompt.md     core editing rules (modify when patterns emerge)
+  style-guide.md       living reference for names, terms, preferences, known transcription errors
+  linking-guide.md     hyperlink-enrichment policy
+  review-prompt.md     self-review checklist
+  SESSION_CONTEXT.md   cross-session memory (always update at session end)
+  link-map.json        cache of recurring entity → canonical URL
+  tools/               md_to_docx.py, smart_quotes.py, style_audit.py, check_links.py,
+                       record_links.py, edit-transcript.sh (run from the repo root)
+examples/raw/        every raw received (archive chat uploads here)
+examples/finished/   the editor's hand-finalized versions (ground truth; style_audit baselines)
+examples/link-calibration.tsv   house anchor → URL choices
+output/<episode>/    final .md + .docx on top; intermediates in work/
+scripts/<episode>/   one-off per-episode scripts
+```
+
+## Key Rules
+
+- **Never** drop complete sentences or thoughts
+- **Never** change word choice unless it's a clear transcription error
+- **Small grammar smoothing is preferred**: `there's` + plural → `there are`, and agreement/tense slips. Prefer a grammar-smoothed source's wording for these small fixes. No rewording beyond that.
+- **Never grammar-correct spoken English beyond that.** `which` for `that`, `between` for
+  `among`, `till`, `anyways`: the editor keeps all of these. Supplying a genuinely *missing* word is
+  in scope; tidying a construction that is merely informal is not. See `critical/system-prompt.md`.
+- **Budget hyphenation like a word change.** `open source` stays open (21 open vs 4 hyphenated
+  across finished docs), as do `closed source`, `small scale`, `speed up`.
+- **Never** "correct" technical jargon or unfamiliar terms
+- Under-edit > over-edit
+- Speaker labels: `**Name**` on its own line, no colon
+- Section headers: `## Contents` TOC + `## Transcript` + short `###` titles (see `critical/system-prompt.md`)
+- Hyperlinks: add automatically per `critical/linking-guide.md` unless the editor opts out. Verify every URL, link first-named mentions, don't over-link the episode's subject
+- Final delivery is a `.docx` (via `critical/tools/md_to_docx.py`) uploaded to Drive, so bold names, headings and links survive in Google Docs without copy-paste
+- Always load a calibration example before editing
+- Always update `critical/SESSION_CONTEXT.md` before ending a session
+
+## CLI Pipeline
+
+For batch/standalone use: `./critical/tools/edit-transcript.sh <input-file> [--no-review]`
+
+Requires `ANTHROPIC_API_KEY` env var. See the script for details. The interactive workflow above
+produces noticeably better edits; the CLI is a single-pass fallback.

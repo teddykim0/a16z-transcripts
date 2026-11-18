@@ -1,0 +1,2415 @@
+{
+ "_meta": {
+  "purpose": "Persistent cache of entity -> canonical URL for recurring people, companies, concepts, and jargon across episodes. The link-enrichment stage consults this FIRST (instant and consistent URLs), then appends newly resolved and verified entities, so the same entity is linked identically across transcripts.",
+  "rules": [
+   "Consult before a fresh web lookup; reuse the exact url for consistency.",
+   "Many seed URLs come from hand-finalized transcripts (see examples/link-calibration.tsv) and are therefore editor-verified.",
+   "Only add entries with a verified URL (confirmed to resolve to the right entity). Never guess a slug; never use wikichip.org.",
+   "category: concept | jargon | essay | paper | person | company | product | book | org | news | primary | event | general.",
+   "For jargon, prefer a clear explainer over Wikipedia when one exists (see the source playbook in critical/linking-guide.md).",
+   "VC and founder guests usually link to their firm's team page or X profile, not Wikipedia. a16z people link to their a16z.com team page when one exists."
+  ],
+  "last_updated": "2026-11-18 (split out as the a16z standalone repo)"
+ },
+ "entities": {
+  "OpenAI": "https://en.wikipedia.org/wiki/OpenAI",
+  "Anthropic": "https://en.wikipedia.org/wiki/Anthropic",
+  "Google DeepMind": {
+   "url": "https://en.wikipedia.org/wiki/Google_DeepMind",
+   "category": "company"
+  },
+  "Cerebras": {
+   "url": "https://en.wikipedia.org/wiki/Cerebras",
+   "category": "company"
+  },
+  "Y Combinator": {
+   "url": "https://www.ycombinator.com/",
+   "category": "company"
+  },
+  "Scale": {
+   "url": "https://scale.com/",
+   "category": "company"
+  },
+  "Harvey": {
+   "url": "https://www.harvey.ai/",
+   "category": "company"
+  },
+  "Starlink": {
+   "url": "https://starlink.com/",
+   "category": "product"
+  },
+  "Claude Code": {
+   "url": "https://claude.com/product/claude-code",
+   "category": "product"
+  },
+  "Sam Altman": {
+   "url": "https://en.wikipedia.org/wiki/Sam_Altman",
+   "category": "person"
+  },
+  "Ilya Sutskever": {
+   "url": "https://en.wikipedia.org/wiki/Ilya_Sutskever",
+   "category": "person"
+  },
+  "Greg Brockman": {
+   "url": "https://en.wikipedia.org/wiki/Greg_Brockman",
+   "category": "person"
+  },
+  "Bret Taylor": {
+   "url": "https://en.wikipedia.org/wiki/Bret_Taylor",
+   "category": "person"
+  },
+  "Andy Rachleff": {
+   "url": "https://en.wikipedia.org/wiki/Andy_Rachleff",
+   "category": "person"
+  },
+  "Bill Gurley": {
+   "url": "https://x.com/bgurley",
+   "category": "person"
+  },
+  "Keith Rabois": {
+   "url": "https://www.khoslaventures.com/team/keith-rabois",
+   "category": "person"
+  },
+  "Vinod Khosla": {
+   "url": "https://www.khoslaventures.com/team/vinod-khosla",
+   "category": "person"
+  },
+  "tokens": {
+   "url": "https://blogs.nvidia.com/blog/ai-tokens-explained/",
+   "category": "jargon"
+  },
+  "context length": {
+   "url": "https://www.ibm.com/think/topics/context-window",
+   "category": "jargon"
+  },
+  "continual learning": {
+   "url": "https://www.ibm.com/think/topics/continual-learning",
+   "category": "jargon"
+  },
+  "AI agents": {
+   "url": "https://www.ibm.com/think/topics/ai-agents",
+   "category": "jargon"
+  },
+  "model parameters": {
+   "url": "https://www.ibm.com/think/topics/model-parameters",
+   "category": "jargon"
+  },
+  "KV cache": {
+   "url": "https://huggingface.co/blog/not-lain/kv-caching",
+   "category": "jargon"
+  },
+  "inference": {
+   "url": "https://cloud.google.com/discover/what-is-ai-inference",
+   "category": "jargon"
+  },
+  "AI takeoff": {
+   "url": "https://www.lesswrong.com/w/ai-takeoff",
+   "category": "concept"
+  },
+  "scaling hypothesis": {
+   "url": "https://gwern.net/scaling-hypothesis",
+   "category": "essay"
+  },
+  "The Bitter Lesson": {
+   "url": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+   "category": "essay"
+  },
+  "Machines of Loving Grace": {
+   "url": "https://darioamodei.com/essay/machines-of-loving-grace",
+   "category": "essay"
+  },
+  "Redwood Research": {
+   "url": "https://www.redwoodresearch.org/",
+   "category": "org"
+  },
+  "METR": {
+   "url": "https://metr.org/",
+   "category": "org"
+  },
+  "RSI": {
+   "url": "https://en.wikipedia.org/wiki/Recursive_self-improvement",
+   "category": "concept"
+  },
+  "TSMC": {
+   "url": "https://en.wikipedia.org/wiki/TSMC",
+   "category": "company"
+  },
+  "NVIDIA": {
+   "url": "https://en.wikipedia.org/wiki/Nvidia",
+   "category": "company"
+  },
+  "ASML": {
+   "url": "https://en.wikipedia.org/wiki/ASML_Holding",
+   "category": "company"
+  },
+  "SpaceX": {
+   "url": "https://en.wikipedia.org/wiki/SpaceX",
+   "category": "company"
+  },
+  "SemiAnalysis": {
+   "url": "https://semianalysis.com/",
+   "category": "company"
+  },
+  "Jevons paradox": {
+   "url": "https://en.wikipedia.org/wiki/Jevons_paradox",
+   "category": "concept"
+  },
+  "chain of thought": {
+   "url": "https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/",
+   "category": "jargon"
+  },
+  "in-context learning": {
+   "url": "https://intro-to-icl.github.io/",
+   "category": "jargon"
+  },
+  "RLHF": {
+   "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback",
+   "category": "jargon"
+  },
+  "RLVR": {
+   "url": "https://www.emergentmind.com/topics/rl-with-verifiable-rewards-rlvr",
+   "category": "jargon"
+  },
+  "the transformer": {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "category": "paper"
+  },
+  "DeepSeek R1": {
+   "url": "https://arxiv.org/abs/2501.12948",
+   "category": "paper"
+  },
+  "the original RLHF paper": {
+   "url": "https://arxiv.org/abs/1706.03741",
+   "category": "paper"
+  },
+  "Paul Christiano": {
+   "url": "https://en.wikipedia.org/wiki/Paul_Christiano",
+   "category": "person"
+  },
+  "Rowhammer": {
+   "url": "https://en.wikipedia.org/wiki/Row_hammer",
+   "category": "concept"
+  },
+  "Schelling point": {
+   "url": "https://en.wikipedia.org/wiki/Focal_point_%28game_theory%29",
+   "category": "concept"
+  },
+  "nanoGPT": {
+   "url": "https://github.com/kellerjordan/modded-nanogpt",
+   "category": "product"
+  },
+  "Claude Constitution": {
+   "url": "https://www.anthropic.com/news/claude-new-constitution",
+   "category": "product"
+  },
+  "AI 2040 Plan A": {
+   "url": "https://ai-2040.com/",
+   "category": "essay"
+  },
+  "Reward-Seeking AIs": {
+   "url": "https://arxiv.org/abs/2607.18966",
+   "category": "paper"
+  },
+  "reward hacking": {
+   "url": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/",
+   "category": "jargon"
+  },
+  "time horizon": {
+   "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+   "category": "paper"
+  },
+  "FineWeb": {
+   "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+   "category": "product"
+  },
+  "Noam Shazeer": {
+   "url": "https://en.wikipedia.org/wiki/Noam_Shazeer",
+   "category": "person"
+  },
+  "Andrej Karpathy": {
+   "url": "https://en.wikipedia.org/wiki/Andrej_Karpathy",
+   "category": "person"
+  },
+  "Mechanize": {
+   "url": "https://www.mechanize.work/",
+   "category": "company"
+  },
+  "UK AI Security Institute": {
+   "url": "https://www.aisi.gov.uk/",
+   "category": "org"
+  },
+  "scaling laws": {
+   "url": "https://en.wikipedia.org/wiki/Neural_scaling_law",
+   "category": "concept"
+  },
+  "AI Sandbagging": {
+   "url": "https://arxiv.org/abs/2406.07358",
+   "category": "paper"
+  },
+  "mixture-of-experts": {
+   "url": "https://www.ibm.com/think/topics/mixture-of-experts",
+   "category": "jargon"
+  },
+  "GPT-4": {
+   "url": "https://en.wikipedia.org/wiki/GPT-4",
+   "category": "product"
+  },
+  "Cursor": {
+   "url": "https://cursor.com",
+   "category": "product"
+  },
+  "GPU kernels": {
+   "url": "https://modal.com/gpu-glossary/device-software/kernel",
+   "category": "jargon"
+  },
+  "GPT-3": {
+   "url": "https://en.wikipedia.org/wiki/GPT-3",
+   "category": "product"
+  },
+  "GPT-2": {
+   "url": "https://en.wikipedia.org/wiki/GPT-2",
+   "category": "product"
+  },
+  "GPT-4.5": {
+   "url": "https://en.wikipedia.org/wiki/GPT-4.5",
+   "category": "product"
+  },
+  "Lyndon Johnson": {
+   "url": "https://en.wikipedia.org/wiki/Lyndon_B._Johnson",
+   "category": "person"
+  },
+  "Henry Kissinger": {
+   "url": "https://en.wikipedia.org/wiki/Henry_Kissinger",
+   "category": "person"
+  },
+  "reinforcement learning": {
+   "url": "https://en.wikipedia.org/wiki/Reinforcement_learning",
+   "category": "jargon"
+  },
+  "SFT": {
+   "url": "https://www.geeksforgeeks.org/artificial-intelligence/supervised-fine-tuning-sft-for-llms/",
+   "category": "jargon"
+  },
+  "pre-training": {
+   "url": "https://www.databricks.com/blog/llm-pre-training-and-custom-llms",
+   "category": "jargon"
+  },
+  "neuralese": {
+   "url": "https://www.lesswrong.com/posts/qehggwKRMEyWqvjZG/reflections-on-neuralese",
+   "category": "jargon"
+  },
+  "Situational Awareness Dataset": {
+   "url": "https://arxiv.org/abs/2407.04694",
+   "category": "paper"
+  },
+  "industrial explosion": {
+   "url": "https://www.forethought.org/research/the-industrial-explosion",
+   "category": "essay"
+  },
+  "Hugging Face": {
+   "url": "https://en.wikipedia.org/wiki/Hugging_Face",
+   "category": "company"
+  },
+  "AI safety": {
+   "url": "https://en.wikipedia.org/wiki/AI_safety",
+   "category": "concept"
+  },
+  "AI alignment": {
+   "url": "https://en.wikipedia.org/wiki/AI_alignment",
+   "category": "concept"
+  },
+  "AI takeover": {
+   "url": "https://en.wikipedia.org/wiki/AI_takeover",
+   "category": "concept"
+  },
+  "superintelligence": {
+   "url": "https://en.wikipedia.org/wiki/Superintelligence",
+   "category": "concept"
+  },
+  "LLM": {
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "category": "jargon"
+  },
+  "GPU": {
+   "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+   "category": "jargon"
+  },
+  "gradient descent": {
+   "url": "https://en.wikipedia.org/wiki/Gradient_descent",
+   "category": "jargon"
+  },
+  "topology": {
+   "url": "https://en.wikipedia.org/wiki/Topology",
+   "category": "concept"
+  },
+  "group theory": {
+   "url": "https://en.wikipedia.org/wiki/Group_theory",
+   "category": "concept"
+  },
+  "hill climbing": {
+   "url": "https://en.wikipedia.org/wiki/Hill_climbing",
+   "category": "concept"
+  },
+  "o3": {
+   "url": "https://en.wikipedia.org/wiki/OpenAI_o3",
+   "category": "product"
+  },
+  "Claude Mythos": {
+   "url": "https://en.wikipedia.org/wiki/Claude_Mythos",
+   "category": "product"
+  },
+  "red team": {
+   "url": "https://en.wikipedia.org/wiki/Red_team",
+   "category": "jargon"
+  },
+  "Claude 4": {
+   "url": "https://www.anthropic.com/news/claude-4",
+   "category": "product"
+  },
+  "Claude 3.5 Sonnet": {
+   "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+   "category": "product"
+  },
+  "AGI": "https://en.wikipedia.org/wiki/Artificial_general_intelligence",
+  "30 gigawatts": "https://eia.gov/energyexplained/electricity/measuring-electricity.php",
+  "gross margins": "https://en.wikipedia.org/wiki/Gross_margin",
+  "Ed Zitron": "https://en.wikipedia.org/wiki/Ed_Zitron",
+  "B300s": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+  "CapEx": "https://en.wikipedia.org/wiki/Capital_expenditure",
+  "Meta": "https://en.wikipedia.org/wiki/Meta_Platforms",
+  "Neocloud": "https://semianalysis.com/2024/10/03/ai-neocloud-playbook-and-anatomy/",
+  "Bedrock": "https://en.wikipedia.org/wiki/Amazon_Bedrock",
+  "Colossus One and Two in Memphis": "https://en.wikipedia.org/wiki/Colossus_%28data_center%29",
+  "Vera Rubins": "https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform",
+  "N3": "https://en.wikipedia.org/wiki/3_nm_process",
+  "wafers": "https://en.wikipedia.org/wiki/Wafer_%28electronics%29",
+  "DRAM": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory",
+  "fab": "https://en.wikipedia.org/wiki/Semiconductor_fabrication_plant",
+  "OpEx": "https://en.wikipedia.org/wiki/Operating_expense",
+  "mirrors": "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/so-does-euv-lithography-work.html",
+  "turbines": "https://en.wikipedia.org/wiki/Gas_turbine",
+  "EUV": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+  "Carl Zeiss": "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
+  "singularity": "https://en.wikipedia.org/wiki/Technological_singularity",
+  "memory": "https://en.wikipedia.org/wiki/2025%E2%80%93present_global_memory_supply_shortage",
+  "sovereign debt crisis": "https://en.wikipedia.org/wiki/Sovereign_default",
+  "servicing the debt": "https://en.wikipedia.org/wiki/National_debt_of_the_United_States",
+  "quantitative easing": "https://en.wikipedia.org/wiki/Quantitative_easing",
+  "basis points": "https://www.investor.gov/introduction-investing/investing-basics/glossary/basis-point",
+  "crowding-out effect": "https://en.wikipedia.org/wiki/Crowding_out_%28economics%29",
+  "CoreWeave": "https://en.wikipedia.org/wiki/CoreWeave",
+  "credit spread": "https://en.wikipedia.org/wiki/Credit_spread_%28bond%29",
+  "floating interest rates": "https://en.wikipedia.org/wiki/Floating_interest_rate",
+  "Scott Bessent": "https://en.wikipedia.org/wiki/Scott_Bessent",
+  "fed rate": "https://en.wikipedia.org/wiki/Federal_funds_rate",
+  "discounted cash flows": "https://en.wikipedia.org/wiki/Discounted_cash_flow",
+  "S&P 500": "https://en.wikipedia.org/wiki/S%26P_500",
+  "Berkshire": "https://en.wikipedia.org/wiki/Berkshire_Hathaway",
+  "Johnson & Johnson": "https://en.wikipedia.org/wiki/Johnson_%26_Johnson",
+  "Basil Halperin": "https://basilhalperin.com/essays/agi-vs-emh.html",
+  "Paul Volcker": "https://en.wikipedia.org/wiki/Paul_Volcker",
+  "Damon Binder": "https://djbinder.com/",
+  "input-output tables": "https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion",
+  "rule of 70": "https://en.wikipedia.org/wiki/Rule_of_72",
+  "opportunity cost of capital": "https://en.wikipedia.org/wiki/Cost_of_capital",
+  "Micron": "https://en.wikipedia.org/wiki/Micron_Technology",
+  "Hynix": "https://en.wikipedia.org/wiki/SK_Hynix",
+  "Kioxia": "https://en.wikipedia.org/wiki/Kioxia",
+  "two or three times earnings": "https://en.wikipedia.org/wiki/Price%E2%80%93earnings_ratio",
+  "takeoff": "https://www.lesswrong.com/w/ai-takeoff",
+  "recursive self-improvement": "https://en.wikipedia.org/wiki/Recursive_self-improvement",
+  "Mythos": "https://en.wikipedia.org/wiki/Claude_Mythos",
+  "superintelligences": "https://en.wikipedia.org/wiki/Superintelligence",
+  "game-theory": "https://en.wikipedia.org/wiki/Game_theory",
+  "Trainiums": "https://aws.amazon.com/ai/machine-learning/trainium/",
+  "TPUs": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit",
+  "open source": "https://en.wikipedia.org/wiki/Open-source_artificial_intelligence",
+  "Nebius": "https://nebius.com/",
+  "Crusoe": "https://www.crusoe.ai/",
+  "Kimi K3": "https://venturebeat.com/technology/chinas-moonshot-ai-releases-kimi-k3-the-largest-open-source-model-ever-rivaling-top-u-s-systems",
+  "economies of scale": "https://en.wikipedia.org/wiki/Economies_of_scale",
+  "CLAUDE.md": "https://code.claude.com/docs/en/memory",
+  "orders of magnitude": "https://en.wikipedia.org/wiki/Order_of_magnitude",
+  "rents": "https://en.wikipedia.org/wiki/Economic_rent",
+  "stock-based compensation": "https://www.wallstreetprep.com/knowledge/stock-based-compensation-sbc/",
+  "IPO": "https://en.wikipedia.org/wiki/Initial_public_offering",
+  "software-only singularity": "https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be",
+  "megawatt": "https://www.nrc.gov/docs/ML1209/ML120960701.pdf",
+  "elasticity": "https://en.wikipedia.org/wiki/Price_elasticity_of_demand",
+  "Jane Street": "https://en.wikipedia.org/wiki/Jane_Street_Capital",
+  "Fable": "https://www.anthropic.com/claude/fable",
+  "inference benchmarking": "https://inferencex.semianalysis.com/",
+  "Huawei": "https://en.wikipedia.org/wiki/Huawei",
+  "ChatGPT": "https://en.wikipedia.org/wiki/ChatGPT",
+  "ARR": "https://corporatefinanceinstitute.com/resources/valuation/annual-recurring-revenue-arr",
+  "ideas have also gotten harder to find": "https://www.aeaweb.org/articles?id=10.1257%2Faer.20180338",
+  "misalignment": "https://en.wikipedia.org/wiki/AI_alignment",
+  "efficient market": "https://en.wikipedia.org/wiki/Efficient-market_hypothesis",
+  "hyperscalers": "https://en.wikipedia.org/wiki/Hyperscale_computing",
+  "Latin American debt crisis": "https://en.wikipedia.org/wiki/Latin_American_debt_crisis",
+  "credit rating": "https://en.wikipedia.org/wiki/Credit_rating",
+  "regulation of AI": "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence",
+  "H100 (Hopper)": "https://en.wikipedia.org/wiki/Hopper_%28microarchitecture%29",
+  "options traders": "https://en.wikipedia.org/wiki/Option_%28finance%29",
+  "data center water": "https://spectrum.ieee.org/ai-water-usage",
+  "N5": "https://en.wikipedia.org/wiki/5_nm_process",
+  "private equity": "https://en.wikipedia.org/wiki/Private_equity",
+  "AI accelerator": "https://en.wikipedia.org/wiki/AI_accelerator",
+  "cleanroom": "https://en.wikipedia.org/wiki/Cleanroom",
+  "asset-liability mismatch": "https://en.wikipedia.org/wiki/Asset%E2%80%93liability_mismatch",
+  "NVIDIA $500 billion financing facility": "https://nvidianews.nvidia.com/news/nvidia-partners-with-apollo-blackrock-blackstone-brookfield-goldman-sachs-and-kkr-to-establish-ai-compute-infrastructure-financing-platforms-to-mobilize-over-500-billion-of-third-party-capital",
+  "Meta bond raise": "https://www.bloomberg.com/news/articles/2026-04-30/meta-kicks-off-bond-offering-after-boosting-spending-outlook",
+  "OpenAI Hugging Face incident": "https://fortune.com/2026/07/29/openai-hugging-face-new-details-hack-everything-we-know-dont-know/",
+  "Greenblatt on full automation of AI R&D": "https://www.lesswrong.com/posts/jfwhvd43sbpkGTLyn/full-automation-of-ai-r-and-d-probably-yields-a-large-speed",
+  "Greenblatt on 10x-ing effective compute": "https://www.lesswrong.com/posts/hpjj4JgRw9akLMRu5/what-does-10x-ing-effective-compute-get-you",
+  "the MATCH Act": "https://www.manufacturingdive.com/news/lawmakers-push-restrictions-chipmaking-equipment-exports-china-match-act/816945/",
+  "SMIC": "https://en.wikipedia.org/wiki/Semiconductor_Manufacturing_International_Corporation",
+  "CXMT": "https://en.wikipedia.org/wiki/ChangXin_Memory_Technologies",
+  "Fluidstack": "https://fluidstack.io/",
+  "Gavin Baker": "https://x.com/GavinSBaker",
+  "Anthropic only-private-company spat": "https://www.benzinga.com/markets/tech/26/08/61239248/anthropic-dario-amodei-private-company-criticism",
+  "OpenRouter": "https://openrouter.ai/",
+  "vLLM": "https://github.com/vllm-project/vllm",
+  "SGLang": "https://github.com/sgl-project/sglang",
+  "ByteDance Seed": "https://seed.bytedance.com/en/",
+  "HBM": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+  "Samsung": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+  "Broadcom": "https://en.wikipedia.org/wiki/Broadcom",
+  "Codex": "https://openai.com/index/introducing-codex/",
+  "Amazon Trainium": "https://aws.amazon.com/ai/machine-learning/trainium/",
+  "share buybacks": "https://en.wikipedia.org/wiki/Share_repurchase",
+  "distillation": "https://en.wikipedia.org/wiki/Knowledge_distillation",
+  "complementary labor": "https://en.wikipedia.org/wiki/Complementary_good",
+  "Claude 3.5 Sonnet announcement": "https://www.anthropic.com/news/claude-3-5-sonnet",
+  "flops": "https://en.wikipedia.org/wiki/Floating_point_operations_per_second",
+  "bullwhip effect": "https://en.wikipedia.org/wiki/Bullwhip_effect",
+  "Astra (OpenAI, delayed release)": "https://www.axios.com/2026/08/07/openai-astra-model-delay-cybersecurity-risks",
+  "New York data center ban": "https://www.cnbc.com/2026/07/14/new-york-ai-data-center-ban.html",
+  "steelmanning": "https://en.wikipedia.org/wiki/Straw_man#Steelmanning",
+  "hyperparameters": "https://en.wikipedia.org/wiki/Hyperparameter_%28machine_learning%29",
+  "attention techniques": "https://en.wikipedia.org/wiki/Attention_%28machine_learning%29",
+  "depreciation": "https://en.wikipedia.org/wiki/Depreciation",
+  "payroll taxes": "https://en.wikipedia.org/wiki/Payroll_tax",
+  "consumer packaged goods": "https://en.wikipedia.org/wiki/Fast-moving_consumer_goods",
+  "Antithesis": "https://antithesis.com",
+  "private ownership": "https://en.wikipedia.org/wiki/Private_property",
+  "Ajeya Cotra": {
+   "url": "https://metr.org/team/ajeya-cotra/",
+   "category": "person"
+  },
+  "Hjalmar Wijk": {
+   "url": "https://metr.org/team/hjalmar-wijk/",
+   "category": "person"
+  },
+  "Daniel Dennett": {
+   "url": "https://en.wikipedia.org/wiki/Daniel_Dennett",
+   "category": "person"
+  },
+  "intentional stance": {
+   "url": "https://en.wikipedia.org/wiki/Intentional_stance",
+   "category": "concept"
+  },
+  "Potemkin village": {
+   "url": "https://en.wikipedia.org/wiki/Potemkin_village",
+   "category": "concept"
+  },
+  "HMAC": {
+   "url": "https://en.wikipedia.org/wiki/HMAC",
+   "category": "jargon"
+  },
+  "social engineering": {
+   "url": "https://en.wikipedia.org/wiki/Social_engineering_(security)",
+   "category": "jargon"
+  },
+  "supply chain attack": {
+   "url": "https://en.wikipedia.org/wiki/Supply_chain_attack",
+   "category": "jargon"
+  },
+  "mechanistic interpretability": {
+   "url": "https://en.wikipedia.org/wiki/Mechanistic_interpretability",
+   "category": "concept"
+  },
+  "instrumental convergence": {
+   "url": "https://en.wikipedia.org/wiki/Instrumental_convergence",
+   "category": "concept"
+  },
+  "rogue deployment": {
+   "url": "https://blog.redwoodresearch.org/p/ai-catastrophes-and-rogue-deployments",
+   "category": "essay"
+  },
+  "selection pressure": {
+   "url": "https://en.wikipedia.org/wiki/Evolutionary_pressure",
+   "category": "concept"
+  },
+  "egress filtering": {
+   "url": "https://en.wikipedia.org/wiki/Egress_filtering",
+   "category": "jargon"
+  },
+  "Modal": {
+   "url": "https://modal.com/",
+   "category": "company"
+  },
+  "Artifactory": {
+   "url": "https://jfrog.com/artifactory/",
+   "category": "product"
+  },
+  "GLM": {
+   "url": "https://en.wikipedia.org/wiki/GLM_(AI)",
+   "category": "product"
+  },
+  "GPT-5.6 Sol": {
+   "url": "https://openai.com/index/previewing-gpt-5-6-sol/",
+   "category": "product"
+  },
+  "US Center for AI Standards and Innovation": {
+   "url": "https://www.nist.gov/caisi",
+   "category": "org"
+  },
+  "ExploitGym": {
+   "url": "https://arxiv.org/abs/2605.11086",
+   "category": "paper"
+  },
+  "CyberGym": {
+   "url": "https://arxiv.org/abs/2506.02548",
+   "category": "paper"
+  },
+  "METR/Redwood Hugging Face incident report": {
+   "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+   "category": "paper"
+  },
+  "METR Frontier Risk Report": {
+   "url": "https://metr.org/blog/2026-05-19-frontier-risk-report/",
+   "category": "paper"
+  },
+  "Planned Obsolescence": {
+   "url": "https://www.planned-obsolescence.org/",
+   "category": "essay"
+  },
+  "Ajeya on the Hugging Face attack": {
+   "url": "https://www.planned-obsolescence.org/p/the-hugging-face-attack-surprised",
+   "category": "essay"
+  },
+  "OpenAI Hugging Face incident report": {
+   "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+   "category": "essay"
+  },
+  "Hugging Face incident timeline": {
+   "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline",
+   "category": "essay"
+  },
+  "Apertus": {
+   "url": "https://en.wikipedia.org/wiki/Apertus_(LLM)",
+   "category": "product"
+  },
+  "AISI evaluation of Claude Mythos": {
+   "url": "https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities",
+   "category": "essay"
+  },
+  "Monsters of God": {
+   "url": "https://en.wikipedia.org/wiki/Monsters_of_God",
+   "category": "product"
+  },
+  "Eric Goode": {
+   "url": "https://en.wikipedia.org/wiki/Eric_Goode",
+   "category": "person"
+  },
+  "The Lizard King": {
+   "url": "https://www.amazon.com/Lizard-King-Passions-Greatest-Smugglers-ebook/dp/B001BANJV0",
+   "category": "book"
+  },
+  "Safdie brothers": {
+   "url": "https://en.wikipedia.org/wiki/Safdie_brothers",
+   "category": "person"
+  },
+  "Josh Safdie": {
+   "url": "https://en.wikipedia.org/wiki/Josh_Safdie",
+   "category": "person"
+  },
+  "Benny Safdie": {
+   "url": "https://en.wikipedia.org/wiki/Benny_Safdie",
+   "category": "person"
+  },
+  "Daddy Long Legs": {
+   "url": "https://en.wikipedia.org/wiki/Daddy_Longlegs_(2009_film)",
+   "category": "product"
+  },
+  "A24": {
+   "url": "https://en.wikipedia.org/wiki/A24",
+   "category": "company"
+  },
+  "Tiger King": {
+   "url": "https://en.wikipedia.org/wiki/Tiger_King",
+   "category": "product"
+  },
+  "Chimp Crazy": {
+   "url": "https://en.wikipedia.org/wiki/Chimp_Crazy",
+   "category": "product"
+  },
+  "The Turtle Conservancy": {
+   "url": "https://en.wikipedia.org/wiki/Turtle_Conservancy",
+   "category": "org"
+  },
+  "plowshare tortoise": {
+   "url": "https://en.wikipedia.org/wiki/Angonoka_tortoise",
+   "category": "concept"
+  },
+  "Bill Haast": {
+   "url": "https://en.wikipedia.org/wiki/Bill_Haast",
+   "category": "person"
+  },
+  "Anson Wong": {
+   "url": "https://en.wikipedia.org/wiki/Wong_Keng_Liang",
+   "category": "person"
+  },
+  "Tom Crutchfield": {
+   "url": "https://en.wikipedia.org/wiki/Tom_Crutchfield",
+   "category": "person"
+  },
+  "Mike Van Nostrand": {
+   "url": "https://www.fws.gov/story/2022-04/florida-man-and-company-sentenced-turtle-trafficking",
+   "category": "news"
+  },
+  "Strictly Reptiles": {
+   "url": "https://www.justice.gov/usao-sdfl/pr/broward-wildlife-dealer-and-company-sentenced-scheme-harvest-and-sell-florida-turtles",
+   "category": "news"
+  },
+  "Ray Van Nostrand": {
+   "url": "https://time.com/article/2026/08/06/Monsters-of-God-true-story/",
+   "category": "news"
+  },
+  "Mario Tabraue": {
+   "url": "https://www.tvinsider.com/1279283/monsters-of-god-hbo-a24-shocking-true-stories-behind-the-billion-dollar-reptile-smuggling-trade/",
+   "category": "news"
+  },
+  "Kadoorie Farms": {
+   "url": "https://en.wikipedia.org/wiki/Kadoorie_Farm_and_Botanic_Garden",
+   "category": "org"
+  },
+  "CITES": {
+   "url": "https://en.wikipedia.org/wiki/CITES",
+   "category": "org"
+  },
+  "Endangered Species Act": {
+   "url": "https://en.wikipedia.org/wiki/Endangered_Species_Act_of_1973",
+   "category": "concept"
+  },
+  "US Fish and Wildlife Service": {
+   "url": "https://en.wikipedia.org/wiki/United_States_Fish_and_Wildlife_Service",
+   "category": "org"
+  },
+  "wildlife law enforcement": {
+   "url": "https://en.wikipedia.org/wiki/United_States_Fish_and_Wildlife_Service_Office_of_Law_Enforcement",
+   "category": "org"
+  },
+  "wildlife trade": {
+   "url": "https://en.wikipedia.org/wiki/Wildlife_smuggling",
+   "category": "concept"
+  },
+  "Gila monster": {
+   "url": "https://en.wikipedia.org/wiki/Gila_monster",
+   "category": "concept"
+  },
+  "exenatide": {
+   "url": "https://en.wikipedia.org/wiki/Exenatide",
+   "category": "concept"
+  },
+  "GLP-1 drugs": {
+   "url": "https://en.wikipedia.org/wiki/GLP-1_receptor_agonist",
+   "category": "concept"
+  },
+  "Ozempic": {
+   "url": "https://en.wikipedia.org/wiki/Semaglutide",
+   "category": "product"
+  },
+  "tuatara": {
+   "url": "https://en.wikipedia.org/wiki/Tuatara",
+   "category": "concept"
+  },
+  "bearded dragon": {
+   "url": "https://en.wikipedia.org/wiki/Central_bearded_dragon",
+   "category": "concept"
+  },
+  "ball python": {
+   "url": "https://en.wikipedia.org/wiki/Ball_python",
+   "category": "concept"
+  },
+  "green iguana": {
+   "url": "https://en.wikipedia.org/wiki/Common_green_iguana",
+   "category": "concept"
+  },
+  "Burmese pythons": {
+   "url": "https://en.wikipedia.org/wiki/Burmese_pythons_in_Florida",
+   "category": "concept"
+  },
+  "Fiji Island iguana": {
+   "url": "https://en.wikipedia.org/wiki/Brachylophus_fasciatus",
+   "category": "concept"
+  },
+  "pig-nosed turtle": {
+   "url": "https://en.wikipedia.org/wiki/Pig-nosed_turtle",
+   "category": "concept"
+  },
+  "whale meat": {
+   "url": "https://en.wikipedia.org/wiki/Whale_meat",
+   "category": "concept"
+  },
+  "Philippe Petit": {
+   "url": "https://en.wikipedia.org/wiki/Philippe_Petit",
+   "category": "person"
+  },
+  "Ojai": {
+   "url": "https://en.wikipedia.org/wiki/Ojai,_California",
+   "category": "concept"
+  },
+  "Topanga Canyon": {
+   "url": "https://en.wikipedia.org/wiki/Topanga,_California",
+   "category": "concept"
+  },
+  "Beren Millidge": {
+   "url": "https://www.beren.io/",
+   "category": "general"
+  },
+  "Zyphra": {
+   "url": "https://www.zyphra.com/",
+   "category": "general"
+  },
+  "Thinking Machines": {
+   "url": "https://thinkingmachines.ai/",
+   "category": "general"
+  },
+  "Charlie O’Neill": {
+   "url": "https://x.com/oneill_c",
+   "category": "general"
+  },
+  "Baseten": {
+   "url": "https://www.baseten.co/",
+   "category": "general"
+  },
+  "EdgeBench": {
+   "url": "https://arxiv.org/abs/2607.05155",
+   "category": "general"
+  },
+  "Talkie (talkie-1930)": {
+   "url": "https://huggingface.co/ricdomolm/talkie-1930-coder",
+   "category": "general"
+  },
+  "Claude Sonnet 5": {
+   "url": "https://www.anthropic.com/news/claude-sonnet-5",
+   "category": "general"
+  },
+  "Claude Opus 5": {
+   "url": "https://www.anthropic.com/news/claude-opus-5",
+   "category": "general"
+  },
+  "Claude Opus 4.6": {
+   "url": "https://www.anthropic.com/news/claude-opus-4-6",
+   "category": "general"
+  },
+  "GLM 5.3": {
+   "url": "https://venturebeat.com/technology/glm-5-3-is-here-with-advanced-cyber-capabilities-and-reportedly-already-found-a-serious-vulnerability-in-cursor",
+   "category": "general"
+  },
+  "Moonshot AI": {
+   "url": "https://en.wikipedia.org/wiki/Moonshot_AI",
+   "category": "general"
+  },
+  "Kimi": {
+   "url": "https://en.wikipedia.org/wiki/Kimi_(chatbot",
+   "category": "general"
+  },
+  "DeepSeek": {
+   "url": "https://en.wikipedia.org/wiki/DeepSeek",
+   "category": "general"
+  },
+  "Mercor": {
+   "url": "https://www.mercor.com/",
+   "category": "general"
+  },
+  "Handshake AI": {
+   "url": "https://joinhandshake.com/blog/our-team/introducing-handshake-ai/",
+   "category": "general"
+  },
+  "Nemotron": {
+   "url": "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/",
+   "category": "general"
+  },
+  "Tinker": {
+   "url": "https://thinkingmachines.ai/tinker/",
+   "category": "general"
+  },
+  "Cursor Composer": {
+   "url": "https://cursor.com/blog/real-time-rl-for-composer",
+   "category": "general"
+  },
+  "Periodic Labs": {
+   "url": "https://techcrunch.com/2025/10/20/top-openai-google-brain-researchers-set-off-a-300m-vc-frenzy-for-their-startup-periodic-labs/",
+   "category": "general"
+  },
+  "Falcon": {
+   "url": "https://falconllm.tii.ae/",
+   "category": "general"
+  },
+  "SWE-bench": {
+   "url": "https://www.swebench.com/",
+   "category": "general"
+  },
+  "Ultra-FineWeb": {
+   "url": "https://huggingface.co/datasets/openbmb/Ultra-FineWeb",
+   "category": "general"
+  },
+  "the Pile": {
+   "url": "https://en.wikipedia.org/wiki/The_Pile_(dataset",
+   "category": "general"
+  },
+  "WikiText": {
+   "url": "https://huggingface.co/datasets/Salesforce/wikitext",
+   "category": "general"
+  },
+  "Penn Treebank": {
+   "url": "https://catalog.ldc.upenn.edu/LDC99T42",
+   "category": "general"
+  },
+  "Delphi (Marin/Open Athena)": {
+   "url": "https://openathena.ai/blog/delphi/",
+   "category": "general"
+  },
+  "Switch Transformer": {
+   "url": "https://arxiv.org/abs/2101.03961",
+   "category": "general"
+  },
+  "Chinchilla scaling law": {
+   "url": "https://arxiv.org/abs/2203.15556",
+   "category": "general"
+  },
+  "GQA": {
+   "url": "https://arxiv.org/abs/2305.13245",
+   "category": "general"
+  },
+  "muP": {
+   "url": "https://arxiv.org/abs/2203.03466",
+   "category": "general"
+  },
+  "Kaplan scaling laws": {
+   "url": "https://arxiv.org/abs/2001.08361",
+   "category": "general"
+  },
+  "cosine annealing (SGDR)": {
+   "url": "https://arxiv.org/abs/1608.03983",
+   "category": "general"
+  },
+  "MaxRL": {
+   "url": "https://arxiv.org/abs/2602.02710",
+   "category": "general"
+  },
+  "GRPO": {
+   "url": "https://arxiv.org/abs/2402.03300",
+   "category": "general"
+  },
+  "AlphaGo": {
+   "url": "https://en.wikipedia.org/wiki/AlphaGo",
+   "category": "general"
+  },
+  "move 37": {
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+   "category": "general"
+  },
+  "MCTS": {
+   "url": "https://en.wikipedia.org/wiki/Monte_Carlo_tree_search",
+   "category": "general"
+  },
+  "policy gradient": {
+   "url": "https://en.wikipedia.org/wiki/Policy_gradient_method",
+   "category": "general"
+  },
+  "Boltzmann distribution": {
+   "url": "https://en.wikipedia.org/wiki/Boltzmann_distribution",
+   "category": "general"
+  },
+  "curriculum learning": {
+   "url": "https://en.wikipedia.org/wiki/Curriculum_learning",
+   "category": "general"
+  },
+  "mid-training": {
+   "url": "https://vintagedata.org/blog/posts/what-is-mid-training",
+   "category": "general"
+  },
+  "perplexity": {
+   "url": "https://en.wikipedia.org/wiki/Perplexity",
+   "category": "concept"
+  },
+  "latent variable": {
+   "url": "https://en.wikipedia.org/wiki/Latent_variable",
+   "category": "general"
+  },
+  "data-generating process": {
+   "url": "https://en.wikipedia.org/wiki/Data_generating_process",
+   "category": "general"
+  },
+  "cartridges": {
+   "url": "https://arxiv.org/abs/2506.06266",
+   "category": "general"
+  },
+  "on-policy distillation": {
+   "url": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+   "category": "general"
+  },
+  "loss of plasticity": {
+   "url": "https://www.nature.com/articles/s41586-024-07711-7",
+   "category": "general"
+  },
+  "induction heads": {
+   "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+   "category": "general"
+  },
+  "quanta (quantization model of scaling)": {
+   "url": "https://arxiv.org/abs/2303.13506",
+   "category": "general"
+  },
+  "Alec Radford": {
+   "url": "https://scholar.google.com/citations?user=dOad5HoAAAAJ",
+   "category": "general"
+  },
+  "Claude constitution": {
+   "url": "https://www.anthropic.com/news/claude-new-constitution",
+   "category": "general"
+  },
+  "OpenAI Model Spec": {
+   "url": "https://model-spec.openai.com/",
+   "category": "general"
+  },
+  "Epoch: algorithmic progress": {
+   "url": "https://epoch.ai/blog/algorithmic-progress-in-language-models",
+   "category": "general"
+  },
+  "Epoch: AI R&D task decomposition": {
+   "url": "https://epoch.ai/gradient-updates/toward-an-onet-for-ai-rnd",
+   "category": "general"
+  },
+  "China router/proxy services": {
+   "url": "https://www.scmp.com/tech/tech-trends/article/3353002/shadow-apis-how-chinese-developers-bypass-restrictions-access-claude-and-gemini",
+   "category": "general"
+  },
+  "RL environment providers": {
+   "url": "https://techcrunch.com/2025/09/21/silicon-valley-bets-big-on-environments-to-train-ai-agents/",
+   "category": "general"
+  },
+  "Beren on why RL works": {
+   "url": "https://www.beren.io/2026-07-26-How-Can-LLM-RL-Work-Despite-Information-Theoretic-Inefficiency/",
+   "category": "general"
+  },
+  "LoRA Without Regret": {
+   "url": "https://thinkingmachines.ai/blog/lora/",
+   "category": "general"
+  },
+  "big model smell": {
+   "url": "https://x.com/aidan_mclau/status/1885774075848802413",
+   "category": "general"
+  },
+  "Vera Rubin": {
+   "url": "https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform",
+   "category": "general"
+  },
+  "H100": {
+   "url": "https://en.wikipedia.org/wiki/Hopper_(microarchitecture",
+   "category": "general"
+  },
+  "open weights": {
+   "url": "https://www.ai21.com/glossary/foundational-llm/open-weights-model/",
+   "category": "general"
+  },
+  "copyleft / viral license": {
+   "url": "https://en.wikipedia.org/wiki/Copyleft",
+   "category": "general"
+  },
+  "Millennium Prize Problems": {
+   "url": "https://en.wikipedia.org/wiki/Millennium_Prize_Problems",
+   "category": "general"
+  },
+  "Kolmogorov complexity": {
+   "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+   "category": "general"
+  },
+  "entropy collapse": {
+   "url": "https://github.com/PRIME-RL/Entropy-Mechanism-of-RL",
+   "category": "general"
+  },
+  "Moravec’s paradox": {
+   "url": "https://en.wikipedia.org/wiki/Moravec%27s_paradox",
+   "category": "general"
+  },
+  "benchmaxxing": {
+   "url": "https://ctaio.dev/en/labs/benchmaxxing/",
+   "category": "general"
+  },
+  "REINFORCE": {
+   "url": "https://en.wikipedia.org/wiki/Policy_gradient_method#REINFORCE",
+   "category": "general"
+  },
+  "CursorBench": {
+   "url": "https://cursor.com/cursorbench",
+   "category": "general"
+  },
+  "Cursor Tab": {
+   "url": "https://cursor.com/tab",
+   "category": "general"
+  },
+  "autoresearch (Karpathy)": {
+   "url": "https://github.com/karpathy/autoresearch",
+   "category": "general"
+  },
+  "nanoGPT (Karpathy repo)": {
+   "url": "https://github.com/karpathy/nanogpt",
+   "category": "general"
+  },
+  "Liam Fedus": {
+   "url": "https://en.wikipedia.org/wiki/Liam_Fedus",
+   "category": "general"
+  },
+  "Jerry Han": {
+   "url": "https://jerryhan60.github.io/",
+   "category": "general"
+  },
+  "LLM-as-a-judge": {
+   "url": "https://www.evidentlyai.com/llm-guide/llm-as-a-judge",
+   "category": "general"
+  },
+  "GRPO (explainer)": {
+   "url": "https://cameronrwolfe.substack.com/p/grpo",
+   "category": "general"
+  },
+  "SFT (HF course)": {
+   "url": "https://huggingface.co/learn/llm-course/en/chapter11/3",
+   "category": "general"
+  },
+  "weights": {
+   "url": "https://hai.stanford.edu/ai-definitions/what-are-weights",
+   "category": "general"
+  },
+  "open-weight model": {
+   "url": "https://hai.stanford.edu/ai-definitions/what-is-an-open-weight-model",
+   "category": "general"
+  },
+  "pass@1": {
+   "url": "https://www.emergentmind.com/topics/pass-1-metric",
+   "category": "general"
+  },
+  "fast takeoff": {
+   "url": "https://www.lesswrong.com/w/ai-takeoff",
+   "category": "general"
+  },
+  "deep learning": {
+   "url": "https://en.wikipedia.org/wiki/Deep_learning",
+   "category": "general"
+  },
+  "large language model": {
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "category": "general"
+  },
+  "compaction": {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+   "category": "general"
+  },
+  "OpenAI VPT": {
+   "url": "https://openai.com/index/vpt/",
+   "category": "general"
+  },
+  "Blackwell / GB300": {
+   "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "category": "general"
+  },
+  "move 37 (Karpathy)": {
+   "url": "https://x.com/karpathy/status/1884336943321997800",
+   "category": "general"
+  },
+  "training-data policy (Lawfare)": {
+   "url": "https://www.lawfaremedia.org/article/america-must-protect-its-training-data",
+   "category": "general"
+  },
+  "exponentially increasing compute": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+  "foundries": "https://en.wikipedia.org/wiki/Foundry_model",
+  "wafer fabrication tools": "https://en.wikipedia.org/wiki/Wafer_(electronics)",
+  "EUV machines": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+  "etching": "https://en.wikipedia.org/wiki/Etching_(microfabrication)",
+  "deposition tools": "https://en.wikipedia.org/wiki/Thin_film#Deposition",
+  "Intel's fabs": "https://en.wikipedia.org/wiki/Semiconductor_fabrication_plant",
+  "Chris Auth": "https://www.linkedin.com/in/chrisauth/",
+  "14A": "https://www.intel.com/content/www/us/en/foundry/process.html",
+  "telemetry": "https://en.wikipedia.org/wiki/Telemetry",
+  "inline metrology": "https://semiengineering.com/metrology-options-increase-as-device-needs-shift/",
+  "electrical test": "https://en.wikipedia.org/wiki/Wafer_testing",
+  "TEM lab": "https://en.wikipedia.org/wiki/Transmission_electron_microscopy",
+  "Pareto": "https://en.wikipedia.org/wiki/Pareto_chart",
+  "10 nanometer node": "https://en.wikipedia.org/wiki/10_nm_process",
+  "Moore's Law": "https://en.wikipedia.org/wiki/Moore%27s_law",
+  "deep-ultraviolet light": "https://www.asml.com/en/products/duv-lithography-systems",
+  "5-nanometer": "https://en.wikipedia.org/wiki/5_nm_process",
+  "Intel 4": "https://www.intel.com/content/www/us/en/newsroom/news/new-fab-ireland-high-volume-production-intel-4-technology.html",
+  "double patterning, quad patterning": "https://en.wikipedia.org/wiki/Multiple_patterning",
+  "contact over active gate": "https://patents.google.com/patent/US20140077305A1/en",
+  "CFET": "https://semiengineering.com/knowledge_centers/integrated-circuit/transistors/3d/cfet/",
+  "ruthenium interconnects": "https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry-unveils-technology-advancements-iedm-2024.html",
+  "phase gate": "https://en.wikipedia.org/wiki/Phase-gate_process",
+  "planar MOS transistor": "https://en.wikipedia.org/wiki/MOSFET",
+  "FinFETs": "https://en.wikipedia.org/wiki/Fin_field-effect_transistor",
+  "gate-all-around": "https://semiengineering.com/knowledge_centers/integrated-circuit/transistors/3d/gate-all-around-fet/",
+  "dummy gate": "https://www.patsnap.com/resources/blog/articles/gate-first-vs-gate-last-high-k-metal-gate-integration/",
+  "High-k": "https://en.wikipedia.org/wiki/High-%CE%BA_dielectric",
+  "strained silicon": "https://en.wikipedia.org/wiki/Strained_silicon",
+  "Dennard scaling": "https://en.wikipedia.org/wiki/Dennard_scaling",
+  "lithography": "https://en.wikipedia.org/wiki/Photolithography",
+  "backside power": "https://semiengineering.com/knowledge_centers/low-power/backside-power-delivery-network/",
+  "atomic layer depositions": "https://en.wikipedia.org/wiki/Atomic_layer_deposition",
+  "High-NA EUV": "https://www.asml.com/en/company/stories/2024/5-things-high-na-euv",
+  "numerical aperture": "https://en.wikipedia.org/wiki/Numerical_aperture",
+  "process design kit": "https://en.wikipedia.org/wiki/Process_design_kit",
+  "18A": "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+  "IDM": "https://en.wikipedia.org/wiki/Integrated_device_manufacturer",
+  "tech tree": "https://en.wikipedia.org/wiki/Technology_tree",
+  "using copper": "https://en.wikipedia.org/wiki/Copper_interconnects",
+  "transistors and interconnects": "https://en.wikipedia.org/wiki/Interconnect_(integrated_circuits)",
+  "3D stacking": "https://en.wikipedia.org/wiki/Three-dimensional_integrated_circuit",
+  "NAND": "https://en.wikipedia.org/wiki/Flash_memory",
+  "Logic": "https://www.asml.com/en/technology/all-about-microchips/microchip-basics",
+  "two complementary types of transistors": "https://en.wikipedia.org/wiki/CMOS",
+  "field-effect transistors": "https://en.wikipedia.org/wiki/Field-effect_transistor",
+  "Thermals.": "https://en.wikipedia.org/wiki/Thermal_management_(electronics)",
+  "the frequency of the device": "https://en.wikipedia.org/wiki/Clock_rate",
+  "Kevin Fischer": "https://investor.appliedmaterials.com/static-files/aeb4174d-e72f-46e1-8411-36aa15e2704f",
+  "18AP": "https://newsroom.intel.com/intel-foundry/intel-foundry-details-process-milestones-future-innovation-at-vlsi-symposium",
+  "Epi is short for epitaxy": "https://en.wikipedia.org/wiki/Epitaxy",
+  "source and drain": "https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/e-learning/discrete/chap3/chap3-7.html",
+  "Jack Kavalieros": "https://www.intel.com/content/www/us/en/newsroom/news/2021-inventor-year.html",
+  "Ruthenium has higher resistivity": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+  "copper typically requires a liner": "https://semiengineering.com/ruthenium-liners-give-way-to-ruthenium-lines",
+  "There is a crossover point": "https://semiengineering.com/the-end-of-copper-interconnects/",
+  "the dielectric that isolates it": "https://en.wikipedia.org/wiki/Dielectric",
+  "it reduces capacitance": "https://en.wikipedia.org/wiki/Parasitic_capacitance",
+  "NMOS": "https://en.wikipedia.org/wiki/NMOS_logic",
+  "PMOS": "https://en.wikipedia.org/wiki/PMOS_logic",
+  "transition layer dichalcogenides": "https://en.wikipedia.org/wiki/Transition_metal_dichalcogenide_monolayers",
+  "E-beam technology": "https://en.wikipedia.org/wiki/Electron-beam_lithography",
+  "hermetic sealing": "https://en.wikipedia.org/wiki/Hermetic_seal",
+  "Blackwell": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+  "data-center GPU": "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+  "bonding and packaging": "https://en.wikipedia.org/wiki/Integrated_circuit_packaging",
+  "called an interposer": "https://en.wikipedia.org/wiki/Interposer",
+  "2.5D": "https://anysilicon.com/2-5d-vs-3d-packaging-what-is-the-difference/",
+  "used solder bumps": "https://en.wikipedia.org/wiki/Flip_chip",
+  "This is called hybrid bonding": "https://semiengineering.com/knowledge_centers/packaging/advanced-packaging/hybrid-bonding/",
+  "Intel's advanced packaging": "https://newsroom.intel.com/intel-foundry/intels-us-advanced-packaging-enables-next-generation-ai-semiconductors",
+  "CMOS image sensor": "https://en.wikipedia.org/wiki/Active-pixel_sensor",
+  "I can singulate": "https://en.wikipedia.org/wiki/Die_singulation",
+  "known good dies": "https://semiengineering.com/welcome-to-the-probably-good-die-era/",
+  "Foveros": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-07/foveros-25d-product-brief.pdf",
+  "IEEE ECTC conference": "https://www.ectc.net/",
+  "IR drop": "https://en.wikipedia.org/wiki/Voltage_drop",
+  "picojoules per bit": "https://arxiv.org/abs/1609.05510",
+  "Pushkar Ranade": "https://www.intel.com/content/www/us/en/corporate/biography/pushkar-ranade.html",
+  "SK Hynix": "https://en.wikipedia.org/wiki/SK_Hynix",
+  "hyperscaler": "https://en.wikipedia.org/wiki/Hyperscale_computing",
+  "designing their own chips": "https://www.cnbc.com/2025/11/21/nvidia-gpus-google-tpus-aws-trainium-comparing-the-top-ai-chips.html",
+  "consolidation": "https://en.wikipedia.org/wiki/Semiconductor_consolidation",
+  "AI accelerators": "https://en.wikipedia.org/wiki/AI_accelerator",
+  "majority Nvidia alone": "https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage",
+  "performance or power or area": "https://www.synopsys.com/glossary/what-is-power-performance-area-ppa.html",
+  "SemiAnalysis numbers": "https://semianalysis.com/",
+  "N2": "https://en.wikipedia.org/wiki/2_nm_process",
+  "SRAMs": "https://en.wikipedia.org/wiki/Static_random-access_memory",
+  "RF circuits": "https://en.wikipedia.org/wiki/RFIC",
+  "which you sold off": "https://www.npr.org/2012/04/06/150057676/intel-legends-moore-and-grove-making-it-last",
+  "lead times": "https://www.trendforce.com/news/2026/08/19/news-chip-equipment-crunch-reportedly-pushes-lead-times-to-24-months-giving-chinas-toolmakers-a-boost/",
+  "the partnership you guys have": "https://www.tomshardware.com/tech-industry/semiconductors/intel-joins-elon-musks-terafab-project-intel-is-proud-to-join-the-terafab-project-with-spacex-xai-and-tesla-to-help-refactor-silicon-fab-technology",
+  "Terafab": "https://en.wikipedia.org/wiki/Terafab",
+  "a lot of water": "https://semiengineering.com/how-semiconductor-fabs-use-water/",
+  "clean room": "https://en.wikipedia.org/wiki/Cleanroom",
+  "doubling every 4-5 years": "https://en.wikipedia.org/wiki/Moore%27s_second_law",
+  "Taiwan": "https://en.wikipedia.org/wiki/Semiconductor_industry_in_Taiwan",
+  "Tyler Osborn": "https://www.linkedin.com/in/tyler-osborn-b25296a/",
+  "2D materials": "https://en.wikipedia.org/wiki/Single-layer_materials",
+  "CPU": "https://en.wikipedia.org/wiki/Central_processing_unit",
+  "transistor": "https://en.wikipedia.org/wiki/Transistor",
+  "ruthenium": "https://en.wikipedia.org/wiki/Ruthenium",
+  "capacitor": "https://en.wikipedia.org/wiki/Capacitor",
+  "diode": "https://en.wikipedia.org/wiki/Diode",
+  "Niccolò Machiavelli": {
+   "url": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Machiavelli",
+   "category": "person"
+  },
+  "The Prince": {
+   "url": "https://en.wikipedia.org/wiki/The_Prince",
+   "category": "book"
+  },
+  "Discourses on Livy": {
+   "url": "https://en.wikipedia.org/wiki/Discourses_on_Livy",
+   "category": "book"
+  },
+  "Cesare Borgia": {
+   "url": "https://en.wikipedia.org/wiki/Cesare_Borgia",
+   "category": "person"
+  },
+  "House of Medici": {
+   "url": "https://en.wikipedia.org/wiki/House_of_Medici",
+   "category": "org"
+  },
+  "Girolamo Savonarola": {
+   "url": "https://en.wikipedia.org/wiki/Girolamo_Savonarola",
+   "category": "person"
+  },
+  "Dante Alighieri": {
+   "url": "https://en.wikipedia.org/wiki/Dante_Alighieri",
+   "category": "person"
+  },
+  "Julius Caesar": {
+   "url": "https://en.wikipedia.org/wiki/Julius_Caesar",
+   "category": "person"
+  },
+  "Cicero": {
+   "url": "https://en.wikipedia.org/wiki/Cicero",
+   "category": "person"
+  },
+  "Livy": {
+   "url": "https://en.wikipedia.org/wiki/Livy",
+   "category": "person"
+  },
+  "Aristotle": {
+   "url": "https://en.wikipedia.org/wiki/Aristotle",
+   "category": "person"
+  },
+  "Plato": {
+   "url": "https://en.wikipedia.org/wiki/Plato",
+   "category": "person"
+  },
+  "Thomas Hobbes": {
+   "url": "https://en.wikipedia.org/wiki/Thomas_Hobbes",
+   "category": "person"
+  },
+  "Baruch Spinoza": {
+   "url": "https://en.wikipedia.org/wiki/Baruch_Spinoza",
+   "category": "person"
+  },
+  "Lucretius (De rerum natura)": {
+   "url": "https://en.wikipedia.org/wiki/De_rerum_natura",
+   "category": "book"
+  },
+  "Marsilio Ficino": {
+   "url": "https://en.wikipedia.org/wiki/Marsilio_Ficino",
+   "category": "person"
+  },
+  "Giovanni Pico della Mirandola": {
+   "url": "https://en.wikipedia.org/wiki/Giovanni_Pico_della_Mirandola",
+   "category": "person"
+  },
+  "Giordano Bruno": {
+   "url": "https://en.wikipedia.org/wiki/Giordano_Bruno",
+   "category": "person"
+  },
+  "Johannes Gutenberg": {
+   "url": "https://en.wikipedia.org/wiki/Johannes_Gutenberg",
+   "category": "person"
+  },
+  "printing press": {
+   "url": "https://en.wikipedia.org/wiki/Printing_press",
+   "category": "concept"
+  },
+  "Reformation": {
+   "url": "https://en.wikipedia.org/wiki/Reformation",
+   "category": "concept"
+  },
+  "Holy Roman Empire": {
+   "url": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
+   "category": "concept"
+  },
+  "Charlemagne": {
+   "url": "https://en.wikipedia.org/wiki/Charlemagne",
+   "category": "person"
+  },
+  "Wars of the Roses": {
+   "url": "https://en.wikipedia.org/wiki/Wars_of_the_Roses",
+   "category": "concept"
+  },
+  "Roman Inquisition": {
+   "url": "https://en.wikipedia.org/wiki/Roman_Inquisition",
+   "category": "org"
+  },
+  "Thomas Paine (Common Sense)": {
+   "url": "https://en.wikipedia.org/wiki/Common_Sense",
+   "category": "book"
+  },
+  "Hannibal": {
+   "url": "https://en.wikipedia.org/wiki/Hannibal",
+   "category": "person"
+  },
+  "Guelphs and Ghibellines": {
+   "url": "https://en.wikipedia.org/wiki/Guelphs_and_Ghibellines",
+   "category": "concept"
+  },
+  "Trae Stephens": {
+   "url": "https://x.com/traestephens",
+   "category": "person"
+  },
+  "Delian Asparouhov": {
+   "url": "https://x.com/zebulgar",
+   "category": "person"
+  },
+  "Everett Randle": {
+   "url": "https://x.com/everettrandle",
+   "category": "person"
+  },
+  "Palmer Luckey": {
+   "url": "https://x.com/palmerluckey",
+   "category": "person"
+  },
+  "Scott Nolan": {
+   "url": "https://x.com/ScottNolan",
+   "category": "person"
+  },
+  "Brian Singerman": {
+   "url": "https://x.com/briansin",
+   "category": "person"
+  },
+  "Marc Andreessen": {
+   "url": "https://x.com/pmarca",
+   "category": "person"
+  },
+  "Sam Blond": {
+   "url": "https://x.com/samdblond",
+   "category": "person"
+  },
+  "Samir Kaul": {
+   "url": "https://www.khoslaventures.com/team/samir-kaul",
+   "category": "person"
+  },
+  "Peter Thiel": {
+   "url": "https://en.wikipedia.org/wiki/Peter_Thiel",
+   "category": "person"
+  },
+  "Luke Nosek": {
+   "url": "https://en.wikipedia.org/wiki/Luke_Nosek",
+   "category": "person"
+  },
+  "Jensen Huang": {
+   "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+   "category": "person"
+  },
+  "Elon Musk": {
+   "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+   "category": "person"
+  },
+  "Founders Fund": {
+   "url": "https://en.wikipedia.org/wiki/Founders_Fund",
+   "category": "company"
+  },
+  "Benchmark": {
+   "url": "https://en.wikipedia.org/wiki/Benchmark_(venture_capital_firm)",
+   "category": "company"
+  },
+  "Khosla Ventures": {
+   "url": "https://en.wikipedia.org/wiki/Khosla_Ventures",
+   "category": "company"
+  },
+  "Anduril": {
+   "url": "https://en.wikipedia.org/wiki/Anduril_Industries",
+   "category": "company"
+  },
+  "Varda": {
+   "url": "https://www.varda.com/",
+   "category": "company"
+  },
+  "Bridgewater": {
+   "url": "https://en.wikipedia.org/wiki/Bridgewater_Associates",
+   "category": "company"
+  },
+  "Cognition": {
+   "url": "https://cognition.ai/",
+   "category": "company"
+  },
+  "Ramp": {
+   "url": "https://ramp.com/",
+   "category": "company"
+  },
+  "PayPal Mafia": {
+   "url": "https://en.wikipedia.org/wiki/PayPal_Mafia",
+   "category": "concept"
+  },
+  "Overton window": {
+   "url": "https://en.wikipedia.org/wiki/Overton_window",
+   "category": "concept"
+  },
+  "Thucydides Trap": {
+   "url": "https://en.wikipedia.org/wiki/Thucydides_Trap",
+   "category": "concept"
+  },
+  "ruinous empathy": {
+   "url": "https://www.radicalcandor.com/blog/criticism-ruinous-empathy",
+   "category": "concept"
+  },
+  "IRR": {
+   "url": "https://en.wikipedia.org/wiki/Internal_rate_of_return",
+   "category": "jargon"
+  },
+  "Series A": {
+   "url": "https://en.wikipedia.org/wiki/Series_A_round",
+   "category": "jargon"
+  },
+  "seed round": {
+   "url": "https://en.wikipedia.org/wiki/Seed_money",
+   "category": "jargon"
+  },
+  "down round": {
+   "url": "https://carta.com/learn/startups/fundraising/down-rounds/",
+   "category": "jargon"
+  },
+  "Zero to One": {
+   "url": "https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296",
+   "category": "book"
+  },
+  "Chips Act": {
+   "url": "https://en.wikipedia.org/wiki/CHIPS_and_Science_Act",
+   "category": "org"
+  },
+  "3Blue1Brown": {
+   "url": "https://en.wikipedia.org/wiki/3Blue1Brown",
+   "category": "person"
+  },
+  "International Math Olympiad": {
+   "url": "https://en.wikipedia.org/wiki/International_Mathematical_Olympiad",
+   "category": "concept"
+  },
+  "Riemann hypothesis": {
+   "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+   "category": "concept"
+  },
+  "Riemann zeta function": {
+   "url": "https://en.wikipedia.org/wiki/Riemann_zeta_function",
+   "category": "concept"
+  },
+  "combinatorics": {
+   "url": "https://en.wikipedia.org/wiki/Combinatorics",
+   "category": "concept"
+  },
+  "Hugh Montgomery": {
+   "url": "https://en.wikipedia.org/wiki/Hugh_Lowell_Montgomery",
+   "category": "person"
+  },
+  "Montgomery's pair correlation conjecture": {
+   "url": "https://en.wikipedia.org/wiki/Montgomery%27s_pair_correlation_conjecture",
+   "category": "concept"
+  },
+  "Freeman Dyson": {
+   "url": "https://en.wikipedia.org/wiki/Freeman_Dyson",
+   "category": "person"
+  },
+  "Institute for Advanced Study": {
+   "url": "https://en.wikipedia.org/wiki/Institute_for_Advanced_Study",
+   "category": "org"
+  },
+  "Hermitian matrix": {
+   "url": "https://en.wikipedia.org/wiki/Hermitian_matrix",
+   "category": "concept"
+  },
+  "random matrix theory": {
+   "url": "https://en.wikipedia.org/wiki/Random_matrix",
+   "category": "concept"
+  },
+  "Fermat's Last Theorem": {
+   "url": "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem",
+   "category": "concept"
+  },
+  "elliptic curve": {
+   "url": "https://en.wikipedia.org/wiki/Elliptic_curve",
+   "category": "concept"
+  },
+  "modular form": {
+   "url": "https://en.wikipedia.org/wiki/Modular_form",
+   "category": "concept"
+  },
+  "unit distance conjecture": {
+   "url": "https://mathworld.wolfram.com/ErdosUnitDistanceProblem.html",
+   "category": "concept"
+  },
+  "Évariste Galois": {
+   "url": "https://en.wikipedia.org/wiki/%C3%89variste_Galois",
+   "category": "person"
+  },
+  "Galois theory": {
+   "url": "https://en.wikipedia.org/wiki/Galois_theory",
+   "category": "concept"
+  },
+  "Abel–Ruffini theorem": {
+   "url": "https://en.wikipedia.org/wiki/Abel%E2%80%93Ruffini_theorem",
+   "category": "concept"
+  },
+  "Niels Henrik Abel": {
+   "url": "https://en.wikipedia.org/wiki/Niels_Henrik_Abel",
+   "category": "person"
+  },
+  "quadratic formula": {
+   "url": "https://en.wikipedia.org/wiki/Quadratic_formula",
+   "category": "concept"
+  },
+  "Joseph-Louis Lagrange": {
+   "url": "https://en.wikipedia.org/wiki/Joseph-Louis_Lagrange",
+   "category": "person"
+  },
+  "Joseph Liouville": {
+   "url": "https://en.wikipedia.org/wiki/Joseph_Liouville",
+   "category": "person"
+  },
+  "Murray Gell-Mann": {
+   "url": "https://en.wikipedia.org/wiki/Murray_Gell-Mann",
+   "category": "person"
+  },
+  "quark": {
+   "url": "https://en.wikipedia.org/wiki/Quark",
+   "category": "concept"
+  },
+  "Nicolaus Copernicus": {
+   "url": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus",
+   "category": "person"
+  },
+  "Ptolemy": {
+   "url": "https://en.wikipedia.org/wiki/Ptolemy",
+   "category": "person"
+  },
+  "deferent and epicycle": {
+   "url": "https://en.wikipedia.org/wiki/Deferent_and_epicycle",
+   "category": "concept"
+  },
+  "Johannes Kepler": {
+   "url": "https://en.wikipedia.org/wiki/Johannes_Kepler",
+   "category": "person"
+  },
+  "Tycho Brahe": {
+   "url": "https://en.wikipedia.org/wiki/Tycho_Brahe",
+   "category": "person"
+  },
+  "Isaac Newton": {
+   "url": "https://en.wikipedia.org/wiki/Isaac_Newton",
+   "category": "person"
+  },
+  "Newton's law of universal gravitation": {
+   "url": "https://en.wikipedia.org/wiki/Newton%27s_law_of_universal_gravitation",
+   "category": "concept"
+  },
+  "general relativity": {
+   "url": "https://en.wikipedia.org/wiki/General_relativity",
+   "category": "concept"
+  },
+  "stellar parallax": {
+   "url": "https://en.wikipedia.org/wiki/Stellar_parallax",
+   "category": "concept"
+  },
+  "special relativity": {
+   "url": "https://en.wikipedia.org/wiki/Special_relativity",
+   "category": "concept"
+  },
+  "equivalence principle": {
+   "url": "https://en.wikipedia.org/wiki/Equivalence_principle",
+   "category": "concept"
+  },
+  "geodesic": {
+   "url": "https://en.wikipedia.org/wiki/Geodesics_in_general_relativity",
+   "category": "concept"
+  },
+  "event horizon": {
+   "url": "https://en.wikipedia.org/wiki/Event_horizon",
+   "category": "concept"
+  },
+  "Schwarzschild radius": {
+   "url": "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+   "category": "concept"
+  },
+  "Schwarzschild metric": {
+   "url": "https://en.wikipedia.org/wiki/Schwarzschild_metric",
+   "category": "concept"
+  },
+  "Karl Schwarzschild": {
+   "url": "https://en.wikipedia.org/wiki/Karl_Schwarzschild",
+   "category": "person"
+  },
+  "Kerr metric": {
+   "url": "https://en.wikipedia.org/wiki/Kerr_metric",
+   "category": "concept"
+  },
+  "frame-dragging": {
+   "url": "https://en.wikipedia.org/wiki/Frame-dragging",
+   "category": "concept"
+  },
+  "Penrose diagram": {
+   "url": "https://en.wikipedia.org/wiki/Penrose_diagram",
+   "category": "concept"
+  },
+  "Roger Penrose": {
+   "url": "https://en.wikipedia.org/wiki/Roger_Penrose",
+   "category": "person"
+  },
+  "Penrose–Hawking singularity theorems": {
+   "url": "https://en.wikipedia.org/wiki/Penrose%E2%80%93Hawking_singularity_theorems",
+   "category": "concept"
+  },
+  "Hawking radiation": {
+   "url": "https://en.wikipedia.org/wiki/Hawking_radiation",
+   "category": "concept"
+  },
+  "black hole thermodynamics": {
+   "url": "https://en.wikipedia.org/wiki/Black_hole_thermodynamics",
+   "category": "concept"
+  },
+  "Einstein field equations": {
+   "url": "https://en.wikipedia.org/wiki/Einstein_field_equations",
+   "category": "concept"
+  },
+  "stress–energy tensor": {
+   "url": "https://en.wikipedia.org/wiki/Stress%E2%80%93energy_tensor",
+   "category": "concept"
+  },
+  "Ricci curvature": {
+   "url": "https://en.wikipedia.org/wiki/Ricci_curvature",
+   "category": "concept"
+  },
+  "cosmological constant": {
+   "url": "https://en.wikipedia.org/wiki/Cosmological_constant",
+   "category": "concept"
+  },
+  "anti-de Sitter space": {
+   "url": "https://en.wikipedia.org/wiki/Anti-de_Sitter_space",
+   "category": "concept"
+  },
+  "Nordström's theory of gravitation": {
+   "url": "https://en.wikipedia.org/wiki/Nordstr%C3%B6m%27s_theory_of_gravitation",
+   "category": "concept"
+  },
+  "Gunnar Nordström": {
+   "url": "https://en.wikipedia.org/wiki/Gunnar_Nordstr%C3%B6m",
+   "category": "person"
+  },
+  "gravitational lens": {
+   "url": "https://en.wikipedia.org/wiki/Gravitational_lens",
+   "category": "concept"
+  },
+  "gravitational time dilation": {
+   "url": "https://en.wikipedia.org/wiki/Gravitational_time_dilation",
+   "category": "concept"
+  },
+  "Mercator projection": {
+   "url": "https://en.wikipedia.org/wiki/Mercator_projection",
+   "category": "concept"
+  },
+  "Poincaré disk model": {
+   "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_disk_model",
+   "category": "concept"
+  },
+  "Arthur Eddington": {
+   "url": "https://en.wikipedia.org/wiki/Arthur_Eddington",
+   "category": "person"
+  },
+  "Eddington experiment": {
+   "url": "https://en.wikipedia.org/wiki/Eddington_experiment",
+   "category": "concept"
+  },
+  "Tests of general relativity": {
+   "url": "https://en.wikipedia.org/wiki/Tests_of_general_relativity",
+   "category": "concept"
+  },
+  "Sagittarius A*": {
+   "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+   "category": "concept"
+  },
+  "LIGO": {
+   "url": "https://en.wikipedia.org/wiki/LIGO",
+   "category": "org"
+  },
+  "wormhole": {
+   "url": "https://en.wikipedia.org/wiki/Wormhole",
+   "category": "concept"
+  },
+  "spaghettification": {
+   "url": "https://en.wikipedia.org/wiki/Spaghettification",
+   "category": "concept"
+  },
+  "anomaly cancellation": {
+   "url": "https://en.wikipedia.org/wiki/Anomaly_%28physics%29",
+   "category": "concept"
+  },
+  "no-cloning theorem": {
+   "url": "https://en.wikipedia.org/wiki/No-cloning_theorem",
+   "category": "concept"
+  },
+  "Shor's algorithm": {
+   "url": "https://en.wikipedia.org/wiki/Shor%27s_algorithm",
+   "category": "concept"
+  },
+  "Grover's algorithm": {
+   "url": "https://en.wikipedia.org/wiki/Grover%27s_algorithm",
+   "category": "concept"
+  },
+  "Lean (proof assistant)": {
+   "url": "https://en.wikipedia.org/wiki/Lean_%28proof_assistant%29",
+   "category": "product"
+  },
+  "P versus NP problem": {
+   "url": "https://en.wikipedia.org/wiki/P_versus_NP_problem",
+   "category": "concept"
+  },
+  "Discovery of Neptune": {
+   "url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune",
+   "category": "concept"
+  },
+  "Vulcan (hypothetical planet)": {
+   "url": "https://en.wikipedia.org/wiki/Vulcan_%28hypothetical_planet%29",
+   "category": "concept"
+  },
+  "Stephen Hawking": {
+   "url": "https://en.wikipedia.org/wiki/Stephen_Hawking",
+   "category": "person"
+  },
+  "Jacob Bekenstein": {
+   "url": "https://en.wikipedia.org/wiki/Jacob_Bekenstein",
+   "category": "person"
+  },
+  "Roy Kerr": {
+   "url": "https://en.wikipedia.org/wiki/Roy_Kerr",
+   "category": "person"
+  },
+  "Karl Popper": {
+   "url": "https://en.wikipedia.org/wiki/Karl_Popper",
+   "category": "person"
+  },
+  "Paul Erdős": {
+   "url": "https://en.wikipedia.org/wiki/Paul_Erd%C5%91s",
+   "category": "person"
+  },
+  "Terence Tao": {
+   "url": "https://en.wikipedia.org/wiki/Terence_Tao",
+   "category": "person"
+  },
+  "Pierre-Simon Laplace": {
+   "url": "https://en.wikipedia.org/wiki/Pierre-Simon_Laplace",
+   "category": "person"
+  },
+  "James Clerk Maxwell": {
+   "url": "https://en.wikipedia.org/wiki/James_Clerk_Maxwell",
+   "category": "person"
+  },
+  "Event Horizon Telescope": {
+   "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+   "category": "org"
+  },
+  "Standard Model": {
+   "url": "https://en.wikipedia.org/wiki/Standard_Model",
+   "category": "concept"
+  },
+  "Higgs boson": {
+   "url": "https://en.wikipedia.org/wiki/Higgs_boson",
+   "category": "concept"
+  },
+  "Grand Unified Theory": {
+   "url": "https://en.wikipedia.org/wiki/Grand_Unified_Theory",
+   "category": "concept"
+  },
+  "dark matter": {
+   "url": "https://en.wikipedia.org/wiki/Dark_matter",
+   "category": "concept"
+  },
+  "gravitational redshift": {
+   "url": "https://en.wikipedia.org/wiki/Gravitational_redshift",
+   "category": "concept"
+  },
+  "light cone": {
+   "url": "https://en.wikipedia.org/wiki/Light_cone",
+   "category": "concept"
+  },
+  "tidal force": {
+   "url": "https://en.wikipedia.org/wiki/Tidal_force",
+   "category": "concept"
+  },
+  "escape velocity": {
+   "url": "https://en.wikipedia.org/wiki/Escape_velocity",
+   "category": "concept"
+  },
+  "Tsiolkovsky rocket equation": {
+   "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation",
+   "category": "concept"
+  },
+  "inverse-square law": {
+   "url": "https://en.wikipedia.org/wiki/Inverse-square_law",
+   "category": "concept"
+  },
+  "gravitational constant": {
+   "url": "https://en.wikipedia.org/wiki/Gravitational_constant",
+   "category": "concept"
+  },
+  "centrifugal force": {
+   "url": "https://en.wikipedia.org/wiki/Centrifugal_force",
+   "category": "concept"
+  },
+  "Coriolis force": {
+   "url": "https://en.wikipedia.org/wiki/Coriolis_force",
+   "category": "concept"
+  },
+  "annus mirabilis papers": {
+   "url": "https://en.wikipedia.org/wiki/Annus_mirabilis_papers",
+   "category": "concept"
+  },
+  "qubit": {
+   "url": "https://en.wikipedia.org/wiki/Qubit",
+   "category": "jargon"
+  },
+  "Bell Labs": {
+   "url": "https://en.wikipedia.org/wiki/Bell_Labs",
+   "category": "org"
+  },
+  "Noam Brown, who is a researcher": {
+   "url": "https://x.com/polynoamial",
+   "category": "person"
+  },
+  "Terry Tao": {
+   "url": "https://en.wikipedia.org/wiki/Terence_Tao",
+   "category": "person"
+  },
+  "Toby Ord": {
+   "url": "https://en.wikipedia.org/wiki/Toby_Ord",
+   "category": "person"
+  },
+  "Jakub": {
+   "url": "https://en.wikipedia.org/wiki/Jakub_Pachocki",
+   "category": "person"
+  },
+  "130 billion tokens over 88 hours": {
+   "url": "https://openai.com/index/navier-stokes-solution/",
+   "category": "news"
+  },
+  "Navier-Stokes": {
+   "url": "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness",
+   "category": "concept"
+  },
+  "blog post recently on internal acceleration at OpenAI": {
+   "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+   "category": "primary"
+  },
+  "IMO gold": {
+   "url": "https://x.com/OpenAI/status/1946594928945148246",
+   "category": "news"
+  },
+  "research showing that it’s fine as long as you don’t do it a lot": {
+   "url": "https://openai.com/index/chain-of-thought-monitoring/",
+   "category": "primary"
+  },
+  "monitorability is degrading": {
+   "url": "https://openai.com/index/evaluating-chain-of-thought-monitorability/",
+   "category": "primary"
+  },
+  "o1 and the reasoning models": {
+   "url": "https://en.wikipedia.org/wiki/OpenAI_o1",
+   "category": "product"
+  },
+  "DaVinci": {
+   "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+   "category": "product"
+  },
+  "multi-agent systems": {
+   "url": "https://en.wikipedia.org/wiki/Multi-agent_system",
+   "category": "concept"
+  },
+  "test-time compute": {
+   "url": "https://openai.com/index/learning-to-reason-with-llms/",
+   "category": "primary"
+  },
+  "neural nets": {
+   "url": "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)",
+   "category": "concept"
+  },
+  "sycophancy": {
+   "url": "https://openai.com/index/sycophancy-in-gpt-4o/",
+   "category": "primary"
+  },
+  "local minimum": {
+   "url": "https://en.wikipedia.org/wiki/Local_optimum",
+   "category": "jargon"
+  },
+  "infinite curriculum": {
+   "url": "https://en.wikipedia.org/wiki/Curriculum_learning",
+   "category": "jargon"
+  },
+  "self-play": {
+   "url": "https://en.wikipedia.org/wiki/Self-play_(reinforcement_learning_technique)",
+   "category": "jargon"
+  },
+  "air gapped": {
+   "url": "https://en.wikipedia.org/wiki/Air_gap_(networking)",
+   "category": "jargon"
+  },
+  "temperature sensors": {
+   "url": "https://arxiv.org/abs/1503.07919",
+   "category": "paper"
+  },
+  "hash function": {
+   "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+   "category": "jargon"
+  },
+  "AlphaZero": {
+   "url": "https://en.wikipedia.org/wiki/AlphaZero",
+   "category": "product"
+  },
+  "poker": {
+   "url": "https://en.wikipedia.org/wiki/Pluribus_(poker_bot)",
+   "category": "product"
+  },
+  "Diplomacy": {
+   "url": "https://en.wikipedia.org/wiki/Diplomacy_(game)",
+   "category": "concept"
+  },
+  "two-player zero-sum": {
+   "url": "https://en.wikipedia.org/wiki/Zero-sum_game",
+   "category": "concept"
+  },
+  "minimax": {
+   "url": "https://en.wikipedia.org/wiki/Minimax",
+   "category": "concept"
+  },
+  "like Go": {
+   "url": "https://en.wikipedia.org/wiki/Go_(game)",
+   "category": "concept"
+  },
+  "GSM8K": {
+   "url": "https://arxiv.org/abs/2110.14168",
+   "category": "paper"
+  },
+  "MATH benchmark": {
+   "url": "https://arxiv.org/abs/2103.03874",
+   "category": "paper"
+  },
+  "AIME": {
+   "url": "https://en.wikipedia.org/wiki/American_Invitational_Mathematics_Examination",
+   "category": "concept"
+  },
+  "USA Mathematics Olympiad": {
+   "url": "https://en.wikipedia.org/wiki/United_States_of_America_Mathematical_Olympiad",
+   "category": "concept"
+  },
+  "Erdős problems": {
+   "url": "https://www.erdosproblems.com/",
+   "category": "primary"
+  },
+  "Cartesian grid": {
+   "url": "https://en.wikipedia.org/wiki/Cartesian_coordinate_system",
+   "category": "concept"
+  },
+  "billionth digit of pi": {
+   "url": "https://en.wikipedia.org/wiki/Approximations_of_%CF%80",
+   "category": "concept"
+  },
+  "SATs": {
+   "url": "https://en.wikipedia.org/wiki/SAT",
+   "category": "concept"
+  },
+  "ancient Sumeria": {
+   "url": "https://en.wikipedia.org/wiki/Sumer",
+   "category": "concept"
+  },
+  "E. coli": {
+   "url": "https://en.wikipedia.org/wiki/Escherichia_coli",
+   "category": "concept"
+  },
+  "Amdahl’s law": {
+   "url": "https://en.wikipedia.org/wiki/Amdahl%27s_law",
+   "category": "concept"
+  },
+  "the Aztecs lost control to Cortés": {
+   "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+   "category": "concept"
+  },
+  "Mughals": {
+   "url": "https://en.wikipedia.org/wiki/Mughal_Empire",
+   "category": "concept"
+  },
+  "East India Trading Company": {
+   "url": "https://en.wikipedia.org/wiki/East_India_Company",
+   "category": "company"
+  },
+  "anthropomorphizing": {
+   "url": "https://en.wikipedia.org/wiki/Anthropomorphism",
+   "category": "concept"
+  },
+  "hunter-gatherer": {
+   "url": "https://en.wikipedia.org/wiki/Hunter-gatherer",
+   "category": "concept"
+  },
+  "comparative advantage": {
+   "url": "https://en.wikipedia.org/wiki/Comparative_advantage",
+   "category": "concept"
+  },
+  "startups disrupt incumbents": {
+   "url": "https://en.wikipedia.org/wiki/Disruptive_innovation",
+   "category": "concept"
+  },
+  "Astra": {
+   "url": "https://en.wikipedia.org/wiki/GPT-6_Astra",
+   "category": "product"
+  },
+  "OpenAI–HuggingFace incident": {
+   "url": "https://en.wikipedia.org/wiki/OpenAI%E2%80%93HuggingFace_incident",
+   "category": "event"
+  },
+  "pacing the frontier": {
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+   "category": "essay"
+  },
+  "Toby Ord's post on mathematics": {
+   "url": "https://www.tobyord.com/writing/mathematics-is-more-than-proof",
+   "category": "essay"
+  },
+  "Erdős problems (Quanta)": {
+   "url": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/",
+   "category": "news"
+  },
+  "AI math progress (WSJ)": {
+   "url": "https://www.wsj.com/tech/ai/ai-math-riemann-hypothesis-anthropic-openai-22f98a87",
+   "category": "news"
+  },
+  "Terence Tao on AI and math (Atlantic)": {
+   "url": "https://www.theatlantic.com/technology/2026/02/ai-math-terrance-tao/686107/",
+   "category": "news"
+  },
+  "AlphaGo versus Fan Hui": {
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Fan_Hui",
+   "category": "concept"
+  },
+  "AlphaGo versus Lee Sedol": {
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+   "category": "concept"
+  },
+  "looped transformers": {
+   "url": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and",
+   "category": "jargon"
+  },
+  "monitorability": {
+   "url": "https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/",
+   "category": "primary"
+  },
+  "global workspace / observability": {
+   "url": "https://www.anthropic.com/research/global-workspace",
+   "category": "primary"
+  },
+  "Deep Research": {
+   "url": "https://openai.com/index/introducing-deep-research/",
+   "category": "product"
+  },
+  "machine learning": {
+   "url": "https://en.wikipedia.org/wiki/Machine_learning",
+   "category": "concept"
+  },
+  "online learning": {
+   "url": "https://en.wikipedia.org/wiki/Online_machine_learning",
+   "category": "concept"
+  },
+  "Alignment Research Center": {
+   "url": "https://alignment.org",
+   "category": "org"
+  },
+  "He recently joined OpenAI's board": {
+   "url": "https://openai.com/index/paul-christiano-joins-openai-foundation-board/",
+   "category": "news"
+  },
+  "US Government AI Safety Institute": {
+   "url": "https://www.nist.gov/caisi",
+   "category": "org"
+  },
+  "alignment": {
+   "url": "https://en.wikipedia.org/wiki/AI_alignment",
+   "category": "concept"
+  },
+  "intelligence explosion": {
+   "url": "https://en.wikipedia.org/wiki/Technological_singularity",
+   "category": "concept"
+  },
+  "Paul Christiano ep: the security of frontier labs is not strong enough": {
+   "url": "https://www.rand.org/pubs/research_briefs/RBA2849-1.html",
+   "category": "paper"
+  },
+  "Paul Christiano ep: the process of AI development itself is increasingly automat": {
+   "url": "https://newsletter.forethought.org/p/will-ai-r-and-d-automation-cause",
+   "category": "paper"
+  },
+  "Paul Christiano ep: hundreds of results in math coming out of recent OpenAI syst": {
+   "url": "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers",
+   "category": "news"
+  },
+  "as well as Anthropic systems": {
+   "url": "https://www.wsj.com/tech/ai/ai-math-riemann-hypothesis-anthropic-openai-22f98a87",
+   "category": "news"
+  },
+  "compute bottlenecks": {
+   "url": "https://www.forethought.org/research/will-compute-bottlenecks-prevent-a-software-intelligence-explosion",
+   "category": "paper"
+  },
+  "Paul Christiano ep: reporting from Anthropic and METR on the net effect of AI sy": {
+   "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+   "category": "news"
+  },
+  "RL algorithms": {
+   "url": "https://en.wikipedia.org/wiki/Reinforcement_learning",
+   "category": "concept"
+  },
+  "production function": {
+   "url": "https://en.wikipedia.org/wiki/Production_function",
+   "category": "concept"
+  },
+  "decisive advantage": {
+   "url": "https://aiimpacts.org/soft-takeoff-can-still-lead-to-decisive-strategic-advantage/",
+   "category": "concept"
+  },
+  "CNNs": {
+   "url": "https://en.wikipedia.org/wiki/Convolutional_neural_network",
+   "category": "concept"
+  },
+  "image labeling": {
+   "url": "https://en.wikipedia.org/wiki/ImageNet",
+   "category": "concept"
+  },
+  "algorithmic progress": {
+   "url": "https://epoch.ai/blog/algorithmic-progress-in-language-models",
+   "category": "paper"
+  },
+  "scaling training": {
+   "url": "https://en.wikipedia.org/wiki/Neural_scaling_law",
+   "category": "concept"
+  },
+  "tamper with the observations": {
+   "url": "https://www.alignmentforum.org/posts/inALbAqdx63KTaGgs/benchmarks-for-detecting-measurement-tampering-redwood",
+   "category": "paper"
+  },
+  "Paul Christiano ep: a ton of AI systems were trained to do a cyber task": {
+   "url": "https://arxiv.org/abs/2605.11086",
+   "category": "paper"
+  },
+  "Paul Christiano ep: How will a grader detect and penalize cheating?": {
+   "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+   "category": "news"
+  },
+  "Paul Christiano ep: compromising an OpenAI cluster, becoming admin on that clust": {
+   "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+   "category": "news"
+  },
+  "move laterally": {
+   "url": "https://sentinelone.com/cybersecurity-101/threat-intelligence/lateral-movement",
+   "category": "concept"
+  },
+  "Paul Christiano ep: played this whack-a-mole game of saying it's bad whenever th": {
+   "url": "https://openai.com/index/chain-of-thought-monitoring/",
+   "category": "paper"
+  },
+  "Paul Christiano ep: systems that internalize this motivation to get a lot of sco": {
+   "url": "https://blog.redwoodresearch.org/p/fitness-seekers-generalizing-the",
+   "category": "paper"
+  },
+  "a second species": {
+   "url": "https://www.lesswrong.com/s/PKKsrXtuptWzaKCjr/p/8xRSjC76HasLnMGSf",
+   "category": "paper"
+  },
+  "exfiltrate the weights": {
+   "url": "https://www.emergentmind.com/topics/model-weight-exfiltration",
+   "category": "concept"
+  },
+  "Xi Jinping": {
+   "url": "https://en.wikipedia.org/wiki/Xi_Jinping",
+   "category": "person"
+  },
+  "GPUs": {
+   "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+   "category": "concept"
+  },
+  "super persuasion": {
+   "url": "https://www.greaterwrong.com/posts/FZxJ7EBhfhZLdffXT/powerful-misaligned-ais-may-be-extremely-persuasive",
+   "category": "concept"
+  },
+  "the whole semiconductor supply chain": {
+   "url": "https://www.csis.org/analysis/mapping-semiconductor-supply-chain-critical-role-indo-pacific-region",
+   "category": "concept"
+  },
+  "algorithmic secrets": {
+   "url": "https://situational-awareness.ai/lock-down-the-labs",
+   "category": "paper"
+  },
+  "warning shots": {
+   "url": "https://www.lesswrong.com/posts/GKtwwqusm4vxqkChc/preparing-for-a-warning-shot",
+   "category": "concept"
+  },
+  "Paul Christiano ep: extremely close behind US AI developers": {
+   "url": "https://epoch.ai/data-insights/us-vs-china-eci",
+   "category": "paper"
+  },
+  "the monorepo": {
+   "url": "https://en.wikipedia.org/wiki/Monorepo",
+   "category": "concept"
+  },
+  "Paul Christiano ep: Hacktron, within a couple days of trying, gained access": {
+   "url": "https://www.tomshardware.com/tech-industry/cyber-security/hackers-breach-openai-using-claude-tools-gaining-access-to-employee-accounts-and-the-companys-internal-codebase-initiating-a-harmless-pull-request-as-proof-of-the-hack",
+   "category": "news"
+  },
+  "pull requests": {
+   "url": "https://docs.github.com/articles/using-pull-requests",
+   "category": "concept"
+  },
+  "Paul Christiano ep: Cathedral, which is another random cybersecurity startup, wa": {
+   "url": "https://www.washingtonpost.com/technology/2026/10/26/researchers-cybersecurity-start-up-cathedral-got-inside-anthropic/",
+   "category": "news"
+  },
+  "Paul Christiano ep: Are we eight months ahead of China, or 12 months ahead of Ch": {
+   "url": "https://ifp.org/how-to-increase-americas-ai-lead-over-china/",
+   "category": "news"
+  },
+  "security posture": {
+   "url": "https://csrc.nist.gov/glossary/term/security_posture",
+   "category": "concept"
+  },
+  "Paul Christiano ep: the number of vulnerabilities that are being discovered acro": {
+   "url": "https://helpnetsecurity.com/2026/05/26/anthropic-project-glasswing-update",
+   "category": "news"
+  },
+  "state-level actors couldn't infiltrate them": {
+   "url": "https://www.rand.org/pubs/research_briefs/RBA2849-1.html",
+   "category": "paper"
+  },
+  "Paul Christiano ep: the intelligence agencies of foreign adversaries could do th": {
+   "url": "https://www.washingtontechnology.com/companies/2026/07/us-ai-labs-are-emerging-target-foreign-spies-experts-warn-congress/414958/?oref=wt-next-story",
+   "category": "news"
+  },
+  "Paul Christiano ep: a lot of this discussion about pacing": {
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+   "category": "paper"
+  },
+  "Bernie Sanders": {
+   "url": "https://www.aljazeera.com/economy/2026/3/26/us-lawmakers-push-for-pause-in-data-centres-until-ai-safeguards-in-place",
+   "category": "news"
+  },
+  "sim-to-real gap": {
+   "url": "https://www.emergentmind.com/topics/sim2real-transfer-method",
+   "category": "concept"
+  },
+  "unit test": {
+   "url": "https://en.wikipedia.org/wiki/Unit_testing",
+   "category": "concept"
+  },
+  "which transfer to new tasks": {
+   "url": "https://en.wikipedia.org/wiki/Transfer_learning",
+   "category": "concept"
+  },
+  "reinforcement learning environments": {
+   "url": "https://techcrunch.com/2025/09/21/silicon-valley-bets-big-on-environments-to-train-ai-agents/",
+   "category": "concept"
+  },
+  "back-testing": {
+   "url": "https://en.wikipedia.org/wiki/Backtesting",
+   "category": "concept"
+  },
+  "Paul Christiano ep: every month we're doubling the amount of internal use of AI": {
+   "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+   "category": "news"
+  },
+  "GPT-3.5": {
+   "url": "https://techcrunch.com/2022/12/01/while-anticipation-builds-for-gpt-4-openai-quietly-releases-gpt-3-5/",
+   "category": "product"
+  },
+  "Paul Christiano ep: including the biggest open problems in mathematics": {
+   "url": "https://openai.com/index/ten-advances-in-mathematics/",
+   "category": "news"
+  },
+  "Paul Christiano ep: making entire video games from scratch": {
+   "url": "https://openai.com/index/playco-game-prototyping-with-astra",
+   "category": "news"
+  },
+  "Paul Christiano ep: go paint some painting of the San Francisco Bridge on a phys": {
+   "url": "https://www.humanoidsdaily.com/news/the-openai-of-robotics-debate-reignites-as-gpt-6-astra-paints-in-real-life",
+   "category": "news"
+  },
+  "Paul Christiano ep: Go drive this car that we've hooked up to the equipment": {
+   "url": "https://officechai.com/ai/driving-bench-gpt-6-astra-becomes-first-model-to-drive-a-real-car-through-a-course/",
+   "category": "news"
+  },
+  "GPT-5": {
+   "url": "https://en.wikipedia.org/wiki/GPT-5",
+   "category": "product"
+  },
+  "Paul Christiano ep: a rocket that can get hundreds of tons of cargo to orbit": {
+   "url": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+   "category": "product"
+  },
+  "this new result from METR": {
+   "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+   "category": "paper"
+  },
+  "Epoch Capabilities Index": {
+   "url": "https://epoch.ai/benchmarks/eci",
+   "category": "concept"
+  },
+  "Paul Christiano ep: the stock market took a big tumult": {
+   "url": "https://fortune.com/2026/11/05/tech-stocks-are-suffering-the-biggest-selloff-since-covid-as-investors-see-premature-end-to-ai-datacenter-boom/",
+   "category": "news"
+  },
+  "Paul Christiano ep: In Q3, Anthropic's revenue grew something like $5.4 billion": {
+   "url": "https://thenextweb.com/news/anthropic-ipo-filing-17bn-revenue-commitments",
+   "category": "news"
+  },
+  "Claude for Law": {
+   "url": "https://techcrunch.com/2026/05/12/the-ai-legal-services-industry-is-heating-up-anthropic-is-getting-in-on-the-action",
+   "category": "product"
+  },
+  "Claude for Finance": {
+   "url": "https://www.anthropic.com/news/claude-for-financial-services?lang=us",
+   "category": "product"
+  },
+  "AI winters": {
+   "url": "https://en.wikipedia.org/wiki/AI_winter",
+   "category": "concept"
+  },
+  "pacing letter": {
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+   "category": "paper"
+  },
+  "Opus 5.5": {
+   "url": "https://anthropic.com/news/claude-opus-5-5",
+   "category": "product"
+  },
+  "post-training": {
+   "url": "https://www.interconnects.ai/p/the-state-of-post-training-2025",
+   "category": "concept"
+  },
+  "Stalin": {
+   "url": "https://en.wikipedia.org/wiki/Joseph_Stalin",
+   "category": "person"
+  },
+  "interpretability": {
+   "url": "https://en.wikipedia.org/wiki/Mechanistic_interpretability",
+   "category": "concept"
+  },
+  "Paul Christiano ep: the mathematical version of that hope": {
+   "url": "https://alignment.org/blog/a-birds-eye-view-of-arcs-research",
+   "category": "paper"
+  },
+  "two saving throws": {
+   "url": "https://en.wikipedia.org/wiki/Saving_throw",
+   "category": "concept"
+  },
+  "summarize the Hugging Face incident (METR report PDF)": {
+   "url": "https://metr.org/hugging-face-incident-report-aug-2026.pdf",
+   "category": "paper"
+  },
+  "Black October (cybersecurity moment)": {
+   "url": "https://en.wikipedia.org/wiki/Black_October_(information_security)",
+   "category": "news"
+  },
+  "PRC": {
+   "url": "https://en.wikipedia.org/wiki/China",
+   "category": "concept"
+  },
+  "ARC (Alignment Research Center, abbreviation)": {
+   "url": "https://www.alignment.org/",
+   "category": "org"
+  },
+  "exploits": {
+   "url": "https://en.wikipedia.org/wiki/Exploit_(computer_security)",
+   "category": "concept"
+  }
+ }
+}
