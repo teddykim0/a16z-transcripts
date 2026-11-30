@@ -58,7 +58,7 @@ def stutter(s):
     s = re.sub(r"\b(\w{1,3})-(?:\1-)*(\1\w*)", r"\2", s, flags=re.I)
     s = re.sub(r"\b([A-Za-z])-([A-Za-z])-(\w+)", r"\3", s)
     # "Fir- first", "p- the", "h- how": dangling fragment + space -> drop fragment
-    s = re.sub(r"\b\w{1,4}- (?=\w)", "", s)
+    s = re.sub(r"(?<![\w'’])\w{1,4}- (?=\w)", "", s)  # not after an apostrophe (fixed 2026-11-30)
     # immediate word repeats: "some, some" / "the the" / "going, going"
     for _ in range(2):
         s = re.sub(r"\b(\w+(?:'\w+)?)(,? \1\b)+", r"\1", s, flags=re.I)

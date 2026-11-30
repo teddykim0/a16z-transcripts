@@ -9,7 +9,7 @@
    "For jargon, prefer a clear explainer over Wikipedia when one exists (see the source playbook in critical/linking-guide.md).",
    "VC and founder guests usually link to their firm's team page or X profile, not Wikipedia. a16z people link to their a16z.com team page when one exists."
   ],
-  "last_updated": "2026-11-30 (synced with later episodes)"
+  "last_updated": "2026-11-30 (Fradkin & Casado)"
  },
  "entities": {
   "OpenAI": "https://en.wikipedia.org/wiki/OpenAI",
@@ -2775,6 +2775,86 @@
   "coding agents": {
    "url": "https://cursor.com/help/ai-features/coding-agents",
    "category": "concept"
+  },
+  "Andrey Fradkin (guest bio)": {
+   "url": "https://www.bu.edu/questrom/profiles/andrey-fradkin",
+   "category": "primary"
+  },
+  "Justified Posteriors (podcast)": {
+   "url": "https://empiricrafting.substack.com/podcast",
+   "category": "product"
+  },
+  "Jeffrey Rohlfs, 'A Theory of Interdependent Demand for a Communications Service' (Bell Journal of Economics, 1974)": {
+   "url": "https://ideas.repec.org/a/rje/bellje/v5y1974ispringp16-37.html",
+   "category": "paper"
+  },
+  "Katz & Shapiro, 'Network Externalities, Competition, and Compatibility' (AER, 1985)": {
+   "url": "https://ideas.repec.org/a/aea/aecrev/v75y1985i3p424-40.html",
+   "category": "paper"
+  },
+  "Rochet & Tirole, 'Two-Sided Markets: A Progress Report' (RAND Journal of Economics, 2006)": {
+   "url": "https://econpapers.repec.org/RePEc:bla:randje:v:37:y:2006:i:3:p:645-667",
+   "category": "paper"
+  },
+  "Clubhouse rise and fall (news)": {
+   "url": "https://www.cnbc.com/2023/04/27/clubhouse-layoffs-app-reached-4-billion-valuation-during-pandemic.html",
+   "category": "news"
+  },
+  "a16z (Andrew Chen) led Clubhouse's April 2021 Series C at ~$4B": {
+   "url": "https://fortune.com/2021/04/19/andreessen-horowitz-leads-yet-another-round-in-clubhouse/",
+   "category": "paper"
+  },
+  "Fradkin, 'Demand for LLMs: Descriptive Evidence on Substitution, Market Expansion, and Multihoming' (arXiv 2504.15440)": {
+   "url": "https://arxiv.org/pdf/2504.15440",
+   "category": "paper"
+  },
+  "Rochet & Tirole, 'Platform Competition in Two-Sided Markets' (JEEA, 2003)": {
+   "url": "https://academic.oup.com/jeea/article-abstract/1/4/990/2280902",
+   "category": "paper"
+  },
+  "a16z's $100M GitHub investment (2012)": {
+   "url": "https://a16z.com/2012/07/09/software-eats-software-development-2/",
+   "category": "primary"
+  },
+  "Lerner index: Lerner, 'The Concept of Monopoly and the Measurement of Monopoly Power' (Review of Economic Studies, 1934)": {
+   "url": "https://dx.doi.org/10.2307/2967480",
+   "category": "concept"
+  },
+  "Ronald Coase, \"The Nature of the Firm\" (Economica 1937)": {
+   "url": "https://doi.org/10.1111/j.1468-0335.1937.tb00002.x",
+   "category": "paper"
+  },
+  "Hagiu & Altman, \"Finding the Platform in Your Product\" (HBR, Jul-Aug 2017)": {
+   "url": "https://hbr.org/2017/07/finding-the-platform-in-your-product",
+   "category": "essay"
+  },
+  "Martin Casado & Peter Lauten, \"The Empty Promise of Data Moats\" (a16z, 2019)": {
+   "url": "https://a16z.com/the-empty-promise-of-data-moats/",
+   "category": "essay"
+  },
+  "Allcott, Castillo, Gentzkow, Musolff & Salz, \"Sources of Market Power in Web Search: Evidence from a Field Experiment\" (NBER w33410)": {
+   "url": "https://nber.org/papers/w33410",
+   "category": "paper"
+  },
+  "Jim Collins, the Flywheel Effect (Good to Great)": {
+   "url": "https://www.jimcollins.com/concepts/the-flywheel.html",
+   "category": "essay"
+  },
+  "a16z, \"Investing in World Labs\" (Casado & Sarah Wang, Sept 2024)": {
+   "url": "https://a16z.com/announcement/investing-in-world-labs/",
+   "category": "primary"
+  },
+  "CoreWeave doubters (Fortune, June 2025)": {
+   "url": "https://fortune.com/2025/06/06/coreweave-stock-surge-250-percent-since-ipo-doubters-baffled-openai-microsoft-nvidia/",
+   "category": "news"
+  },
+  "AMD to acquire World Labs (Sept 2026)": {
+   "url": "https://newsroom.amd.com/news/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute",
+   "category": "primary"
+  },
+  "Bresnahan & Trajtenberg, \"General Purpose Technologies 'Engines of Growth'?\" (NBER w4148 / J. Econometrics 1995)": {
+   "url": "https://www.nber.org/papers/w4148",
+   "category": "paper"
   }
  }
 }

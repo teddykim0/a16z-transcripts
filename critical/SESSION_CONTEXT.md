@@ -1,6 +1,6 @@
 # a16z Transcript Editor: Session Context
 
-*Last updated: 2026-11-30 (lessons synced from later work; three a16z episodes delivered).*
+*Last updated: 2026-11-30 (Andrey Fradkin & Martin Casado delivered; four a16z episodes).*
 
 Read this file at the start of every session. It holds the project's goal, the editor's standing
 preferences, how the pipeline works and why, and the lessons that earlier work paid for. Append a
@@ -343,6 +343,20 @@ Use the most capable model available for editing; a smaller model dropped passag
     can cross a paragraph break. Remove them with an exact-string list, then rejoin paragraphs that
     begin lowercase, and re-check the labels at both ends of each affected turn.
 
+40. **Reused cleanup regexes carry their bugs to the next episode.** The stutter pass copied from the
+    Cowen/Imas script treated the "s-" of "that's-" as a stuttered fragment and produced "So that'I". Guard
+    fragment-dropping regexes with `(?<![\w'’])`, and grep cleaned output for `\w'[A-Z] ` and for orphaned
+    contractions. (The Cowen/Imas edit was checked and was not affected.)
+41. **Interleaved splices: remove the plain ones mechanically, hand the mixed ones to agents.** A regex on
+    `word- <backchannel> ... Word` safely removed 55 "Yeah/Mm-hmm/Okay" splices; the 21 that carried content
+    ("Usually not. Oh, okay ...") went to the agents with the rule "acknowledgment → delete; substantive →
+    its own short turn". A turn-merge pass then dropped 43 backchannel-only turns that split one thought.
+42. **Measure dropped content, don't eyeball it.** `scripts/fradkin_casado/coverage.py` checks that each
+    source sentence's content words survive in the edit (whole file, then windowed by timestamp). It is the
+    quick way to audit an agent that replaced a large block in one edit.
+43. **Italic title + link:** write `[*Title*](url)`. If a link lands inside existing italics (`*[Title](url)*`),
+    `md_to_docx.py` drops the link silently. Count hyperlinks in the built `.docx` against the `.md`.
+
 ## 6. Current status
 
 - **2026-11-18: this repo was split out** from a broader multi-podcast editing system, keeping the
@@ -417,3 +431,18 @@ section 5 and the rule docs.
   ear-check list. Lessons 29–39 added; `critical/linking-guide.md` reworked around the primary-source
   rule.
 - No episode was edited.
+
+### 2026-11-30: Andrey Fradkin & Martin Casado (a16z, defensibility)
+- Raw: `examples/raw/EP - Andrey Fradkin and Martin_1.rtf` (Descript-style, 48:41, 9,904 words, 281 turns). Host
+  Martin Casado, guest Andrey Fradkin (BU economist). Output `output/fradkin_casado/`; scripts in `scripts/fradkin_casado/`.
+- Cleanup: 55 plain splices and 146 um/uh removed; 43 backchannel turns merged (281 → 195). 4 Opus agents in parallel.
+  Final 7,650 words (77%). And/So/But 23.9 → 8.0, "I think" 8.3 → 3.4, "you know" 10.2 → 0.3.
+- Orchestrator: flywheel echo turns removed, nine dangling turn-final dashes resolved, "..." → "…", ranges hyphenated,
+  "World got acquired" (World Labs; AMD acquisition linked). Em-dash 3.66 (crosstalk), ellipsis 0.92, colon 0.13 (source had none).
+- 7 sections. 21 inline + 8 suggested links, all primary sources; `check_links.py` 0 failing (search evidence only:
+  the container could not fetch the sites). Discovery hits: Rohlfs 1974 for "an economist at Bell Labs", the Lerner
+  index described without being named, Fradkin's own OpenRouter paper, Casado's "The Empty Promise of Data Moats",
+  the NBER Bing/Google paper, a16z's Clubhouse round on "an interesting investment".
+- Delivered as Google Doc "Andrey Fradkin & Martin Casado — Transcript". 15 ear-checks listed in the file's DECISIONS LOG.
+- Not found: the Casado–Fradkin network-effects thread on X that prompted the episode.
+

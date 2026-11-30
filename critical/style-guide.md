@@ -20,6 +20,9 @@ Rows describe each entity neutrally (who they are, how they're spelled, how they
 | Sonal Chokshi | a16z Podcast host. Raw may give just "Sonal" |
 | Erik Torenberg | a16z Podcast host. **Spelled Erik**; guests say "Eric" and transcripts follow them |
 | Ben Horowitz | Cofounder of Andreessen Horowitz; co-hosts some episodes |
+| Martin Casado | a16z general partner (infrastructure); former networking researcher and founder. Hosts some episodes |
+| Andrey Fradkin | Economist, Boston University Questrom (visiting Stanford); co-hosts *Justified Posteriors*. Spelled **Andrey**; hosts say "Andre" |
+| Andrei Hagiu | Economist, Boston University Questrom; HBR articles on platforms and network effects. Common misheard: "Andre Hajdu" |
 | Andy Jassy | CEO of Amazon, formerly CEO of AWS |
 | Marc Andreessen | Cofounder of Andreessen Horowitz. Common misheard: "Mark Andreessen" |
 | Fred Wilson | Cofounder of Union Square Ventures (USV) |
@@ -445,6 +448,11 @@ Always web-search an unfamiliar model name before assuming it is fake or anonymi
 | Raw (wrong) | Correct | Context |
 |-------------|---------|---------|
 | Mark Andreessen | Marc Andreessen | a16z cofounder |
+| Andre Hajdu | Andrei Hagiu | Platform economist (BU) |
+| Professor Frybarger | Professor Fradkin (ear-check) | Andrey Fradkin |
+| Eleven Labs | ElevenLabs | Voice AI company, one word |
+| World Lab's (a foundation model company) | World Labs is | "World" alone is speakers' shorthand for World Labs |
+| super linearly / super linear | superlinearly / superlinear | One word |
 | Adi Seidman | Adi Sideman | NYC founder (YouNow, Oddcast) |
 | NumArray | Numerai | Hedge fund (USV portfolio) |
 | Etherium | Ethereum | Crypto |
@@ -770,3 +778,4 @@ The second lookbehind keeps ratios intact (`1 in 3`, not `1 in three`). Afterwar
 - **Fred Wilson & Chris Dixon** (host Sonal Chokshi). Source had **no timestamps**, so it shipped with `## Contents` and plain titles, and with no links at the editor's request. The raw had the speaker labels swapped throughout; biographical self-references were the tell. The producer's 5 headers were retitled short and split into 10 for about 65 minutes.
 - **Tyler Cowen & Alex Imas** (host Erik Torenberg). Descript-style verbatim RTF (YTDown export) with per-turn `[HH:MM:SS]`, heavy filler and pause-commas, stutters, and lines spliced onto the wrong turn's edge. 62 minutes, 12 timestamped sections. 24 inline links (papers, reports, books, essays, a dataset, a fund page), no Wikipedia. Open ear-checks of that kind: Raj Chetty, University of Austin ("you Austin"), a paper title the speaker misspoke ("Capital in the 22nd Century", said as "21st").
 - **Andy Jassy** (hosts Ben Horowitz and Erik Torenberg). YTSave RTF of the YouTube video: fully verbatim (um/uh 22.9, "you know" 19.9 per 1,000), whole-minute `[HH:MM:SS]` markers mid-sentence, a cold open, the other speaker's backchannels interleaved inside turns, and two wrong boundary labels. About 60 minutes, 10 timestamped sections; the edit ran 81.5% of raw words. Links re-run under the primary-source rule: 76 → 34 inline.
+- **Andrey Fradkin & Martin Casado** (host Martin Casado), on defensibility. Descript-style verbatim RTF, 48:41, two speakers, per-turn `[HH:MM:SS]` plus mid-sentence minute markers. **The heaviest interleaving yet**: ~75 listener backchannels spliced into the speaker's sentence ("switch- Yeah ... To Bing"), plus 43 backchannel-only turns splitting one thought. `scripts/fradkin_casado/` removes the plain ones mechanically and merges the split turns; mixed splices ("Usually not. Oh, okay ...") go to the agents. Crosstalk leaves many genuine cut-offs, so the em-dash rate runs higher (3.7) than the recent finals. 7 sections, 21 primary-source links (founding economics papers where an idea is discussed in substance, Martin's own a16z essays, the a16z investment posts).
