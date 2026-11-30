@@ -472,3 +472,7 @@ section 5 and the rule docs.
   state the takeaway ("Why growing markets beat moats"); ours have been short topic labels.
 - style_audit: added to `NEWEST_FIRST`, blended with the embedded recency median until there are three a16z finals.
 
+- Delivered the final as Google Doc "Andrey Fradkin & Martin Casado — Transcript (final)": the editor's finalized text
+  verbatim (374 paragraphs identical) with the 16 production-chapter sections placed on it by
+  `scripts/fradkin_casado/resection_final.py` (matches each header's turn by its opening words; rejoins the
+  export-split HBR link). Earlier Docs renamed "(v1, 7 sections)" and "(v2, superseded)".
