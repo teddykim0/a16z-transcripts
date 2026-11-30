@@ -1,0 +1,306 @@
+[
+ {
+  "anchor": "Andy",
+  "url": "https://en.wikipedia.org/wiki/Andy_Jassy"
+ },
+ {
+  "anchor": "$220 billion in CapEx spend",
+  "url": "https://datacenterknowledge.com/infrastructure/amazon-lifts-ai-infrastructure-spending-to-220b-as-demand-outpaces-capacity"
+ },
+ {
+  "anchor": "We had basically doubled the size of our fulfillment network",
+  "url": "https://www.cnbc.com/2022/04/14/amazon-ceo-andy-jassy-releases-his-first-annual-shareholder-letter.html"
+ },
+ {
+  "anchor": "we built a last-mile transportation network the size of UPS in about 20 months",
+  "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2022-letter-to-shareholders"
+ },
+ {
+  "anchor": "we regionalized a flat national fulfillment network in the US",
+  "url": "https://supplychaindive.com/news/amazon-shifts-regional-fulfillment-model-faster-prime-delivery/647708"
+ },
+ {
+  "anchor": "machine learning",
+  "url": "https://en.wikipedia.org/wiki/Machine_learning"
+ },
+ {
+  "anchor": "generative AI",
+  "url": "https://en.wikipedia.org/wiki/Generative_AI"
+ },
+ {
+  "anchor": "inference",
+  "url": "https://cloud.google.com/discover/what-is-ai-inference"
+ },
+ {
+  "anchor": "last quarter we grew 36.7% year over year on a $169 billion annual revenue run rate business",
+  "url": "https://qz.com/amazon-q2-2026-earnings-aws-cloud-growth-073026"
+ },
+ {
+  "anchor": "Prime Video",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Prime_Video"
+ },
+ {
+  "anchor": "low Earth orbit",
+  "url": "https://en.wikipedia.org/wiki/Low_Earth_orbit"
+ },
+ {
+  "anchor": "Amazon Leo",
+  "url": "https://aboutamazon.com/what-we-do/devices-services/amazon-leo"
+ },
+ {
+  "anchor": "Zoox",
+  "url": "https://en.wikipedia.org/wiki/Zoox"
+ },
+ {
+  "anchor": "our healthcare business",
+  "url": "https://en.wikipedia.org/wiki/One_Medical"
+ },
+ {
+  "anchor": "what we're doing in robotics",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Robotics"
+ },
+ {
+  "anchor": "build UPS",
+  "url": "https://en.wikipedia.org/wiki/United_Parcel_Service"
+ },
+ {
+  "anchor": "16 leadership principles",
+  "url": "https://aboutamazon.com/about-us/leadership-principles"
+ },
+ {
+  "anchor": "skittishness in the CoreWeave debt market and equity markets",
+  "url": "https://247wallst.com/investing/2026/10/14/coreweave-falls-10-as-bond-yield-touches-15-and-elon-musk-says-yikes-nebius-drops-6-oracle-slips/"
+ },
+ {
+  "anchor": "annual run rate",
+  "url": "https://stripe.com/resources/more/revenue-run-rate-101-what-it-means-for-businesses"
+ },
+ {
+  "anchor": "how much CapEx",
+  "url": "https://en.wikipedia.org/wiki/Capital_expenditure"
+ },
+ {
+  "anchor": "free cash flow",
+  "url": "https://en.wikipedia.org/wiki/Free_cash_flow"
+ },
+ {
+  "anchor": "nobody anywhere in the world is as anti-data-center as US politics",
+  "url": "https://www.opb.org/article/2026/09/21/data-center-backlash/"
+ },
+ {
+  "anchor": "highways and bridges in the 1950s",
+  "url": "https://en.wikipedia.org/wiki/Interstate_Highway_System"
+ },
+ {
+  "anchor": "golf courses consume 200x more water than all our data centers",
+  "url": "https://www.techzine.eu/news/infrastructure/144753/aws-ceo-debunks-myths-about-data-center-consumption/"
+ },
+ {
+  "anchor": "St. Joseph County in Indiana",
+  "url": "https://www.datacenterdynamics.com/en/news/st-joseph-county-leaders-approve-11bn-amazon-data-center-in-indiana"
+ },
+ {
+  "anchor": "Built Together",
+  "url": "https://aboutamazon.com/news/company-news/amazon-data-centers-built-together"
+ },
+ {
+  "anchor": "Claude Code",
+  "url": "https://claude.com/product/claude-code"
+ },
+ {
+  "anchor": "There's only so much memory",
+  "url": "https://en.wikipedia.org/wiki/2025%E2%80%93present_global_memory_supply_shortage"
+ },
+ {
+  "anchor": "Bedrock",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Bedrock"
+ },
+ {
+  "anchor": "EC2",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud"
+ },
+ {
+  "anchor": "HBM",
+  "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory"
+ },
+ {
+  "anchor": "AI accelerators",
+  "url": "https://en.wikipedia.org/wiki/AI_accelerator"
+ },
+ {
+  "anchor": "DRAM",
+  "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory"
+ },
+ {
+  "anchor": "Annapurna Labs",
+  "url": "https://en.wikipedia.org/wiki/Annapurna_Labs"
+ },
+ {
+  "anchor": "virtualization",
+  "url": "https://en.wikipedia.org/wiki/Hardware_virtualization"
+ },
+ {
+  "anchor": "this NIC that offloaded those components",
+  "url": "https://aws.amazon.com/ec2/nitro"
+ },
+ {
+  "anchor": "Intel",
+  "url": "https://en.wikipedia.org/wiki/Intel"
+ },
+ {
+  "anchor": "CPU",
+  "url": "https://en.wikipedia.org/wiki/Central_processing_unit"
+ },
+ {
+  "anchor": "price performance",
+  "url": "https://en.wikipedia.org/wiki/Price%E2%80%93performance_ratio"
+ },
+ {
+  "anchor": "innovator's dilemma",
+  "url": "https://en.wikipedia.org/wiki/The_Innovator's_Dilemma"
+ },
+ {
+  "anchor": "on-premises",
+  "url": "https://en.wikipedia.org/wiki/On-premises_software"
+ },
+ {
+  "anchor": "Graviton",
+  "url": "https://aws.amazon.com/ec2/graviton/"
+ },
+ {
+  "anchor": "x86",
+  "url": "https://en.wikipedia.org/wiki/X86"
+ },
+ {
+  "anchor": "Trainium",
+  "url": "https://aws.amazon.com/ai/machine-learning/trainium/"
+ },
+ {
+  "anchor": "post-training",
+  "url": "https://www.interconnects.ai/p/the-state-of-post-training-2025"
+ },
+ {
+  "anchor": "fine-tuning",
+  "url": "https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)"
+ },
+ {
+  "anchor": "$18 billion in Anthropic",
+  "url": "https://aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai"
+ },
+ {
+  "anchor": "$50 billion in OpenAI",
+  "url": "https://aboutamazon.com/news/aws/amazon-open-ai-strategic-partnership-investment"
+ },
+ {
+  "anchor": "NVIDIA",
+  "url": "https://en.wikipedia.org/wiki/Nvidia"
+ },
+ {
+  "anchor": "got Wall Street up in a tizzy",
+  "url": "https://fortune.com/2025/09/28/nvidia-openai-circular-financing-ai-bubble/"
+ },
+ {
+  "anchor": "dot-com boom",
+  "url": "https://en.wikipedia.org/wiki/Dot-com_bubble"
+ },
+ {
+  "anchor": "building on top of Trainium for a while",
+  "url": "https://www.anthropic.com/news/anthropic-amazon-compute"
+ },
+ {
+  "anchor": "prior business arrangements that they had",
+  "url": "https://venturebeat.com/technology/microsoft-and-openai-gut-their-exclusive-deal-freeing-openai-to-sell-on-aws-and-google-cloud"
+ },
+ {
+  "anchor": "run OpenAI in Bedrock",
+  "url": "https://aboutamazon.com/news/aws/bedrock-openai-models"
+ },
+ {
+  "anchor": "stateful runtime environment",
+  "url": "https://openai.com/index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock/"
+ },
+ {
+  "anchor": "multi-gigawatt commitment to Trainium",
+  "url": "https://openai.com/index/amazon-partnership/"
+ },
+ {
+  "anchor": "rebuilt your inference engine with six engineers in 76 days",
+  "url": "https://aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders"
+ },
+ {
+  "anchor": "two-pizza teams",
+  "url": "https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/"
+ },
+ {
+  "anchor": "Renaissance person",
+  "url": "https://en.wikipedia.org/wiki/Polymath"
+ },
+ {
+  "anchor": "business intelligence",
+  "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+ },
+ {
+  "anchor": "agent native, or AI native",
+  "url": "https://www.ibm.com/think/topics/ai-native"
+ },
+ {
+  "anchor": "botnet",
+  "url": "https://en.wikipedia.org/wiki/Botnet"
+ },
+ {
+  "anchor": "These models find so many more vulnerabilities",
+  "url": "https://helpnetsecurity.com/2026/05/26/anthropic-project-glasswing-update"
+ },
+ {
+  "anchor": "patches",
+  "url": "https://en.wikipedia.org/wiki/Patch_(computing)"
+ },
+ {
+  "anchor": "a service called Continuum",
+  "url": "https://aws.amazon.com/continuum/"
+ },
+ {
+  "anchor": "pen testers",
+  "url": "https://en.wikipedia.org/wiki/Penetration_test"
+ },
+ {
+  "anchor": "go buy old companies and cut their costs",
+  "url": "https://techcrunch.com/2025/05/23/khosla-ventures-among-vcs-experimenting-with-ai-infused-roll-ups-of-mature-companies"
+ },
+ {
+  "anchor": "you've done with Alexa",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Alexa"
+ },
+ {
+  "anchor": "rewire the brains of Alexa",
+  "url": "https://aboutamazon.com/news/devices/new-alexa-generative-artificial-intelligence"
+ },
+ {
+  "anchor": "Fire TV",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ {
+  "anchor": "Prime Music",
+  "url": "https://aboutamazon.com/news/entertainment/what-is-amazon-music"
+ },
+ {
+  "anchor": "Horowitz Andreessen Academy",
+  "url": "https://a16z.com/announcement/incubating-horowitz-andreessen-academy/"
+ },
+ {
+  "anchor": "we have a writing culture",
+  "url": "https://inc.com/carmine-gallo/jeff-bezos-bans-powerpoint-in-meetings-his-replacement-is-brilliant.html"
+ },
+ {
+  "anchor": "these three cases that you had to analyze every day",
+  "url": "https://www.library.hbs.edu/case-method"
+ },
+ {
+  "anchor": "selling books on the internet",
+  "url": "https://www.history.com/this-day-in-history/july-5/amazon-is-founded-by-jeff-bezos"
+ },
+ {
+  "anchor": "single-thread way",
+  "url": "https://www.inc.com/jeff-haden/when-jeff-bezoss-two-pizza-teams-fell-short-he-turned-to-brilliant-model-amazon-uses-today.html"
+ }
+]

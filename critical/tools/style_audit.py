@@ -9,7 +9,7 @@ checklist step rather than a matter of taste.
 
 Baselines:
   * EMBEDDED_BASELINE holds aggregate rates (min / max / median, plus a recency
-    median from the three newest) from 14 transcripts the editor finalized by
+    median from the three newest) from 16 transcripts the editor finalized by
     hand before this repo was split out. They ship as numbers only.
   * Every hand-finalized transcript added to examples/finished/ (.docx or .md)
     joins the baseline automatically. Name the newest ones in NEWEST_FIRST to
@@ -24,6 +24,9 @@ import statistics
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from smart_quotes import curlify  # measure what ships: the .docx export curls quotes
 
 NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 
@@ -49,15 +52,15 @@ def docx_text(path: str) -> str:
     )
 
 
-# Aggregates from 14 hand-finalized transcripts (rates per 1,000 words of prose).
+# Aggregates from 16 hand-finalized transcripts (rates per 1,000 words of prose).
 EMBEDDED_BASELINE = {
-    "n": 14,
-    "em-dash —":   {"lo": 0.99, "hi": 4.36, "median": 2.69, "recent": 2.36},
-    "ellipsis …":  {"lo": 0.25, "hi": 2.28, "median": 1.06, "recent": 0.59},
-    "quotes “”":   {"lo": 1.03, "hi": 8.32, "median": 5.37, "recent": 6.25},
-    "colon :":     {"lo": 0.16, "hi": 1.68, "median": 0.86, "recent": 1.20},
+    "n": 16,
+    "em-dash —":   {"lo": 0.88, "hi": 4.36, "median": 2.69, "recent": 0.99},
+    "ellipsis …":  {"lo": 0.25, "hi": 2.28, "median": 0.95, "recent": 0.41},
+    "quotes “”":   {"lo": 1.03, "hi": 14.75, "median": 6.20, "recent": 7.81},
+    "colon :":     {"lo": 0.16, "hi": 1.68, "median": 0.82, "recent": 0.82},
     "semicolon ;": {"lo": 0.00, "hi": 0.14, "median": 0.00, "recent": 0.00},
-    "num_floor": 1.39,   # lowest spelled-out : bare-digit ratio for counts 1-12
+    "num_floor": 1.43,   # lowest spelled-out : bare-digit ratio for counts 1-12
 }
 
 # Newest hand-finalized files in examples/finished/, newest first (substring of the file name).
@@ -66,7 +69,7 @@ NEWEST_FIRST: tuple = ()
 
 
 def md_text(path: str) -> str:
-    return prose_of_md(open(path, encoding="utf-8").read())
+    return prose_of_md(curlify(open(path, encoding="utf-8").read()))
 
 
 def prose_of_md(md: str) -> str:
@@ -100,7 +103,7 @@ def num_ratio(t):
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit("usage: python3 critical/tools/style_audit.py output/<episode>/<name>_edited.md")
-    target = prose_of_md(open(sys.argv[1], encoding="utf-8").read())
+    target = prose_of_md(curlify(open(sys.argv[1], encoding="utf-8").read()))
 
     REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     fdir = os.path.join(REPO, "examples", "finished")
@@ -119,7 +122,7 @@ def main() -> None:
         b = B[label]
         vals = sorted(rate(t, pat) for t in ref)
         lo, hi = min([b["lo"]] + vals), max([b["hi"]] + vals)
-        # Medians: the embedded median stands in for its 14 docs; local docs shift it only once there are several.
+        # Medians: the embedded median stands in for its 16 docs; local docs shift it only once there are several.
         med = statistics.median([b["median"]] * B["n"] + vals) if vals else b["median"]
         rmed = statistics.median(rate(t, pat) for t in recent) if recent else b["recent"]
         got = rate(target, pat)

@@ -39,11 +39,11 @@ These were the highest-frequency changes the editor made to system output. Apply
 - **Split compound run-ons, more than feels necessary.** Spoken sentences chain clauses with ", and …" / ", but …". Break them with a period and a capital ("we train on this, and it's mostly verifiable" → "We train on this. It's mostly verifiable."). This is the single most common change the editor makes. In one finalization our agents split 49 run-ons and the editor split roughly 30 more, nearly all the second half of one we had left joined: "…the reasoning models, and now he's working on multi-agent systems." → "…the reasoning models. Now he's working on multi-agent systems." When a sentence has two finite clauses and the second can stand alone, split it.
 - **Em-dash or ellipsis over a comma ONLY for a genuine self-interruption or a real trail-off.** A plain aside takes commas. See Punctuation.
 - **Quote voiced or internal speech.** Wrap paraphrased or quoted speech in quotation marks even for short bits ("I'm like, no, it works" → "I'm like, \"No, it works.\""; "you think, okay, this is fine" → "you think, \"Okay, this is fine\""). The editor adds these aggressively.
-- **"I think": strip it only when it is redundant in its own sentence.** Decide sentence by sentence, not by rate. On one finalization we cut 69 of 116; the editor put 16 back and cut 6 more. The total was about right but the placement was wrong.
-  - **KEEP it where the speaker asserts an opinion.** That is an expert's register, not a tic, and the editor restored every one of these: "I think that could change." · "I think there are some strategies." · "I think we can make progress on this." · "So I think there is a lot of truth to that." · mid-sentence "the ways that they're spiky end up, **I think**, probably being…".
+- **"I think": target about 3.5–4 per 1,000 words, whatever the source rate.** Brief that number to the agents. On a stacked-hedge source (one ran 11.7 per 1,000) agents stopped at 6.7, keeping "opinion" ones, and the editor cut 52 more and finished at **3.35**; another finalization finished at 3.9. Almost all of the extra cuts were sentence-openers on a claim the speaker plainly holds ("I think that's…", "I think it's…", "I think the…", "I think some…"), plus nearly every mid-clause ", I think," aside. Placement still matters: on an earlier finalization we cut 69 of 116, the editor put 16 back and cut 6 more.
+  - **The opinion-marker exception is narrow.** Keep "I think" where the sentence contrasts the speaker's view with someone else's ("Most people say X. I think that could change."), or where it carries genuine uncertainty. A plain claim the speaker holds loses it.
   - **CUT it when the sentence is already hedged or the hedge is doubled nearby**: "It's unclear, but I think it would definitely be less. **I think** a lot less." → "A lot less." Also cut it when it hedges something that isn't an opinion, such as a fact about the other person ("I think you were among the first…") or self-deprecation ("I think I was way too long-winded"). Turn-opening scaffolding goes too: "My reason would be that there's…" → "There's…".
   - **"I guess" and a turn-opening "Look," go.** The editor removes every one.
-- **Do NOT trim redundant restatements.** Agents have logged these as deliberate cuts, and the editor restored them verbatim ("So it ends up chickening out." and "…to learn more about how that might happen and to counteract it"). What the editor *does* cut is discourse scaffolding, not content: "Okay.", "Okay, cool.", "One second.", "Anyways,", "Cool. Sorry,", "I'm not saying…", "I don't know if you have thoughts.", an opening "All right.", "But anyways," → "Anyways,", a mid-sentence "yeah,", a mid-turn "Absolutely." and "Before we get in…". Cut those freely and leave repeated *substance* alone. If a sentence carries a proposition, keep it. Keep a turn-opening "Yeah." that answers a question.
+- **Do NOT trim redundant restatements.** Agents have logged these as deliberate cuts, and the editor restored them verbatim ("So it ends up chickening out." and "…to learn more about how that might happen and to counteract it"). What the editor *does* cut is discourse scaffolding, not content: "Okay.", "Okay, cool.", "One second.", "Anyways,", "Cool. Sorry,", "I'm not saying…", "I don't know if you have thoughts.", an opening "All right.", "But anyways," → "Anyways,", a mid-sentence "yeah,", a mid-turn "Absolutely." and "Before we get in…". **Thinking-aloud scaffolding goes too**, even from an elderly or deliberate speaker: "If I could think a moment," and a turn-opening "No," before "that's a great question" ("No, that's a great question" → "That's a great question"). A compliment to the question itself stays. Cut those freely and leave repeated *substance* alone. If a sentence carries a proposition, keep it. Keep a turn-opening "Yeah." that answers a question.
 
 ### Spoken quote markers → real quotation marks
 
@@ -53,7 +53,9 @@ The editor deletes the spoken marker and punctuates instead:
 
 ### Restore dropped function words, and smooth grammar only lightly
 
-Spoken English drops relatives and pronouns that a reader needs. Reinsert them: "a package manager OpenAI uses" → "a package manager **that** OpenAI uses"; "Recruiting" → "**They were** recruiting".
+Spoken English drops relatives and pronouns that a reader needs. Reinsert them: "a package manager OpenAI uses" → "a package manager **that** OpenAI uses"; "Recruiting" → "**They were** recruiting". One finalization supplied six in 7,000 words: "my first question is **what** I hinted at" (was "just this that"), "**it** played a big role", "an interlocking **web**", "the vast **majority** of what I learned", "a lot **of material** there", "looking at **something**". Supply only words that are genuinely *missing*.
+
+**Reported speech becomes a quote where the speaker is plainly quoting**: People say, "We've overcorrected…"; He has said, "I cut a lot of the best stuff I ever read." The editor also quotes a hypothetical framing ("AIs will be very alien because they are AIs,"). **A word used as a word gets scare quotes**: the word "corrupting". Don't trim quotes on a narrator guest who voices everything; one finished at 15.25 per 1,000, the highest of any final.
 
 **Light grammatical smoothing is wanted**: `there's` + plural → `there are`, subject-verb agreement, a consistent tense, `got` → `gotten`, `you guys are` → `you're`, "if it was" → "if it were", "100x less" → "100x fewer". When a source set includes a grammar-smoothed transcript (an autogen "clean" export), prefer its wording for these small fixes. This is NOT licence for rewording. The editor has rejected a pass outright for "changing the original language too much".
 
@@ -107,11 +109,15 @@ When the inputs are a producer's script or storyboard plus a transcript of the a
 - **An em-dash that introduces an elaboration, list or payoff becomes a COLON**: "what he's looking for — a sophisticated culture" → "for: a sophisticated culture"; "a ratio of infinity, 10,000 to zero" → "infinity: 10,000 to zero".
 - **A dash on a dangling turn-final fragment usually goes**: "make it very hard for humans—" → "humans.", "the most promising thing of—" → "thing.", "more loaded on the—" → "more loaded?". Keep the dash only where the other speaker really cuts in mid-thought ("a really good—"). The editor has also *added* dashes for a mid-sentence pivot ("at the time they recognize it — maybe they've produced…"). This is a placement rule, not a rate rule.
 - **Put the em-dash at the clause boundary, not inside the phrase.** We wrote "hundreds of thousands — if not millions — of these in parallel, and you can run them much faster as chips speed up," and the editor wrote "hundreds of thousands, if not millions, of these in parallel — and you can run them much faster as chips speed up —". The interior aside became commas and the dash moved out to bracket the whole clause. They also dropped a redundant appositive gloss ("the CoT — the chain of thought —" → "the CoT").
+- **Which asides take dashes.** Rate is not the only test. On one finalization we converted every dash aside we could to commas to hit the recency rate, and the editor **put three back** and added a pair. **An aside that is long or contains its own commas keeps (or gets) dashes; a short plain aside takes commas.** Kept: "fit into one volume — and he really worked at this, because I was determined it would only be one volume — was 700 pages". Added: "Behind everything — when he is talking to you, and he puts his arm around you, and he leans into you — it's not just…". In the other direction they cut "I think — I hope —" to commas, turned a mid-sentence aside into an ellipsis plus a full stop, and deleted a false start ("you'll come to —"). That episode finished at 3.11 per 1,000 against our 3.24.
+- **On a re-transcribed cut, measure the em-dash rate after combine.** A dash-heavy transcriber leaves the total high, because agents judging each dash locally don't see the aggregate (one combine came back at 4.65 per 1,000; converting short asides to commas brought it to 3.24). Fix it at the orchestrator, applying the aside test above.
 - **Ellipses (…): DO NOT ADD THEM. Use one only for a real trail-off.** Keep roughly the source's own count. On one finalization the source had 5, we shipped 25 and the editor cut 18; on another they removed four of our nine. On the a16z Wilson/Dixon edit, agents turned false starts into ellipses at 12.2 per 1,000 and about 40 had to be converted back. The habits to stop:
   * **An ellipsis is not a container for a spoken "I don't know."** "I don't know… that seems like a lot" → "That seems like a lot". The filler is deleted outright, not punctuated.
   * **A mid-sentence "I don't know" stays in commas and the sentence stays whole**: "This has been the case all the way since, I don't know, GPT-4 or earlier." A trailing one is comma-attached at the end: "Maybe there could be an overnight intelligence explosion, I don't know."
   * **Where a speaker gropes for a word, supply the word rather than an ellipsis**: "figuring out… going through different cases" → "figuring things out, going through different cases".
   * **An abandoned restart is not a trail-off.** A mid-sentence restart usually becomes a full stop or is dropped as a false start.
+  * **But a spoken pivot does take one.** On one finalization the source had 0 ellipses, we shipped 0, and the editor added 7 (0.45 per 1,000). Six replaced a dash, a colon or a scaffold at a pivot where the speaker says "well" or "again": "more to do with — well, what actually?" → "with… Well, what actually?"; "what I would say is that there's" → "say… There's"; "that — again," → "that… Again,"; "behavior — if" → "behavior… If". The seventh was a host's trailing question ("there's a question." → "question…").
+  * **A sentence the speaker abandons and then *comments on* is a trail-off, not a restart**: "You couldn't help feeling… I'll answer you directly". We had made that a dash; the editor made it an ellipsis, and added two more where the speaker drifts or pauses ("a ranch like that…", "a different system…").
   * **Never let an ellipsis truncate a sentence.** We wrote "these systems will be thinking…" and the editor restored the rest: "…thinking maybe more than 10x as fast, if you just look at…".
   * A trail-off into a restarted question can take one: "a year from now… how did you put it?"
 - **A metric outside the range is not automatically an error. Check the episode before "fixing" it.** We once shipped quotes at 3.13 against a recency baseline of 8.04 and declined to manufacture more (the editor finished at 3.17), and colons at 0.12, below the floor, and declined to insert any (they finished at 0.17). On a clean autogen source with almost no dashes, we left em-dash and ellipsis under range rather than manufacture them. **Steer by whether the prose needs the mark, and say in the log why you left a flag standing.** Do still re-read for *specific* voiced speech: the editor added scare quotes on a coined phrase (`a "learner you could have on a chip"`) and a voiced internal question (`a lot of taste is, "What are the systems that are going to be maintainable…?"`) while removing others.
@@ -152,7 +158,7 @@ Attach the unit once, at the end. Keep "or"/"to" only where the speaker genuinel
 
 **Italicize foreign words that aren't standardized in English, and lowercase foreign titles** like any common noun. **A dictionary entry is NOT the test.** The rule the editor applies: a foreign term for a culture's own offices, ranks, classes or institutions is italic even if a dictionary lists it (in this domain, for example, *keiretsu* or *chaebol*). These stay roman: fully naturalized words, Latin set phrases (terra incognita) and proper names. When unsure, italicize and log it.
 
-**Book and film titles are italic**: *The Innovator's Dilemma*, *Technological Revolutions and Financial Capital*. A linked italic term is written `[*term*](url)`. `critical/tools/md_to_docx.py` renders that as an italic hyperlink, but `*[term](url)*` does NOT convert. Apply italics mechanically at combine time so that a rerun keeps them.
+**Titles: italicize standalone works, quote short ones.** Books, films, TV shows, albums and other standalone works are italic: *The Innovator's Dilemma*, *Technological Revolutions and Financial Capital*, *Age of Em*. Papers, essays, articles, blog posts, chapters and lectures go in quotation marks: "Capital in the 22nd Century", "Situational Awareness", "The Bitter Lesson", "Machines of Loving Grace". A descriptive reference that is not the real title ("the organizing intelligence paper", "the METR report") takes neither. When a quoted title is linked, the quotes sit **outside** the link and take the American comma or period inside them: `“[Capital in the 22nd Century](url).”`, `“[Situational Awareness](url),”`. A linked italic term is written `[*term*](url)`. `critical/tools/md_to_docx.py` renders that as an italic hyperlink, but `*[term](url)*` does NOT convert. Apply italics mechanically at combine time so that a rerun keeps them.
 
 ### Curly quotes
 
@@ -234,7 +240,7 @@ That was the moment we realized mobile was the platform.
 So the next thing that happened...
 ```
 
-**Cold opens.** If the raw opens with a teaser soundbite that recurs later in the episode, drop the teaser and start at the host's intro. The full version stays where it occurs. Also check the **last** one or two turns for a re-recorded intro that duplicates the opening, and keep the opening version.
+**Cold opens.** If the raw opens with a teaser soundbite that recurs later in the episode, drop the teaser and start at the host's intro. The full version stays where it occurs. Also check the **last** one or two turns for a re-recorded intro that duplicates the opening, and keep the opening version. The first section header is still 00:00:00, not the time the host's intro starts.
 
 ### Paragraphs
 
@@ -256,28 +262,30 @@ So the next thing that happened...
 
 ### Delivered structure
 
-No Title paragraph. Heading-2 `Contents`, then one TOC line per section, then Heading-2 `Transcript`, then the Heading-3 section titles in the body. In the `.md`:
+No Title paragraph. **When the raw has timestamps** (the usual case: YouTube and Descript RTF exports carry them), use Heading-2 `Timestamps`, then one TOC line per section in the form `HH:MM:SS – Title`, then Heading-2 `Transcript`, then Heading-3 `HH:MM:SS – Title` sections in the body. This is the form of the editor's own a16z deliveries (Cowen/Imas, Jassy). In the `.md`:
 
 ```
-## Contents
-Early internet investing
-Sustaining vs. disruptive innovation
+## Timestamps
+00:00:00 – The AWS origin story
+00:07:42 – Custom silicon
 
 ## Transcript
-### Early internet investing
-**Sonal Chokshi**
+### 00:00:00 – The AWS origin story
+**Erik Torenberg**
 
 [Text...]
 
-### Sustaining vs. disruptive innovation
-**Chris Dixon**
+### 00:07:42 – Custom silicon
+**Andy Jassy**
 
 [Text...]
 ```
 
-`critical/tools/md_to_docx.py` turns every TOC line under `## Contents` that matches a later `### …` heading into a clickable internal link, so the TOC lines must match the headings exactly. TOC lines are plain text (no `###` prefix, no bold).
+**Only when the raw has no timestamps** (the Wilson/Dixon source) use Heading-2 `Contents` with plain titles in place of `Timestamps`, and plain `### Title` headings.
 
-**Timestamps only if the raw carries them.** Then the format is `HH:MM:SS – Title` in both the TOC and the headers, using the timestamp of the first turn under the header. Otherwise use plain titles. Per-turn timestamps are never kept above speaker labels. **Don't renumber a producer's timestamps**: the editor re-times the TOC after their own cuts. When the raw has per-turn timestamps but you deliver plain titles, keep the first-turn timestamp of each section as a trailing `<!-- ts -->` comment so a timestamped version is trivial later.
+`critical/tools/md_to_docx.py` turns every TOC line under `## Timestamps` (or `## Contents`) that matches a later `### …` heading into a clickable internal link, so the TOC lines must match the headings exactly. TOC lines are plain text (no `###` prefix, no bold).
+
+**Section timestamps.** Use the timestamp of the first turn under the header. When the raw only carries whole-minute markers placed mid-sentence, interpolate a phrase's time by its word offset within that minute (a small script that counts words between the surrounding markers does it). **The first section is 00:00:00 by convention**, even after a cold open (on Jassy the interview proper started at 0:00:45). Per-turn timestamps are never kept above speaker labels. **Don't renumber a producer's timestamps**: the editor re-times the TOC after their own cuts.
 
 ### Section headers
 
@@ -285,7 +293,7 @@ Sustaining vs. disruptive innovation
 - **Titles: SHORT.** 2–5 word noun phrases ("The math ladder", "Knowing when alignment is solved"). The editor shortens nearly every long title, including ones preserved verbatim from a producer's own TOC: "Tens of thousands of agents, an impossible task, and a universal cheat" → "Agents get kicked off". **A producer's chapter list is a guide to topic, not wording.** Even where the producer's wording is fresh, prefer our own short draft: the two titles the editor changed in one otherwise-accepted set were exactly the two where we had deferred to the producer.
 - **Count: about one section per 6–9 minutes of running time.** The Wilson/Dixon episode (about 65 minutes) took the producer's 5 headers, retitled them short, and split them into 10. Split on the interval evidence, not on deference to a broad producer title: a 29-minute stretch under one three-topic title was later split by the editor exactly where we had seen the break and declined to cut.
 - **Merge two adjacent sections that cover one continuous arc** ("The big labs" + "Open source and neo-labs" → "Frontier labs and open source").
-- **Fold the intro into the first content section**, which starts at the top (00:00:00 if timestamped).
+- **Fold the intro (and any cold open) into the first content section**, which starts at 00:00:00.
 - **Placement: put the header at the turn where the new topic is announced**, usually the host's question, not the first answer that is clearly about it. Re-read the two turns above every inserted header. Boundary placement stays a judgment call: the editor has occasionally moved a header later, onto the guest's answer, when the host's question still closed the previous topic.
 - **Find the source's own headers by formatting, not by line shape.** A producer header is a distinct paragraph style (a larger font size in RTF, a Heading style in DOCX). A "short line with no terminal punctuation" heuristic misses headers phrased as questions. Cross-check the detected count against the distinct-style paragraph count.
 - A producer chapter marker that is also a speaker's spoken line stays in the body as that turn **and** becomes the header.
@@ -293,20 +301,31 @@ Sustaining vs. disruptive innovation
 
 ### Domain context
 
-- **Format.** Conversations hosted by a16z partners and editorial hosts (for example, Sonal Chokshi), often 2–4 speakers. Some are interviews; some are "fly on the wall" conversations between two guests after a short host intro. Speaker names vary per episode.
+- **Format.** Conversations hosted by a16z partners and editorial hosts (Sonal Chokshi, Erik Torenberg, Ben Horowitz so far), often 2–4 speakers. Some are interviews; some are "fly on the wall" conversations between two guests after a short host intro. Speaker names vary per episode.
 - **Vocabulary.** Expect venture and startup terms (seed/Series A rounds, valuations, cap tables, term sheets, pro rata, LPs and GPs, carry, fund vintage, TAM, product-market fit, burn rate, runway, network effects, S-curves, sustaining vs. disruptive innovation), crypto terms (Ethereum, tokens, dapps, smart contracts, layer 1 and layer 2, stablecoins, DAOs, wallets), AI terms (LLMs, RL, inference, GPUs, scaling laws, open-weight models, agents), and tech-policy topics. Check `critical/style-guide.md` for house spellings ("dapp/dapps", "AR and VR", "S-curve", "COBOL") and known mishearings before editing. Do not apply the AI/VC rows of the transcription-error table to an episode that is off that domain (history, science, culture); brief agents to use only the general rules there.
 - **Attribution of short lines at speaker boundaries is the hardest call in multi-speaker episodes.** In past finalizations of VC conversations, the editor moved three short lines between host and guest in one episode and broke four completions out as the host's own turns in another. Check every short line at a speaker boundary: completions, interjections, "Right, exactly", a one-word answer. Keep each in the turn of the person who said it.
 - **Split a host's long run-on questions into shorter sentences.** Hosts often stack context, a premise and two or three questions into one breath. Break them at each question and each complete clause, keeping every question.
 - **Guests with heavy restarts keep their idiosyncratic phrasing.** Expect retention around 83–85% for such guests, and preserve their unusual constructions verbatim ("I want to be a supervisor role", "pace has to be induced, otherwise it's received"). Remove the restarts, not the voice.
 - **Host intros and disclaimers stay.** Keep the host's episode intro (it frames the conversation) with normal light cleanup. **The a16z disclosure boilerplate ("As a reminder, the content provided here is for informational purposes only…", including any disclosures URL) stays verbatim**: no smoothing, no splitting, no cuts. Keep the show name as the source styles it (the "a16z Podcast").
 - **Ambiguous references.** "My partner", "my cofounder", "he/she" in a three-speaker conversation can point at either guest. Resolve from context and log the call.
-- **Links are on by default** (see Hyperlinking), but the editor may say "no links" for an episode. The Wilson/Dixon episode shipped with none.
+- **Links are on by default, primary sources only** (see Hyperlinking), but the editor may say "no links" for an episode. The Wilson/Dixon episode shipped with none.
+
+### a16z source quirks
+
+The recent a16z raws are **fully verbatim Descript-style RTF exports** (Descript, YTDown or YTSave of the YouTube video): um/uh around 23 and "you know" around 20 per 1,000, pause-commas, labels as `{\b\cfN Name:\b0}` groups, `{\pard \line \par}` paragraph breaks, and `[HH:MM:SS]` markers either per turn or as **whole-minute markers dropped mid-sentence**. They usually carry no producer headers (only a large-font filename title; assert that in the cleanup script). Expect, and handle in cleanup or brief the agents with worked examples:
+
+- **The other speaker's backchannels interleaved inside a turn**, sometimes across a paragraph break: "$169 billion- Wow / dollar", "how- Yeah … do you", "Mm-hmm". Remove them with an exact-string list, then rejoin paragraphs that now begin lowercase.
+- **A speaker's opening or closing words spliced onto the other speaker's turn**: "I like to say / GDP, the most underrated…", "Your origin / Story of…", a guest's "I hope you all do something…" at the end of the host's question, or the host's "for you to-" opening the guest's turn. Boundary labels can also be plain wrong ("Thanks for having me" labelled as the host). **Check the first and last sentence of every turn against who could have said it**, and log each repair.
+- **Stutters and immediate word repeats**: "Fir- first", "g-g-go", "mo-more". Strip these mechanically.
+- **Heavy filler.** When the calibration pairs come from filler-free raws, say so in the brief, so agents don't under-cut.
 
 ## Hyperlinking
 
 After editing and header insertion, a dedicated **link-enrichment stage** adds hyperlinks for the reader. See `critical/linking-guide.md` for the full policy. In brief:
 
-- Link to **inform**, not to annotate everything. The most valuable link is something a layman wouldn't recognize as a thing to look up (named effects, obscure terms, specific papers, unfamiliar people).
+- **a16z links are primary sources only**: papers, reports, news articles about a referenced event or figure, company announcements, shareholder letters, official product pages, books (Amazon short links), essays, datasets, fund pages. **No Wikipedia for most things, and no generic concept explainers.** Still err toward over-linking within that set; the editor trims. (Jassy went 76 → 34 inline under this rule; Cowen/Imas shipped 24 inline with no Wikipedia.)
+- A link's value is **discovery, not convenience.** The top priority is the specific paper, report, news story or announcement a speaker points at without naming ("they published a plot", "that report last month"). Find the actual artifact, not a summary of it; an event beats a concept; don't double-link one entity.
+- A named idea a speaker states without naming (a sentence that is a textbook statement of Moravec's paradox, say) goes to "Suggested links (review)" unless a primary source for it (the original essay or paper) exists, in which case link the stating clause.
 - Weigh each candidate against the **interview's subject**: don't trivially link the episode's central topic when the guest is the expert; link the supporting concepts instead.
 - Link the **first *named* mention**. If an entity is first referenced obliquely and named only later, link the named mention.
 - **Verify every URL** before inserting. Never guess a URL slug. High/medium confidence → inline `[anchor](url)`; on-the-fence → a "Suggested links (review)" section at the bottom. Append a `<!-- LINK LOG -->` of all decisions.
@@ -339,11 +358,18 @@ Before editing, do a normalization pass on the raw transcript:
 1. **Normalize speaker labels.** Use consistent full names (all "Sonal" → "Sonal Chokshi").
 2. **Check that labels match content before anything else.** Raw labels can be swapped wholesale. On the a16z Wilson/Dixon source every "Chris:" turn was Fred Wilson, and the swap was fixed globally in cleanup; another source had three regions with host and guest swapped. Biographical self-references are the tell ("my 30-year career", "when we invested in Twitter", "let me illustrate" for the explainer; "your fund", "I'd be curious" for the asker). Where the raw strictly alternates, trust the alternation over vibe. A host's long counter-argument is not the guest speaking.
 3. **Flag obvious issues**: the same speaker on consecutive turns, a speaker apparently referring to themselves in the third person, ambiguous "he/she"/"my cofounder" attributions.
-4. **Identify timestamps.** If the raw has `[HH:MM:SS]` markers, keep them aside for section headers.
-5. **Detect an interleaved raw.** Some sources (Rev exports in particular) splice each speaker's backchannels into the other's turns and split one sentence across two or three labels. Cleanup can't repair that. After cleanup, count the paragraphs still containing `...` and the turns under five words. If either count is large, add a worked-example section on split-sentence reassembly and re-attribution to the agent brief. The word-count ratio will run low on such a raw, and that is fine.
+4. **Identify timestamps.** If the raw has `[HH:MM:SS]` markers (per turn, or whole-minute markers mid-sentence), keep them aside for section headers; see "Section timestamps" above.
+5. **Detect an interleaved raw.** Some sources (Rev exports, and the Descript-style a16z exports described under "a16z source quirks") splice each speaker's backchannels into the other's turns and split one sentence across two or three labels. Cleanup can't repair that. After cleanup, count the paragraphs still containing `...` and the turns under five words. If either count is large, add a worked-example section on split-sentence reassembly and re-attribution to the agent brief. The word-count ratio will run low on such a raw, and that is fine.
 6. **Scan for duplicate takes.** Recordings can splice two takes of the same segment, sometimes with a take-1 close in between and out-of-order timestamps. Keep the fuller take, drop the other, and log it. Also check for a passage a producer pasted twice, and escalate it.
 7. **On a re-transcribed re-cut, check the new source against the previous transcription before editing.** A re-transcription has merged a guest's "That's right." into the host's turn, dropped a phrase from a question and lost a sentence; the editor restored all three from the audio, and the earlier transcript had two of them right. Diff the speaker-turn sequence and each host question across the two cuts. Restore a turn or phrase that the earlier cut has and the new one silently absorbed, and log it.
+   **The editor may verify a re-cut against the older audio.** Once the editor held only the earlier cut's audio while editing the new one, and restored a full sentence the new transcriber had trimmed plus missing words ("the vast majority", "interlocking web", "looking at something"). When two transcriptions of one recording exist, **diff them and list every phrase present only in the older one in the delivery message** for an ear-check, and give a section-by-section map from the new doc's times to the old audio's times (a moved block needs two jumps). Not every older-only phrase comes back, so list, don't restore.
 8. **A gap in the source is not an agent error.** If a turn ends mid-sentence and the next timestamp jumps, mark it with a dash and escalate. An agent reporting a mid-sentence chunk end may be reporting the raw, so check the raw before "stitching".
+9. **Seams on a producer's cut.** A cut transcript leaves seams: same-speaker label repeats, orphan fragments ("ML experiment.", "I think."), splices to rejoin, and sometimes one exchange pasted twice. The editor repairs splices from the audio, and some restorations are in no version of the source, so we can't recover them. **List every seam that reads abruptly in the delivery message, with its timestamp**, not only in the log. Handle them the way the editor does:
+   - **A cross-speaker completion folds into the sentence.** "a very— / *B:* It's expensive. / —way to get feedback" → "a very expensive way to get feedback", and B's turn is deleted.
+   - **An echo turn goes.** B's "Not sufficiently." right after A's "Or not sufficiently."; "You said 65%. / Earlier." → "You said 65%?". Also cut "Totally.", "And also others.", and a clarifying exchange ("Not 50." / "Yeah, one-five.") that only fixed a mishearing of "15".
+   - **Don't start a new paragraph at a seam.** The editor rejoined 26 paragraphs (488 → 462) after a brief said to split there, mostly at seams and at agent splits that continued one thought.
+   - **Rescue an incomplete sentence by deleting its frame**: "I do think in this particular question…, or not." + the next paragraph → "In this particular question…, or not, I'm worried…".
+   - **"I agree with <Name>" addressed to the other speaker is a vocative**: "I agree, <Name>,". An agent read it as third person. The editor also moves a vocative to the question it introduces ("<Name>, I've articulated… Why" → "I've articulated… <Name>, why").
 
 ## Model Strategy
 

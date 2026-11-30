@@ -9,7 +9,7 @@
    "For jargon, prefer a clear explainer over Wikipedia when one exists (see the source playbook in critical/linking-guide.md).",
    "VC and founder guests usually link to their firm's team page or X profile, not Wikipedia. a16z people link to their a16z.com team page when one exists."
   ],
-  "last_updated": "2026-11-18 (split out as the a16z standalone repo)"
+  "last_updated": "2026-11-30 (synced with later episodes)"
  },
  "entities": {
   "OpenAI": "https://en.wikipedia.org/wiki/OpenAI",
@@ -2409,6 +2409,371 @@
   },
   "exploits": {
    "url": "https://en.wikipedia.org/wiki/Exploit_(computer_security)",
+   "category": "concept"
+  },
+  "Andy": {
+   "url": "https://en.wikipedia.org/wiki/Andy_Jassy"
+  },
+  "generative AI": {
+   "url": "https://en.wikipedia.org/wiki/Generative_AI"
+  },
+  "Prime Video": {
+   "url": "https://en.wikipedia.org/wiki/Amazon_Prime_Video"
+  },
+  "low Earth orbit": {
+   "url": "https://en.wikipedia.org/wiki/Low_Earth_orbit"
+  },
+  "Amazon Leo": {
+   "url": "https://aboutamazon.com/what-we-do/devices-services/amazon-leo"
+  },
+  "Zoox": {
+   "url": "https://en.wikipedia.org/wiki/Zoox"
+  },
+  "our healthcare business": {
+   "url": "https://en.wikipedia.org/wiki/One_Medical"
+  },
+  "what we're doing in robotics": {
+   "url": "https://en.wikipedia.org/wiki/Amazon_Robotics"
+  },
+  "build UPS": {
+   "url": "https://en.wikipedia.org/wiki/United_Parcel_Service"
+  },
+  "annual run rate": {
+   "url": "https://stripe.com/resources/more/revenue-run-rate-101-what-it-means-for-businesses"
+  },
+  "free cash flow": {
+   "url": "https://en.wikipedia.org/wiki/Free_cash_flow"
+  },
+  "highways and bridges in the 1950s": {
+   "url": "https://en.wikipedia.org/wiki/Interstate_Highway_System"
+  },
+  "EC2": {
+   "url": "https://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud"
+  },
+  "Annapurna Labs": {
+   "url": "https://en.wikipedia.org/wiki/Annapurna_Labs"
+  },
+  "virtualization": {
+   "url": "https://en.wikipedia.org/wiki/Hardware_virtualization"
+  },
+  "this NIC that offloaded those components": {
+   "url": "https://aws.amazon.com/ec2/nitro"
+  },
+  "Intel": {
+   "url": "https://en.wikipedia.org/wiki/Intel"
+  },
+  "innovator's dilemma": {
+   "url": "https://en.wikipedia.org/wiki/The_Innovator's_Dilemma"
+  },
+  "price performance": {
+   "url": "https://en.wikipedia.org/wiki/Price%E2%80%93performance_ratio"
+  },
+  "on-premises": {
+   "url": "https://en.wikipedia.org/wiki/On-premises_software"
+  },
+  "Graviton": {
+   "url": "https://aws.amazon.com/ec2/graviton/"
+  },
+  "x86": {
+   "url": "https://en.wikipedia.org/wiki/X86"
+  },
+  "fine-tuning": {
+   "url": "https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)"
+  },
+  "dot-com boom": {
+   "url": "https://en.wikipedia.org/wiki/Dot-com_bubble"
+  },
+  "stateful runtime environment": {
+   "url": "https://openai.com/index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock/"
+  },
+  "two-pizza teams": {
+   "url": "https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/"
+  },
+  "Renaissance person": {
+   "url": "https://en.wikipedia.org/wiki/Polymath"
+  },
+  "business intelligence": {
+   "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+  },
+  "agent native, or AI native": {
+   "url": "https://www.ibm.com/think/topics/ai-native"
+  },
+  "botnet": {
+   "url": "https://en.wikipedia.org/wiki/Botnet"
+  },
+  "patches": {
+   "url": "https://en.wikipedia.org/wiki/Patch_(computing)"
+  },
+  "a service called Continuum": {
+   "url": "https://aws.amazon.com/continuum/"
+  },
+  "pen testers": {
+   "url": "https://en.wikipedia.org/wiki/Penetration_test"
+  },
+  "you've done with Alexa": {
+   "url": "https://en.wikipedia.org/wiki/Amazon_Alexa"
+  },
+  "Fire TV": {
+   "url": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+  },
+  "Prime Music": {
+   "url": "https://aboutamazon.com/news/entertainment/what-is-amazon-music"
+  },
+  "Horowitz Andreessen Academy": {
+   "url": "https://a16z.com/announcement/incubating-horowitz-andreessen-academy/"
+  },
+  "we have a writing culture": {
+   "url": "https://inc.com/carmine-gallo/jeff-bezos-bans-powerpoint-in-meetings-his-replacement-is-brilliant.html"
+  },
+  "single-thread way": {
+   "url": "https://www.inc.com/jeff-haden/when-jeff-bezoss-two-pizza-teams-fell-short-he-turned-to-brilliant-model-amazon-uses-today.html"
+  },
+  "AI Futures Project": {
+   "url": "https://aifutures.org/",
+   "category": "org"
+  },
+  "AI 2027": {
+   "url": "https://ai-2027.com/",
+   "category": "paper"
+  },
+  "data inefficiency": {
+   "url": "https://www.lesswrong.com/posts/tmWxDGnuNdaHFDyjf/dissolving-the-deep-learning-sample-efficiency-gap-1",
+   "category": "concept"
+  },
+  "checkable task": {
+   "url": "https://www.promptfoo.dev/blog/rlvr-explained/",
+   "category": "concept"
+  },
+  "top-expert-dominating AIs": {
+   "url": "https://www.lesswrong.com/posts/YABG5JmztGGPwNFq2/ai-futures-timelines-and-takeoff-model-dec-2025-update",
+   "category": "concept"
+  },
+  "protesting outside of Anthropic": {
+   "url": "https://www.sfstandard.com/2025/09/14/hunger-strike-ai-anthropic-google",
+   "category": "news"
+  },
+  "pacing scheme": {
+   "url": "https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation",
+   "category": "paper"
+  },
+  "They don't really like data centers": {
+   "url": "https://news.gallup.com/poll/709772/americans-oppose-local-ai-data-centers.aspx",
+   "category": "news"
+  },
+  "multiple senators and congresspeople": {
+   "url": "https://aljazeera.com/economy/2026/9/11/us-legislators-push-ai-safety-laws-amid-human-extinction-warnings",
+   "category": "news"
+  },
+  "get the Netherlands to successfully export control those": {
+   "url": "https://www.cnbc.com/amp/2023/03/09/asml-netherlands-to-restrict-semiconductor-machine-exports-after-us-pressure.html",
+   "category": "news"
+  },
+  "mirror life": {
+   "url": "https://www.scientificamerican.com/article/creating-mirror-life-could-be-disastrous-scientists-warn/",
+   "category": "concept"
+  },
+  "interesting comment about this": {
+   "url": "https://gwern.net/blog/2024/winning-arms-races",
+   "category": "paper"
+  },
+  "LessWrong": {
+   "url": "https://en.wikipedia.org/wiki/LessWrong",
+   "category": "org"
+  },
+  "World War I turn into a catastrophe": {
+   "url": "https://encyclopedia.1914-1918-online.net/article/july-crisis-1914-1-1/",
+   "category": "concept"
+  },
+  "send troops into Vietnam": {
+   "url": "https://history.state.gov/milestones/1961-1968/gulf-of-tonkin",
+   "category": "concept"
+  },
+  "Why did we do Iraq?": {
+   "url": "https://en.wikipedia.org/wiki/2003_invasion_of_Iraq",
+   "category": "concept"
+  },
+  "if we invade China, if you're Japan": {
+   "url": "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War",
+   "category": "concept"
+  },
+  "give some security guarantee to Belgium": {
+   "url": "https://en.wikipedia.org/wiki/Treaty_of_London_(1839)",
+   "category": "concept"
+  },
+  "there was a member of parliament": {
+   "url": "https://en.wikipedia.org/wiki/Sait%C5%8D_Takao_(politician)",
+   "category": "person"
+  },
+  "God is dead": {
+   "url": "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/friedrich-nietzsche-pronounces-god-is-dead-the-gay-science-1882.pdf",
+   "category": "paper"
+  },
+  "Claude Code taking off": {
+   "url": "https://www.bloomberg.com/news/articles/2026-02-20/the-surprise-hit-that-made-anthropic-into-an-ai-juggernaut-mlve4nc2",
+   "category": "news"
+  },
+  "default risk on debts": {
+   "url": "https://www.staradvertiser.com/2026/10/18/breaking-news/weak-links-start-to-show-in-ai-borrowing/",
+   "category": "news"
+  },
+  "Even Anthropic still has negative margin": {
+   "url": "https://www.thewrap.com/industry-news/tech/anthropic-ipo-filing-80-billion-loss-revenue/",
+   "category": "news"
+  },
+  "In the Anthropic S-1": {
+   "url": "https://datacenterdynamics.com/en/news/anthropic-files-s-1-for-ipo-with-417bn-in-compute-commitments",
+   "category": "news"
+  },
+  "cost trends": {
+   "url": "https://epoch.ai/blog/llm-inference-price-trends",
+   "category": "concept"
+  },
+  "computer use": {
+   "url": "https://www.marktechpost.com/2025/10/10/what-are-computer-use-agents-from-web-to-os-a-technical-explainer/",
+   "category": "concept"
+  },
+  "Steam": {
+   "url": "https://en.wikipedia.org/wiki/Steam_(service)",
+   "category": "product"
+  },
+  "GTA VI": {
+   "url": "https://www.rockstargames.com/VI",
+   "category": "product"
+  },
+  "leaky abstraction": {
+   "url": "https://en.wikipedia.org/wiki/Leaky_abstraction",
+   "category": "concept"
+  },
+  "Lean": {
+   "url": "https://lean-lang.org/",
+   "category": "product"
+  },
+  "METR's time horizon benchmark": {
+   "url": "https://metr.org/time-horizons/",
+   "category": "product"
+  },
+  "distributional shift": {
+   "url": "https://arxiv.org/abs/2108.13624",
+   "category": "concept"
+  },
+  "They stopped reporting the numbers because it was diverging": {
+   "url": "https://the-decoder.com/metr-says-it-can-barely-measure-claude-mythos-palo-alto-networks-warns-of-autonomous-ai-attackers/",
+   "category": "news"
+  },
+  "Claude 3.7": {
+   "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+   "category": "product"
+  },
+  "3.6 Sonnet": {
+   "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+   "category": "product"
+  },
+  "There's a cost to verification": {
+   "url": "https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law",
+   "category": "concept"
+  },
+  "we made a decade of progress in one or two months in math": {
+   "url": "https://www.quantamagazine.org/the-ai-revolution-in-math-has-arrived-20260410/",
+   "category": "news"
+  },
+  "sampling efficiencies": {
+   "url": "https://www.emergentmind.com/topics/sample-efficiency",
+   "category": "concept"
+  },
+  "general intelligence": {
+   "url": "https://en.wikipedia.org/wiki/G_factor_(psychometrics)",
+   "category": "concept"
+  },
+  "base models": {
+   "url": "https://blog.alexewerlof.com/p/base-models-vs-instruct-models",
+   "category": "concept"
+  },
+  "there was a plot published in their IPO roadshow": {
+   "url": "https://lesswrong.com/posts/WKt2mqJrsFuMiszed/trying-to-understand-that-compute-multiplier-graph",
+   "category": "news"
+  },
+  "synthetic-data": {
+   "url": "https://en.wikipedia.org/wiki/Synthetic_data",
+   "category": "concept"
+  },
+  "Chinese cyber attacks": {
+   "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+   "category": "news"
+  },
+  "formally verifying": {
+   "url": "https://www.quantamagazine.org/formal-verification-creates-hacker-proof-code-20160920/",
+   "category": "concept"
+  },
+  "chain-of-thought monitorability": {
+   "url": "https://arxiv.org/abs/2507.11473",
+   "category": "paper"
+  },
+  "automated alignment researcher": {
+   "url": "https://openai.com/index/introducing-superalignment/",
+   "category": "concept"
+  },
+  "deceptive alignment": {
+   "url": "https://www.alignmentforum.org/posts/zthDPAjh9w6Ytbeks/deceptive-alignment",
+   "category": "concept"
+  },
+  "polygenic scoring": {
+   "url": "https://en.wikipedia.org/wiki/Polygenic_score",
+   "category": "concept"
+  },
+  "gene editing technology": {
+   "url": "https://www.lesswrong.com/posts/DfrSZaf3JC8vJdbZL/how-to-make-superbabies",
+   "category": "paper"
+  },
+  "argmax": {
+   "url": "https://en.wikipedia.org/wiki/Arg_max",
+   "category": "concept"
+  },
+  "effective altruist": {
+   "url": "https://en.wikipedia.org/wiki/Effective_altruism",
+   "category": "concept"
+  },
+  "factory farms": {
+   "url": "https://en.wikipedia.org/wiki/Intensive_animal_farming",
+   "category": "concept"
+  },
+  "concentrate power": {
+   "url": "https://forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power",
+   "category": "paper"
+  },
+  "caring about animal welfare": {
+   "url": "https://anthropic.com/research/alignment-faking",
+   "category": "paper"
+  },
+  "hallucinations": {
+   "url": "https://hai.stanford.edu/ai-definitions/what-are-hallucinations",
+   "category": "concept"
+  },
+  "out of distribution": {
+   "url": "https://arxiv.org/abs/2108.13624v1",
+   "category": "paper"
+  },
+  "famines": {
+   "url": "https://en.wikipedia.org/wiki/Theories_of_famines",
+   "category": "concept"
+  },
+  "foom": {
+   "url": "https://www.lesswrong.com/w/the-hanson-yudkowsky-ai-foom-debate",
+   "category": "concept"
+  },
+  "nanobots": {
+   "url": "https://en.wikipedia.org/wiki/Nanorobotics",
+   "category": "concept"
+  },
+  "S-1": {
+   "url": "https://en.wikipedia.org/wiki/Form_S-1",
+   "category": "concept"
+  },
+  "Moravec's paradox": {
+   "url": "https://en.wikipedia.org/wiki/Moravec%27s_paradox",
+   "category": "concept"
+  },
+  "coding agents": {
+   "url": "https://cursor.com/help/ai-features/coding-agents",
    "category": "concept"
   }
  }

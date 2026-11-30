@@ -1,0 +1,512 @@
+[
+ {
+  "anchor": "Andy",
+  "url": "https://en.wikipedia.org/wiki/Andy_Jassy",
+  "section": "0:00:00",
+  "type": "person",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Andy Jassy Amazon CEO biography",
+  "note": "guest at intro; Wikipedia (no professional bio page surfaced)"
+ },
+ {
+  "anchor": "$220 billion in CapEx spend",
+  "url": "https://datacenterknowledge.com/infrastructure/amazon-lifts-ai-infrastructure-spending-to-220b-as-demand-outpaces-capacity",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon $220 billion capex 2026 guidance",
+  "note": "Q2 2026 raise of capex guidance to $220B"
+ },
+ {
+  "anchor": "We had basically doubled the size of our fulfillment network",
+  "url": "https://www.cnbc.com/2022/04/14/amazon-ceo-andy-jassy-releases-his-first-annual-shareholder-letter.html",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Jassy 2021 shareholder letter doubled fulfillment network last mile size of UPS",
+  "note": "Jassy's first shareholder letter (doubling the network in 24 months)"
+ },
+ {
+  "anchor": "we built a last-mile transportation network the size of UPS in about 20 months",
+  "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2022-letter-to-shareholders",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Jassy 2021 shareholder letter doubled fulfillment network last mile size of UPS",
+  "note": "primary: 2022 shareholder letter, 'last-mile transportation network that's now the size of UPS'"
+ },
+ {
+  "anchor": "we regionalized a flat national fulfillment network in the US",
+  "url": "https://supplychaindive.com/news/amazon-shifts-regional-fulfillment-model-faster-prime-delivery/647708",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon regionalization fulfillment network cost to serve",
+  "note": "alt primary: INFORMS paper https://pubsonline.informs.org/doi/fpi/10.1287/inte.2025.0295"
+ },
+ {
+  "anchor": "machine learning",
+  "url": "https://en.wikipedia.org/wiki/Machine_learning",
+  "section": "0:00:00",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "generative AI",
+  "url": "https://en.wikipedia.org/wiki/Generative_AI",
+  "section": "0:00:00",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Generative artificial intelligence",
+  "note": ""
+ },
+ {
+  "anchor": "inference",
+  "url": "https://cloud.google.com/discover/what-is-ai-inference",
+  "section": "0:00:00",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "last quarter we grew 36.7% year over year on a $169 billion annual revenue run rate business",
+  "url": "https://qz.com/amazon-q2-2026-earnings-aws-cloud-growth-073026",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS grew 36.7% year over year $169 billion run rate",
+  "note": "Q2 2026 earnings"
+ },
+ {
+  "anchor": "Prime Video",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Prime_Video",
+  "section": "0:00:00",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Prime Video streaming service",
+  "note": ""
+ },
+ {
+  "anchor": "low Earth orbit",
+  "url": "https://en.wikipedia.org/wiki/Low_Earth_orbit",
+  "section": "0:00:00",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "low Earth orbit",
+  "note": ""
+ },
+ {
+  "anchor": "Amazon Leo",
+  "url": "https://aboutamazon.com/what-we-do/devices-services/amazon-leo",
+  "section": "0:00:00",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Leo low Earth orbit satellite",
+  "note": "formerly Project Kuiper"
+ },
+ {
+  "anchor": "Zoox",
+  "url": "https://en.wikipedia.org/wiki/Zoox",
+  "section": "0:00:00",
+  "type": "org",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Zoox company robotaxi",
+  "note": ""
+ },
+ {
+  "anchor": "our healthcare business",
+  "url": "https://en.wikipedia.org/wiki/One_Medical",
+  "section": "0:00:00",
+  "type": "org",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon Robotics warehouse robots; Amazon One Medical healthcare",
+  "note": "Amazon One Medical; judgment call"
+ },
+ {
+  "anchor": "what we're doing in robotics",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Robotics",
+  "section": "0:00:00",
+  "type": "org",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon Robotics warehouse robots; Amazon One Medical healthcare",
+  "note": ""
+ },
+ {
+  "anchor": "build UPS",
+  "url": "https://en.wikipedia.org/wiki/United_Parcel_Service",
+  "section": "0:00:00",
+  "type": "org",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "United Parcel Service UPS company",
+  "note": "second UPS mention; first is inside the shareholder-letter clause"
+ },
+ {
+  "anchor": "16 leadership principles",
+  "url": "https://aboutamazon.com/about-us/leadership-principles",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon 16 Leadership Principles",
+  "note": "primary source"
+ },
+ {
+  "anchor": "build it and they will come",
+  "url": "https://en.wikipedia.org/wiki/Field_of_Dreams",
+  "section": "0:09:39",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Field of Dreams \"If you build it, he will come\"",
+  "note": "movie-quote allusion"
+ },
+ {
+  "anchor": "skittishness in the CoreWeave debt market and equity markets",
+  "url": "https://247wallst.com/investing/2026/10/14/coreweave-falls-10-as-bond-yield-touches-15-and-elon-musk-says-yikes-nebius-drops-6-oracle-slips/",
+  "section": "0:09:39",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "CoreWeave bonds yield 15% shares fall October 2026 CNBC Reuters",
+  "note": "Oct 2026 bond/stock selloff; CoreWeave Wikipedia (map) not usable separately as it sits inside this anchor"
+ },
+ {
+  "anchor": "annual run rate",
+  "url": "https://stripe.com/resources/more/revenue-run-rate-101-what-it-means-for-businesses",
+  "section": "0:09:39",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "run rate revenue explained",
+  "note": ""
+ },
+ {
+  "anchor": "our AI business in AWS is over $25 billion in run rate",
+  "url": "https://cryptobriefing.com/amazon-ai-business-25-billion-run-rate/",
+  "section": "0:09:39",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon AI business AWS triple-digit $25 billion run rate Trainium chips business",
+  "note": "secondary outlet; Q2 2026 disclosure"
+ },
+ {
+  "anchor": "how much CapEx",
+  "url": "https://en.wikipedia.org/wiki/Capital_expenditure",
+  "section": "0:09:39",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": "first CapEx is inside the $220B news anchor"
+ },
+ {
+  "anchor": "free cash flow",
+  "url": "https://en.wikipedia.org/wiki/Free_cash_flow",
+  "section": "0:09:39",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "free cash flow",
+  "note": ""
+ },
+ {
+  "anchor": "nobody anywhere in the world is as anti-data-center as US politics",
+  "url": "https://www.opb.org/article/2026/09/21/data-center-backlash/",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "data center backlash US politics 2026 local opposition",
+  "note": "NPR/OPB: the data center backlash is reshaping American politics"
+ },
+ {
+  "anchor": "highways and bridges in the 1950s",
+  "url": "https://en.wikipedia.org/wiki/Interstate_Highway_System",
+  "section": "0:15:47",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Interstate Highway System 1956 act",
+  "note": ""
+ },
+ {
+  "anchor": "somewhere between myths and mistruths",
+  "url": "https://www.enca.com/business/amazon-vows-1-bn-data-center-towns-decries-myths",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon Built Together data center communities $1 billion commitment",
+  "note": "Amazon decries data-center 'myths'"
+ },
+ {
+  "anchor": "golf courses consume 200x more water than all our data centers",
+  "url": "https://www.techzine.eu/news/infrastructure/144753/aws-ceo-debunks-myths-about-data-center-consumption/",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon decries data center myths water golf courses backup generators Built Together",
+  "note": "Garman's 200x golf figure and 10-hours/year generators"
+ },
+ {
+  "anchor": "St. Joseph County in Indiana",
+  "url": "https://www.datacenterdynamics.com/en/news/st-joseph-county-leaders-approve-11bn-amazon-data-center-in-indiana",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon St. Joseph County Indiana data center $3 billion taxes",
+  "note": "no source for the $3B tax figure itself; article on the $11B campus and its tax deal"
+ },
+ {
+  "anchor": "Built Together",
+  "url": "https://aboutamazon.com/news/company-news/amazon-data-centers-built-together",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Built Together data center communities $1 billion commitment",
+  "note": "primary: Amazon's Oct 2, 2026 post"
+ },
+ {
+  "anchor": "ChatGPT",
+  "url": "https://en.wikipedia.org/wiki/ChatGPT",
+  "section": "0:20:54",
+  "type": "product",
+  "confidence": "medium",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": "user removed ChatGPT in an AI episode (Beren); keep only if business-show density wants it"
+ },
+ {
+  "anchor": "Claude Code",
+  "url": "https://claude.com/product/claude-code",
+  "section": "0:20:54",
+  "type": "product",
+  "confidence": "medium",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "Bedrock",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Bedrock",
+  "section": "0:20:54",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "EC2",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud",
+  "section": "0:20:54",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Elastic Compute Cloud EC2",
+  "note": ""
+ },
+ {
+  "anchor": "There's only so much memory",
+  "url": "https://en.wikipedia.org/wiki/2025%E2%80%93present_global_memory_supply_shortage",
+  "section": "0:20:54",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "calibration",
+  "evidence_query": "calibration-tsv",
+  "note": "calibration anchor 'the supply crunch is larger for memory' (Intel)"
+ },
+ {
+  "anchor": "HBM",
+  "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+  "section": "0:20:54",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "AI accelerators",
+  "url": "https://en.wikipedia.org/wiki/AI_accelerator",
+  "section": "0:20:54",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "DRAM",
+  "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory",
+  "section": "0:20:54",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "Annapurna Labs",
+  "url": "https://en.wikipedia.org/wiki/Annapurna_Labs",
+  "section": "0:28:13",
+  "type": "org",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Annapurna Labs Amazon subsidiary",
+  "note": "alt news: https://www.bloomberg.com/news/articles/2015-01-22/amazon-agrees-to-buy-israel-s-annapurna-labs-for-aws-cloud-unit"
+ },
+ {
+  "anchor": "virtualization",
+  "url": "https://en.wikipedia.org/wiki/Hardware_virtualization",
+  "section": "0:28:13",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "hardware virtualization computing",
+  "note": ""
+ },
+ {
+  "anchor": "this NIC that offloaded those components",
+  "url": "https://aws.amazon.com/ec2/nitro",
+  "section": "0:28:13",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS Nitro System card offload virtualization networking storage",
+  "note": "the Nitro card; NIC concept alt https://en.wikipedia.org/wiki/Network_interface_controller"
+ },
+ {
+  "anchor": "Intel",
+  "url": "https://en.wikipedia.org/wiki/Intel",
+  "section": "0:28:13",
+  "type": "org",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Intel Corporation semiconductor company",
+  "note": ""
+ },
+ {
+  "anchor": "CPU",
+  "url": "https://en.wikipedia.org/wiki/Central_processing_unit",
+  "section": "0:28:13",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "calibration",
+  "evidence_query": "calibration-tsv",
+  "note": ""
+ },
+ {
+  "anchor": "innovator's dilemma",
+  "url": "https://en.wikipedia.org/wiki/The_Innovator's_Dilemma",
+  "section": "0:28:13",
+  "type": "book",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "The Innovator's Dilemma book Christensen",
+  "note": "no amzn.to short link available"
+ },
+ {
+  "anchor": "price performance",
+  "url": "https://en.wikipedia.org/wiki/Price%E2%80%93performance_ratio",
+  "section": "0:28:13",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "price-performance ratio",
+  "note": ""
+ },
+ {
+  "anchor": "on-premises",
+  "url": "https://en.wikipedia.org/wiki/On-premises_software",
+  "section": "0:28:13",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "on-premises software",
+  "note": ""
+ },
+ {
+  "anchor": "Graviton",
+  "url": "https://aws.amazon.com/ec2/graviton/",
+  "section": "0:28:13",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS Graviton processor official page",
+  "note": ""
+ },
+ {
+  "anchor": "x86",
+  "url": "https://en.wikipedia.org/wiki/X86",
+  "section": "0:28:13",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "x86 instruction set architecture",
+  "note": ""
+ },
+ {
+  "anchor": "one dominant provider who's very good",
+  "url": "https://en.wikipedia.org/wiki/Nvidia",
+  "section": "0:28:13",
+  "type": "org",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Nvidia corporation GPU company",
+  "note": "Nvidia, alluded to not named"
+ },
+ {
+  "anchor": "Trainium",
+  "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
+  "section": "0:28:13",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "post-training",
+  "url": "https://www.interconnects.ai/p/the-state-of-post-training-2025",
+  "section": "0:28:13",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "fine-tuning",
+  "url": "https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)",
+  "section": "0:28:13",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "calibration",
+  "evidence_query": "calibration-tsv",
+  "note": ""
+ }
+]

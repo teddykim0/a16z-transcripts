@@ -1,0 +1,49 @@
+<!-- DECISIONS LOG — Andy Jassy (a16z Podcast), edited 2026-11-20
+Source: YTSave RTF of the YouTube video, fully verbatim (um/uh 22.9 per 1,000, "you know" 19.9), per-minute
+timestamps mid-sentence. 11,429 raw words → 9,318 delivered (81.5%). Four parallel Opus chunk agents.
+Section timestamps are interpolated within each minute marker (scripts/andy_jassy/timeat.py) and are
+video time; the interview proper starts at 0:00:45 after a cold open, so section 1 is 0:00:00.
+
+STRUCTURE / MECHANICAL
+- Cold open dropped (Andy's "$220 billion… sold out" + Ben's "pay almost anything… buy out the old guys"
+  clips); both recur in full later.
+- Label fix: "Thanks for having me." was labelled Ben Horowitz; it answers Erik's welcome → Andy.
+- "for you to-" opened Andy's turn; it is the tail of Ben's investment question ("Why did that make sense for you to do?").
+- Andy's interrupted "It's-" between Ben's two joke lines dropped; Ben's lines merged.
+- ~28 spliced backchannels from the other speaker removed ("billion- Wow / dollar", "how- Yeah ... do you",
+  "Mm-hmm", "Right.", standalone "Yeah."). Ben's "Right." inside his "I'm anti-me" joke dropped as a likely Andy backchannel.
+- 10 sections for ~60 min (6 min each). Merged: Ben's speed-vs-standards follow-up into "Five years as CEO";
+  the sold-out/old-vs-new-customers exchange into "The AI demand barbell"; the security exchange into
+  "AI-native organizations" (it arises inside Andy's org-design answer).
+
+FIXES (one obvious reading)
+- "Cloud Code" → Claude Code; "Horowitz and Andresen Academy" → Horowitz Andreessen Academy (verified).
+- "I started the company 29 years ago" → "I started at the company" (Andy joined in 1997; he didn't found it).
+- "the innovator's, innovator's dilemma" → "the innovator's dilemma"; "a assistant" → "an assistant";
+  "by fair bit" → "by a fair bit"; "server networking gear" → "server and networking gear" (same paragraph says it in full).
+- Agreement: "There's two macro areas" → "There are"; "AI services that actually was" → "were"; "the difference… are" → "is"; "There's only so many" → "There are" (2x).
+- Missing words supplied: "going back [to] when", "how much [of] the memory", "we got the ability to run OpenAI in Bedrock" (raw had no verb), "Then there's the fact that we partner so closely".
+- Numbers: money/percent/ranges as numerals ($220 billion, 36.7%, 70-80%, 5-7 years, 2.5x, 200x); small counts spelled.
+
+FLAGGED, NOT CHANGED (ear-check)
+- Erik says AWS is "growing 28%"; Andy says it grew 36.7% last quarter. Left as spoken.
+- "how the topography would work out" — possibly "topology". Kept.
+- "we have not invested in the infrastructure of our grids the way we've needed to, like there's going to be meaningful growth" — "like" ≈ "knowing"/"given"? Kept.
+- "It's easy to wait until there are problems, and if you protect data that matters, it's a bad idea." Kept as spoken.
+- "which is, 'What's being spread too thin?'" — possibly "are we being spread too thin". Kept.
+- "the actual putting the dots and the pieces together" — possibly "connecting the dots". Kept.
+- "We're pretty good, relatively speaking, technically. Probably other companies have the same issues." — the raw's sentence boundary before "Technically" is ambiguous; quoted as the team's internal speech.
+- "I think $18 billion in Anthropic and like $50 billion in OpenAI" is Ben's own approximation (Amazon's announcements: $8B + $5B now + up to $20B more; $50B OpenAI). Kept as spoken.
+- "in the AWS side" (likely "on"). Kept.
+- "about $3 billion of tax" in St. Joseph County: no source found for the figure. Kept as spoken.
+
+STYLE AUDIT (per 1,000; the audit reads straight quotes as 0 before curling)
+- And/So/But sentence-initial 15.4 → 7.5; "I think" 5.9 → 4.6 (kept where Andy states an opinion); "you know" 19.9 → 0.3;
+  um/uh → 0; em-dash 0.97 (left under the recency line: a recent hand-finalized transcript finished at 1.01; not manufactured);
+  ellipsis 0.32 (three real trail-offs); colon 0.64; quotes 23 pairs = 2.5 (in range, under recency; little voiced speech).
+
+LINKS (revised 2026-11-23 to the a16z policy: primary sources only, no Wikipedia, no generic explainers):
+34 inline, 2 in "Suggested links (review)". check_links.py: 34 checked, 0 failing. The first pass had 76 inline
+(about 40 Wikipedia + 6 concept explainers, all removed). Orchestrator dropped "one dominant provider" -> Nvidia
+(Andy pointedly doesn't name it) and demoted eNCA "myths" and a crypto-news source for the $25B run rate.
+-->

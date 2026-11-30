@@ -18,6 +18,9 @@ Rows describe each entity neutrally (who they are, how they're spelled, how they
 | Name | Notes |
 |------|-------|
 | Sonal Chokshi | a16z Podcast host. Raw may give just "Sonal" |
+| Erik Torenberg | a16z Podcast host. **Spelled Erik**; guests say "Eric" and transcripts follow them |
+| Ben Horowitz | Cofounder of Andreessen Horowitz; co-hosts some episodes |
+| Andy Jassy | CEO of Amazon, formerly CEO of AWS |
 | Marc Andreessen | Cofounder of Andreessen Horowitz. Common misheard: "Mark Andreessen" |
 | Fred Wilson | Cofounder of Union Square Ventures (USV) |
 | Chris Dixon | General partner at a16z (a16z crypto) |
@@ -132,7 +135,9 @@ Rows describe each entity neutrally (who they are, how they're spelled, how they
 | Ed Zitron | Tech critic / AI-bubble bear |
 | Dan Wang | Writer/analyst (China, technology). Common misheard: "Stan Wayne" |
 | Carlota Perez | Economist (technological revolutions and financial capital). Common misheard: "Carta Perez" |
-| Tyler Cowen | Economist. Common misheard: "Tyler Cohen" |
+| Tyler Cowen | Economist. Common misheard: "Tyler Cohen"; a tool may also render him "Tal" |
+| Avi Collis | Economist, Erik Brynjolfsson's GDP-B coauthor. Common misheard: "Avi Goldess" |
+| Raj Chetty | Economist (Opportunity Insights; a digital-twins paper). Common misheard: "Ross Jette" (ear-check) |
 | Phil Trammell | Economist (Epoch; Stanford). Transcription tools may label him "SPEAKER C" |
 | Alex Imas | Economist (Google DeepMind AGI economics; University of Chicago). Essay *What Will Be Scarce?*. Common misheard: "Alex Emos", "Alex Dymos", "Alex Dimas" |
 | Basil Halperin | Macroeconomist (AGI and real interest rates). Common misheard: "Basil Halpern" |
@@ -218,7 +223,13 @@ Rows describe each entity neutrally (who they are, how they're spelled, how they
 | The Bot Company / Bot Co. | Kyle Vogt's robotics company |
 | 1X Technologies | Humanoid-robotics company. "1X", not "1 X" |
 | Mind Robotics | Robotics spin-out of Rivian |
-| Bedrock Robotics | AI-driven excavation. Raw often says just "Bedrock" |
+| Bedrock Robotics | AI-driven excavation. Raw often says just "Bedrock", but see Amazon Bedrock |
+| Amazon Bedrock | AWS's managed inference service. **In an AWS/Amazon conversation "Bedrock" is this, not Bedrock Robotics** |
+| Annapurna Labs / Graviton / Trainium / EC2 | Amazon's chip unit, its Arm CPU, its AI training chip, and its compute service. As written |
+| Amazon Leo | Amazon's satellite-internet service (formerly Project Kuiper). Real name |
+| Zoox | Amazon's robotaxi company |
+| AWS Continuum / Built Together | An AWS program and an Amazon program. Both real; verified post-cutoff, don't "correct" |
+| Horowitz Andreessen Academy | Real name, in that order. Raw: "Horowitz and Andresen Academy" |
 | Airtable / Airbnb / Spotify / Zoom / Flexport | As written |
 | Parse | Mobile backend company (Ilya Sukhar) |
 | Ask Jeeves | Search engine. Common misheard: "Ash Cheves", "as jevs", "Cheves" |
@@ -560,6 +571,14 @@ Always web-search an unfamiliar model name before assuming it is fake or anonymi
 | Stan Wayne | Dan Wang | Writer/analyst |
 | Carta Perez | Carlota Perez | Economist |
 | Tyler Cohen | Tyler Cowen | Economist |
+| Tal (as a name for Tyler) | Tyler | Cowen |
+| Meta report / media report / Minter report / meter report | METR report | AI-eval org; Descript mishears it constantly. Check "Meta" in context first |
+| Avi Goldess | Avi Collis | Brynjolfsson's GDP-B coauthor |
+| Ross Jette | Raj Chetty (ear-check) | Opportunity Insights |
+| Horowitz and Andresen Academy | Horowitz Andreessen Academy | Name order is real |
+| Cloud Code | Claude Code | AI coding tool |
+| two pizza teams | two-pizza teams | Amazon org principle |
+| Bedrock (AWS context) | Amazon Bedrock | Not Bedrock Robotics |
 | Basil Halpern | Basil Halperin | Macroeconomist |
 | Alex Emos / Alex Dymos / Alex Dimas | Alex Imas | Economist |
 | Tome1s Aguirre | Tomás Aguirre | Garbled diacritic |
@@ -594,7 +613,7 @@ Always web-search an unfamiliar model name before assuming it is fake or anonymi
 | Epes / Epus | Epirus | |
 | Bardo | Varda | Space manufacturing |
 | Mock technologies | Mach Industries | |
-| Bedrock (robotics context) | Bedrock Robotics | |
+| Bedrock (robotics context) | Bedrock Robotics | Not in an AWS conversation |
 | General matter | General Matter | |
 | partner drew | partner Drew | Drew Glover (8VC) |
 | the male (Pentagon context) | the secretary | SecDef garble |
@@ -647,6 +666,7 @@ These come from diffs between our deliveries and the editor's finalized document
 - `data set` is two words; `permadeath`, `tripwire`, `paperclippers`, `superlinear` and `neolab` are one word.
 - Lowercase: `whack-a-mole`, `aka`, `sci-fi` (not "sci-fi-y"), and a company's common-noun department ("OpenAI security").
 - `TL;DR`, not "TLDR".
+- `crux-y`, `mom-and-pop` (hyphenated); "more of a discussion", not "more a discussion" (a missing word, supplied).
 - `pre-training` is hyphenated. `chain of thought` is open as a noun and hyphenated as a modifier.
 - `Millennium Prize Problem` is always capitalized.
 - Keep diacritics in names (`Lütke`, `Tomás`, `Alströmer`).
@@ -664,7 +684,8 @@ These come from diffs between our deliveries and the editor's finalized document
 
 - **Spell out bare counts one through nine** ("six months", "four agents", "the first nine months"). `10` and above stay numerals; don't force "eleven" or "twelve".
 - An enumerator is a bare count: "And two, there's a path", not "And 2".
-- Quantities with units stay numerals ("30 gigawatts"), as do dates, years, percentages, money and ranges. Write `$100K`, not a bare "100K".
+- Quantities with units stay numerals ("30 gigawatts"), as do dates, years, percentages, money and ranges. Write `$100K`, not a bare "100K". Restore the unit a speaker dropped when it is plain from context: "90" → "$90 billion".
+- Decades of age: "in his 80s", not "in the 80s".
 - **Ranges are hyphenated:** `$10-15 million`, `10-15x faster` (even when "or whatever" follows), `3-5 people`, `grades K-8`. Not "10 to 15" or "10 or 15".
 - **Multiples use x, not "times":** "five times, four times" → `4-5x`; "12 times multiple or a six" → `12x multiple or a 6x`; "10x-plus" → `10x+`; `3x-ing`, `10x-ed`. Lowercase x is the majority form; be consistent within an episode. Keep "10 times" where it means repetitions rather than a multiple ("a 10-time speed-up" → "10 times").
 - Count nouns take "fewer": "less than 100 tools" → "fewer than 100", "100x less" → "100x fewer".
@@ -687,18 +708,20 @@ The second lookbehind keeps ratios intact (`1 in 3`, not `1 in three`). Afterwar
 - **A trailing dash on a dangling fragment becomes a full stop** ("make it very hard for humans—" → "humans.").
 - **A turn-final interrupted question becomes a clean question** ("What do you mean, more loaded on the—" → "What do you mean, more loaded?").
 - **A colon before a full clause becomes a full stop** ("questions: we don't really know" → "questions. We don't really know"). Don't strip colons to zero, though.
-- **Ellipses only for a real trail-off**, including a trail-off into a restart question ("a year from now… how did you put it?"). Never use one as a container for "I don't know" or for an abandoned restart. In past finalizations the editor cut 18 of 25 ellipses we shipped in one episode and 4 of 9 in another.
+- **A long aside, or one with its own commas, keeps (or gets) dashes; a short plain aside takes commas.** On a re-transcribed, dash-heavy source, measure the em-dash rate after combine.
+- **Ellipses only for a real trail-off**, including a trail-off into a restart question ("a year from now… how did you put it?"), a spoken pivot at "well" or "again" ("more to do with… Well, what actually?"), and a sentence the speaker abandons and then comments on ("You couldn't help feeling… I'll answer you directly"). Never use one as a container for "I don't know" or for an abandoned restart, which becomes a full stop. In past finalizations the editor cut 18 of 25 ellipses we shipped in one episode and 4 of 9 in another, and added 7 at pivots to a source that had none.
+- **Titles:** standalone works (books, films, shows) italic; papers, essays, articles, blog posts and lectures in quotation marks; a descriptive reference ("the METR report") in neither. A linked quoted title keeps the quotes outside the link with the comma or period inside: `“[Situational Awareness](url),”`. A linked italic title is `[*Title*](url)`. Full rule in `critical/system-prompt.md` → Italics.
 - No semicolons in speech.
 - **Curly quotes and apostrophes** (’ ‘ “ ” ), never straight. `critical/tools/smart_quotes.py` applies them automatically when `critical/tools/md_to_docx.py` builds the `.docx` (it never touches link targets, code or HTML comments). To curl a repo `.md` in place: `python3 critical/tools/smart_quotes.py output/<episode>/<name>.md`.
-- **Quote voiced, aphoristic or hypothetical speech,** even mid-sentence: `"We are an early-stage firm."`, an `"if you know, you know" brand`, "our robots keep breaking". A spoken "quote" marker is deleted and replaced by real quotation marks ("the, quote, collective" → the "collective").
+- **Quote voiced, aphoristic or hypothetical speech,** even mid-sentence: `"We are an early-stage firm."`, an `"if you know, you know" brand`, "our robots keep breaking". Reported speech the speaker is plainly quoting becomes a quote (People say, "We've overcorrected…"), and a word used as a word gets scare quotes (the word "corrupting"). A spoken "quote" marker is deleted and replaced by real quotation marks ("the, quote, collective" → the "collective").
 - Do NOT bold inline names. Bold is reserved for speaker labels.
 
 ### Words: what to cut, what to keep
 
 - Casualness normalized: gonna → going to, wanna → want to, gotta → got to, kinda → kind of, 'cause → because.
-- **Scaffolding the editor deletes:** "Okay.", "Okay, cool.", "Great.", "Okay, so", "One second.", "Cool. Sorry,", "Look," (all of them), turn-opening "I guess", "I'm not saying…", "I don't know if you have thoughts.", mid-sentence "yeah," ("where, yeah, that's" → "where that's"), and "But anyways," → "Anyways," (often cut entirely). Drop a leading "All right." on the opening line; the editor may add a light connective ("Well, …") instead.
+- **Scaffolding the editor deletes:** "Okay.", "Okay, cool.", "Great.", "Okay, so", "One second.", "Cool. Sorry,", "Look," (all of them), turn-opening "I guess", "I'm not saying…", "I don't know if you have thoughts.", mid-sentence "yeah," ("where, yeah, that's" → "where that's"), and "But anyways," → "Anyways," (often cut entirely). Drop a leading "All right." on the opening line; the editor may add a light connective ("Well, …") instead. Thinking-aloud scaffolding goes too: "If I could think a moment," and a turn-opening "No," before "that's a great question". A compliment to the question stays.
 - A bare turn-opening "Yeah." is usually cut. Keep it when it is the actual answer to a question.
-- **Keep hedges that carry meaning:** "kind of" as a genuine qualifier ("kind of in that camp", "kind of don't know"); a mid-sentence "I guess" or an opinion-marking "I think" (the editor restored both after we cut them).
+- **Keep hedges that carry meaning:** "kind of" as a genuine qualifier ("kind of in that camp", "kind of don't know"); a mid-sentence "I guess". **"I think" targets about 3.5–4 per 1,000 whatever the source rate**; keep it only where the speaker contrasts their view with someone else's or is genuinely unsure, and cut it as a sentence-opener on a claim they plainly hold and as a mid-clause ", I think," aside.
 - **Never cut a sentence as "redundant restatement."** The editor restored every one our agents dropped ("So it ends up chickening out.").
 - **Grammar:** smoothing `there's` + plural → `there are` is preferred, and so are plain agreement fixes ("the diminishing returns kicks in" → "kick in", "who was thinking" → "who were thinking") and the subjunctive ("if it was a single human" → "if it were"). Beyond that, don't grammar-correct spoken English: `which` for `that`, `between` for `among`, `till`, `anyways`, `that that` all stay. Supplying a genuinely missing word is in scope; tidying an informal construction is not.
 - **Don't add negations or rewrite to make a sentence cohere.** A contradictory-sounding sentence stays as spoken.
@@ -713,11 +736,12 @@ The second lookbehind keeps ratios intact (`1 in 3`, not `1 in three`). Afterwar
 - **Independent transcriptions arbitrate.** When a producer re-transcribes an episode, a reading that persists across cuts is probably genuine; one that changes was a transcription error. Where three cuts give three readings, leave whichever the cut you are editing gives.
 - **On a re-cut, diff the turn structure and the host's questions against the earlier transcription.** Re-transcriptions merge a short answer ("That's right.") into the host's turn, drop a phrase from a question, or lose a whole sentence. A turn the earlier cut had and the new one absorbed is a repair, not an edit.
 - **A speaker's factual error is left as spoken**, never silently corrected. Flag it in a review note if it matters.
+- **Vocative vs. third person.** "I agree with <Name>" addressed to the other speaker is a vocative: "I agree, <Name>,".
 - **Unverifiable claims about real people or accounts get flagged to the editor**, not fixed or deleted. Naming a real account as, say, AI-generated in a published transcript is a factual and legal exposure.
 
 ### Source quirks
 
-- **Inline backchannel splices.** Some transcription tools splice the other speaker's backchannel into the current turn as `<text>- Yeah ... <text continues>`. Strip the dash, the backchannel and the ellipsis and rejoin the sentence. The same tools split sentences across the speaker change, so a turn that begins mid-sentence in lowercase is the tell for a misattribution.
+- **Inline backchannel splices.** Some transcription tools splice the other speaker's backchannel into the current turn as `<text>- Yeah ... <text continues>`. Strip the dash, the backchannel and the ellipsis and rejoin the sentence. The same tools split sentences across the speaker change, so a turn that begins mid-sentence in lowercase is the tell for a misattribution. The Descript/YTDown/YTSave a16z exports do this across paragraph breaks too ("$169 billion- Wow / dollar"), and splice a speaker's opening or closing words onto the other speaker's turn ("I like to say / GDP, the most underrated…"): check the first and last sentence of every turn. They also carry stutters ("Fir- first", "g-g-go") to strip mechanically.
 - **Rev-style interleaved raws** split single sentences across two or three labels and bury questions inside the other speaker's turn. Mechanical cleanup can strip pure backchannels but cannot reassemble split sentences; name split-sentence reassembly in the agent brief, with worked examples.
 - **RTF word-wrap artifacts:** a space after a hyphen (`pre- training`) or inside a contraction (`it' s`). Repair them mechanically.
 - **Scripted voiceover** (narration in a produced segment) is recorded script: don't edit its wording, only house punctuation. Label a narrated archival clip **Video narrator**.
@@ -734,9 +758,15 @@ The second lookbehind keeps ratios intact (`1 in 3`, not `1 in three`). Afterwar
 
 ### a16z format
 
-- **Speakers:** hosts vary (e.g. Sonal Chokshi); often 2–4 speakers. Speaker labels are `**Name**` on their own line, no colon. Use the full name the first time and keep it consistent; verify labels by content, since swapped labels happen (the Wilson/Dixon raw had them swapped throughout, and biographical self-references were the tell).
-- **Delivered structure:** no Title paragraph. Heading-2 **"Contents"**, with one TOC line per section (`critical/tools/md_to_docx.py` makes each a clickable link to its heading). Then Heading-2 **"Transcript"**, then Heading-3 section titles in the body.
+- **Speakers:** hosts vary (Sonal Chokshi, Erik Torenberg, Ben Horowitz so far); often 2–4 speakers. Speaker labels are `**Name**` on their own line, no colon. Use the full name the first time and keep it consistent; verify labels by content, since swapped labels happen.
+- **Delivered structure:** no Title paragraph. **When the raw has timestamps** (the usual case for YouTube/Descript RTF exports): Heading-2 **"Timestamps"** with TOC lines `HH:MM:SS – Title`, then Heading-2 **"Transcript"**, then Heading-3 `HH:MM:SS – Title` sections. **Only when the raw has no timestamps:** Heading-2 **"Contents"** with plain titles, and plain `###` headings. Either way `critical/tools/md_to_docx.py` makes each TOC line a clickable link to its heading.
 - **Section titles:** short 2–5 word noun phrases, about one section per 6–9 minutes of audio.
-- **Timestamps:** only if the raw carries them. Then the format is `HH:MM:SS – Title` in both the TOC and the headers; otherwise plain titles. Don't renumber timestamps; the editor re-times the TOC after their own cuts.
-- **Links:** added by the link-enrichment stage (see `critical/linking-guide.md`); the editing pass leaves names and terms as plain text. The editor may say "no links" for an episode (the Wilson/Dixon episode shipped with none).
-- **Topics:** VC, startups, crypto, AI, policy. The tables above carry the names and terms that recur; add new ones after each finalization.
+- **Timestamps:** the first turn under each header; interpolate by word offset when the raw only has whole-minute markers. The first section is 00:00:00 by convention, even after a cold open. Don't renumber timestamps; the editor re-times the TOC after their own cuts.
+- **Links:** added by the link-enrichment stage; the editing pass leaves names and terms as plain text. **a16z links are primary sources only** (papers, reports, news about a referenced event, announcements, shareholder letters, official product pages, books, essays, datasets, fund pages; no Wikipedia for most things, no concept explainers), erring toward over-linking within that set. Full policy in `critical/linking-guide.md`. The editor may say "no links" for an episode.
+- **Topics:** VC, startups, crypto, AI, economics, policy. The tables above carry the names and terms that recur; add new ones after each finalization.
+
+### a16z episodes so far
+
+- **Fred Wilson & Chris Dixon** (host Sonal Chokshi). Source had **no timestamps**, so it shipped with `## Contents` and plain titles, and with no links at the editor's request. The raw had the speaker labels swapped throughout; biographical self-references were the tell. The producer's 5 headers were retitled short and split into 10 for about 65 minutes.
+- **Tyler Cowen & Alex Imas** (host Erik Torenberg). Descript-style verbatim RTF (YTDown export) with per-turn `[HH:MM:SS]`, heavy filler and pause-commas, stutters, and lines spliced onto the wrong turn's edge. 62 minutes, 12 timestamped sections. 24 inline links (papers, reports, books, essays, a dataset, a fund page), no Wikipedia. Open ear-checks of that kind: Raj Chetty, University of Austin ("you Austin"), a paper title the speaker misspoke ("Capital in the 22nd Century", said as "21st").
+- **Andy Jassy** (hosts Ben Horowitz and Erik Torenberg). YTSave RTF of the YouTube video: fully verbatim (um/uh 22.9, "you know" 19.9 per 1,000), whole-minute `[HH:MM:SS]` markers mid-sentence, a cold open, the other speaker's backchannels interleaved inside turns, and two wrong boundary labels. About 60 minutes, 10 timestamped sections; the edit ran 81.5% of raw words. Links re-run under the primary-source rule: 76 → 34 inline.

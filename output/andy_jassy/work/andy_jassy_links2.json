@@ -1,0 +1,312 @@
+[
+ {
+  "anchor": "$18 billion in Anthropic",
+  "url": "https://aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon total investment Anthropic $18 billion",
+  "note": "Amazon's $5B + up to $20B (on top of $8B) Anthropic announcement; $18B is the speaker's approximate figure"
+ },
+ {
+  "anchor": "$50 billion in OpenAI",
+  "url": "https://aboutamazon.com/news/aws/amazon-open-ai-strategic-partnership-investment",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon $50 billion investment OpenAI",
+  "note": "Amazon newsroom, Feb 27 2026"
+ },
+ {
+  "anchor": "NVIDIA",
+  "url": "https://en.wikipedia.org/wiki/Nvidia",
+  "section": "0:33:55",
+  "type": "org",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": "first named mention is line 262 (in this range)"
+ },
+ {
+  "anchor": "got Wall Street up in a tizzy",
+  "url": "https://fortune.com/2025/09/28/nvidia-openai-circular-financing-ai-bubble/",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "AI circular deals Nvidia OpenAI investment dot-com bubble Wall Street worries",
+  "note": "circular-financing / bubble fears coverage"
+ },
+ {
+  "anchor": "dot-com boom",
+  "url": "https://en.wikipedia.org/wiki/Dot-com_bubble",
+  "section": "0:33:55",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "dot-com bubble wikipedia",
+  "note": ""
+ },
+ {
+  "anchor": "building on top of Trainium for a while",
+  "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Anthropic Trainium gigawatts commitment Amazon 2026",
+  "note": "Anthropic-Amazon compute deal (Apr 2026): >1M Trainium2 chips, up to 5GW; Trainium itself is the other agent's (first mention line 244)"
+ },
+ {
+  "anchor": "prior business arrangements that they had",
+  "url": "https://venturebeat.com/technology/microsoft-and-openai-gut-their-exclusive-deal-freeing-openai-to-sell-on-aws-and-google-cloud",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Microsoft OpenAI agreement ends Azure exclusivity OpenAI can sell on other clouds",
+  "note": "Microsoft-OpenAI exclusivity ended Apr 2026"
+ },
+ {
+  "anchor": "run OpenAI in Bedrock",
+  "url": "https://aboutamazon.com/news/aws/bedrock-openai-models",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "OpenAI GPT models now available Amazon Bedrock generally available 2026",
+  "note": "Amazon newsroom on OpenAI models in Bedrock"
+ },
+ {
+  "anchor": "stateful runtime environment",
+  "url": "https://openai.com/index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock/",
+  "section": "0:33:55",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "OpenAI models on Amazon Bedrock stateful runtime environment announcement",
+  "note": "primary announcement"
+ },
+ {
+  "anchor": "multi-gigawatt commitment to Trainium",
+  "url": "https://openai.com/index/amazon-partnership/",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon $50 billion investment OpenAI",
+  "note": "OpenAI's 2GW Trainium commitment in the Amazon partnership"
+ },
+ {
+  "anchor": "rebuilt your inference engine with six engineers in 76 days",
+  "url": "https://aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+  "section": "0:37:16",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Andy Jassy 2025 shareholder letter Mantle 76 days aboutamazon",
+  "note": "the Mantle story is told in Jassy's 2025 shareholder letter; alt: kiro.dev/case-studies/bedrock/"
+ },
+ {
+  "anchor": "two-pizza teams",
+  "url": "https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon two-pizza team rule explained",
+  "note": "AWS's own explainer"
+ },
+ {
+  "anchor": "Renaissance person",
+  "url": "https://en.wikipedia.org/wiki/Polymath",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "polymath Renaissance man wikipedia",
+  "note": ""
+ },
+ {
+  "anchor": "business intelligence",
+  "url": "https://en.wikipedia.org/wiki/Business_intelligence",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "business intelligence wikipedia",
+  "note": ""
+ },
+ {
+  "anchor": "agent native, or AI native",
+  "url": "https://www.ibm.com/think/topics/ai-native",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "what is an AI-native company explainer",
+  "note": "IBM explainer"
+ },
+ {
+  "anchor": "all of the nervousness of the last month or two about models",
+  "url": "https://en.wikipedia.org/wiki/Black_October_(information_security)",
+  "section": "0:37:16",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "map",
+  "evidence_query": "link-map (Black October); search: Black October information security 2026 AI models vulnerabilities",
+  "note": "Black October was Oct 20-22 2026, fits a late-2026 recording; but Jassy's 'fantastical scenarios' may refer to broader AI-risk worry, so judgment call"
+ },
+ {
+  "anchor": "botnet",
+  "url": "https://en.wikipedia.org/wiki/Botnet",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "botnet wikipedia",
+  "note": ""
+ },
+ {
+  "anchor": "These models find so many more vulnerabilities",
+  "url": "https://helpnetsecurity.com/2026/05/26/anthropic-project-glasswing-update",
+  "section": "0:37:16",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "map",
+  "evidence_query": "link-map (vulnerabilities)",
+  "note": "Project Glasswing update on AI-found vulnerabilities; reused from a prior finalized transcript"
+ },
+ {
+  "anchor": "patches",
+  "url": "https://en.wikipedia.org/wiki/Patch_(computing)",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Patch (computing) wikipedia software patch",
+  "note": "first occurrence line 330 'develop patches'"
+ },
+ {
+  "anchor": "a service called Continuum",
+  "url": "https://aws.amazon.com/continuum/",
+  "section": "0:37:16",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS Continuum security service vulnerabilities patches",
+  "note": "official product page"
+ },
+ {
+  "anchor": "pen testers",
+  "url": "https://en.wikipedia.org/wiki/Penetration_test",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "penetration test wikipedia",
+  "note": ""
+ },
+ {
+  "anchor": "go buy old companies and cut their costs",
+  "url": "https://techcrunch.com/2025/05/23/khosla-ventures-among-vcs-experimenting-with-ai-infused-roll-ups-of-mature-companies",
+  "section": "0:46:30",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "venture capital firms buying old companies AI roll-up strategy General Catalyst cut costs",
+  "note": "VC AI roll-up trend; alt techspot new VC playbook"
+ },
+ {
+  "anchor": "you've done with Alexa",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Alexa",
+  "section": "0:46:30",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Alexa wikipedia virtual assistant",
+  "note": "first body mention of Alexa (line 364)"
+ },
+ {
+  "anchor": "rewire the brains of Alexa",
+  "url": "https://aboutamazon.com/news/devices/new-alexa-generative-artificial-intelligence",
+  "section": "0:46:30",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Alexa+ rebuilt generative AI launch Amazon",
+  "note": "Alexa+ launch (Feb 2025), the rebuild he describes"
+ },
+ {
+  "anchor": "Fire TV",
+  "url": "https://en.wikipedia.org/wiki/Amazon_Fire_TV",
+  "section": "0:46:30",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Fire TV wikipedia",
+  "note": ""
+ },
+ {
+  "anchor": "Prime Music",
+  "url": "https://aboutamazon.com/news/entertainment/what-is-amazon-music",
+  "section": "0:46:30",
+  "type": "product",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon Music wikipedia Prime Music",
+  "note": "no en.wikipedia URL surfaced exactly; Amazon's explainer"
+ },
+ {
+  "anchor": "Horowitz Andreessen Academy",
+  "url": "https://a16z.com/announcement/incubating-horowitz-andreessen-academy/",
+  "section": "0:53:06",
+  "type": "org",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Horowitz Andreessen Academy a16z young people",
+  "note": "a16z announcement, Sept 2026"
+ },
+ {
+  "anchor": "we have a writing culture",
+  "url": "https://inc.com/carmine-gallo/jeff-bezos-bans-powerpoint-in-meetings-his-replacement-is-brilliant.html",
+  "section": "0:53:06",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon six-page memo writing culture narrative no PowerPoint",
+  "note": "Amazon's six-page narrative memos"
+ },
+ {
+  "anchor": "these three cases that you had to analyze every day",
+  "url": "https://www.library.hbs.edu/case-method",
+  "section": "0:53:06",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Harvard Business School case method wikipedia",
+  "note": "HBS case method (Jassy is HBS MBA); en.wikipedia Case_method URL not surfaced exactly"
+ },
+ {
+  "anchor": "selling books on the internet",
+  "url": "https://www.history.com/this-day-in-history/july-5/amazon-is-founded-by-jeff-bezos",
+  "section": "0:56:34",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "History of Amazon wikipedia online bookstore 1995",
+  "note": "History of Amazon Wikipedia URL not surfaced exactly"
+ },
+ {
+  "anchor": "single-thread way",
+  "url": "https://www.inc.com/jeff-haden/when-jeff-bezoss-two-pizza-teams-fell-short-he-turned-to-brilliant-model-amazon-uses-today.html",
+  "section": "0:56:34",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon two-pizza team rule explained",
+  "note": "Inc. on Amazon's single-threaded leader model; alt AWS blog breaking-through-bureaucracy"
+ }
+]

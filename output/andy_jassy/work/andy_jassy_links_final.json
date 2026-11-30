@@ -1,0 +1,362 @@
+[
+ {
+  "anchor": "$220 billion in CapEx spend",
+  "url": "https://datacenterknowledge.com/infrastructure/amazon-lifts-ai-infrastructure-spending-to-220b-as-demand-outpaces-capacity",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon $220 billion capex 2026 guidance",
+  "note": "Q2 2026 raise of capex guidance to $220B"
+ },
+ {
+  "anchor": "We had basically doubled the size of our fulfillment network",
+  "url": "https://www.cnbc.com/2022/04/14/amazon-ceo-andy-jassy-releases-his-first-annual-shareholder-letter.html",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Jassy 2021 shareholder letter doubled fulfillment network last mile size of UPS",
+  "note": "Jassy's first shareholder letter (doubling the network in 24 months)"
+ },
+ {
+  "anchor": "we built a last-mile transportation network the size of UPS in about 20 months",
+  "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2022-letter-to-shareholders",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Jassy 2021 shareholder letter doubled fulfillment network last mile size of UPS",
+  "note": "primary: 2022 shareholder letter, 'last-mile transportation network that's now the size of UPS'"
+ },
+ {
+  "anchor": "we regionalized a flat national fulfillment network in the US",
+  "url": "https://supplychaindive.com/news/amazon-shifts-regional-fulfillment-model-faster-prime-delivery/647708",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon regionalization fulfillment network cost to serve",
+  "note": "alt primary: INFORMS paper https://pubsonline.informs.org/doi/fpi/10.1287/inte.2025.0295"
+ },
+ {
+  "anchor": "last quarter we grew 36.7% year over year on a $169 billion annual revenue run rate business",
+  "url": "https://qz.com/amazon-q2-2026-earnings-aws-cloud-growth-073026",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS grew 36.7% year over year $169 billion run rate",
+  "note": "Q2 2026 earnings"
+ },
+ {
+  "anchor": "Amazon Leo",
+  "url": "https://aboutamazon.com/what-we-do/devices-services/amazon-leo",
+  "section": "0:00:00",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Leo low Earth orbit satellite",
+  "note": "formerly Project Kuiper"
+ },
+ {
+  "anchor": "16 leadership principles",
+  "url": "https://aboutamazon.com/about-us/leadership-principles",
+  "section": "0:00:00",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon 16 Leadership Principles",
+  "note": "primary source"
+ },
+ {
+  "anchor": "skittishness in the CoreWeave debt market and equity markets",
+  "url": "https://247wallst.com/investing/2026/10/14/coreweave-falls-10-as-bond-yield-touches-15-and-elon-musk-says-yikes-nebius-drops-6-oracle-slips/",
+  "section": "0:09:39",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "CoreWeave bonds yield 15% shares fall October 2026 CNBC Reuters",
+  "note": "Oct 2026 bond/stock selloff; CoreWeave Wikipedia (map) not usable separately as it sits inside this anchor"
+ },
+ {
+  "anchor": "our AI business in AWS is over $25 billion in run rate",
+  "url": "https://cryptobriefing.com/amazon-ai-business-25-billion-run-rate/",
+  "section": "0:09:39",
+  "type": "news",
+  "confidence": "low",
+  "verified_via": "search",
+  "evidence_query": "Amazon AI business AWS triple-digit $25 billion run rate Trainium chips business",
+  "note": "DEMOTED by orchestrator: crypto-news secondary source only. secondary outlet; Q2 2026 disclosure"
+ },
+ {
+  "anchor": "nobody anywhere in the world is as anti-data-center as US politics",
+  "url": "https://www.opb.org/article/2026/09/21/data-center-backlash/",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "data center backlash US politics 2026 local opposition",
+  "note": "NPR/OPB: the data center backlash is reshaping American politics"
+ },
+ {
+  "anchor": "somewhere between myths and mistruths",
+  "url": "https://www.enca.com/business/amazon-vows-1-bn-data-center-towns-decries-myths",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "low",
+  "verified_via": "search",
+  "evidence_query": "Amazon Built Together data center communities $1 billion commitment",
+  "note": "DEMOTED by orchestrator: news echo of the episode's own claim, low value. Amazon decries data-center 'myths'"
+ },
+ {
+  "anchor": "golf courses consume 200x more water than all our data centers",
+  "url": "https://www.techzine.eu/news/infrastructure/144753/aws-ceo-debunks-myths-about-data-center-consumption/",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon decries data center myths water golf courses backup generators Built Together",
+  "note": "Garman's 200x golf figure and 10-hours/year generators"
+ },
+ {
+  "anchor": "St. Joseph County in Indiana",
+  "url": "https://www.datacenterdynamics.com/en/news/st-joseph-county-leaders-approve-11bn-amazon-data-center-in-indiana",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon St. Joseph County Indiana data center $3 billion taxes",
+  "note": "no source for the $3B tax figure itself; article on the $11B campus and its tax deal"
+ },
+ {
+  "anchor": "Built Together",
+  "url": "https://aboutamazon.com/news/company-news/amazon-data-centers-built-together",
+  "section": "0:15:47",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon Built Together data center communities $1 billion commitment",
+  "note": "primary: Amazon's Oct 2, 2026 post"
+ },
+ {
+  "anchor": "Claude Code",
+  "url": "https://claude.com/product/claude-code",
+  "section": "0:20:54",
+  "type": "product",
+  "confidence": "medium",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "this NIC that offloaded those components",
+  "url": "https://aws.amazon.com/ec2/nitro",
+  "section": "0:28:13",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS Nitro System card offload virtualization networking storage",
+  "note": "the Nitro card; NIC concept alt https://en.wikipedia.org/wiki/Network_interface_controller"
+ },
+ {
+  "anchor": "Graviton",
+  "url": "https://aws.amazon.com/ec2/graviton/",
+  "section": "0:28:13",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS Graviton processor official page",
+  "note": ""
+ },
+ {
+  "anchor": "Trainium",
+  "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
+  "section": "0:28:13",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "map",
+  "evidence_query": "link-map",
+  "note": ""
+ },
+ {
+  "anchor": "$18 billion in Anthropic",
+  "url": "https://aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon total investment Anthropic $18 billion",
+  "note": "Amazon's $5B + up to $20B (on top of $8B) Anthropic announcement; $18B is the speaker's approximate figure"
+ },
+ {
+  "anchor": "$50 billion in OpenAI",
+  "url": "https://aboutamazon.com/news/aws/amazon-open-ai-strategic-partnership-investment",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon $50 billion investment OpenAI",
+  "note": "Amazon newsroom, Feb 27 2026"
+ },
+ {
+  "anchor": "got Wall Street up in a tizzy",
+  "url": "https://fortune.com/2025/09/28/nvidia-openai-circular-financing-ai-bubble/",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "AI circular deals Nvidia OpenAI investment dot-com bubble Wall Street worries",
+  "note": "circular-financing / bubble fears coverage"
+ },
+ {
+  "anchor": "building on top of Trainium for a while",
+  "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Anthropic Trainium gigawatts commitment Amazon 2026",
+  "note": "Anthropic-Amazon compute deal (Apr 2026): >1M Trainium2 chips, up to 5GW; Trainium itself is the other agent's (first mention line 244)"
+ },
+ {
+  "anchor": "prior business arrangements that they had",
+  "url": "https://venturebeat.com/technology/microsoft-and-openai-gut-their-exclusive-deal-freeing-openai-to-sell-on-aws-and-google-cloud",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Microsoft OpenAI agreement ends Azure exclusivity OpenAI can sell on other clouds",
+  "note": "Microsoft-OpenAI exclusivity ended Apr 2026"
+ },
+ {
+  "anchor": "run OpenAI in Bedrock",
+  "url": "https://aboutamazon.com/news/aws/bedrock-openai-models",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "OpenAI GPT models now available Amazon Bedrock generally available 2026",
+  "note": "Amazon newsroom on OpenAI models in Bedrock"
+ },
+ {
+  "anchor": "stateful runtime environment",
+  "url": "https://openai.com/index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock/",
+  "section": "0:33:55",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "OpenAI models on Amazon Bedrock stateful runtime environment announcement",
+  "note": "primary announcement"
+ },
+ {
+  "anchor": "multi-gigawatt commitment to Trainium",
+  "url": "https://openai.com/index/amazon-partnership/",
+  "section": "0:33:55",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon $50 billion investment OpenAI",
+  "note": "OpenAI's 2GW Trainium commitment in the Amazon partnership"
+ },
+ {
+  "anchor": "rebuilt your inference engine with six engineers in 76 days",
+  "url": "https://aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+  "section": "0:37:16",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Andy Jassy 2025 shareholder letter Mantle 76 days aboutamazon",
+  "note": "the Mantle story is told in Jassy's 2025 shareholder letter; alt: kiro.dev/case-studies/bedrock/"
+ },
+ {
+  "anchor": "two-pizza teams",
+  "url": "https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/",
+  "section": "0:37:16",
+  "type": "concept",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Amazon two-pizza team rule explained",
+  "note": "AWS's own explainer"
+ },
+ {
+  "anchor": "These models find so many more vulnerabilities",
+  "url": "https://helpnetsecurity.com/2026/05/26/anthropic-project-glasswing-update",
+  "section": "0:37:16",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "map",
+  "evidence_query": "link-map (vulnerabilities)",
+  "note": "Project Glasswing update on AI-found vulnerabilities; reused from a prior finalized transcript"
+ },
+ {
+  "anchor": "a service called Continuum",
+  "url": "https://aws.amazon.com/continuum/",
+  "section": "0:37:16",
+  "type": "product",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "AWS Continuum security service vulnerabilities patches",
+  "note": "official product page"
+ },
+ {
+  "anchor": "go buy old companies and cut their costs",
+  "url": "https://techcrunch.com/2025/05/23/khosla-ventures-among-vcs-experimenting-with-ai-infused-roll-ups-of-mature-companies",
+  "section": "0:46:30",
+  "type": "news",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "venture capital firms buying old companies AI roll-up strategy General Catalyst cut costs",
+  "note": "VC AI roll-up trend; alt techspot new VC playbook"
+ },
+ {
+  "anchor": "rewire the brains of Alexa",
+  "url": "https://aboutamazon.com/news/devices/new-alexa-generative-artificial-intelligence",
+  "section": "0:46:30",
+  "type": "news",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Alexa+ rebuilt generative AI launch Amazon",
+  "note": "Alexa+ launch (Feb 2025), the rebuild he describes"
+ },
+ {
+  "anchor": "Prime Music",
+  "url": "https://aboutamazon.com/news/entertainment/what-is-amazon-music",
+  "section": "0:46:30",
+  "type": "product",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon Music wikipedia Prime Music",
+  "note": "no en.wikipedia URL surfaced exactly; Amazon's explainer"
+ },
+ {
+  "anchor": "Horowitz Andreessen Academy",
+  "url": "https://a16z.com/announcement/incubating-horowitz-andreessen-academy/",
+  "section": "0:53:06",
+  "type": "org",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Horowitz Andreessen Academy a16z young people",
+  "note": "a16z announcement, Sept 2026"
+ },
+ {
+  "anchor": "we have a writing culture",
+  "url": "https://inc.com/carmine-gallo/jeff-bezos-bans-powerpoint-in-meetings-his-replacement-is-brilliant.html",
+  "section": "0:53:06",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon six-page memo writing culture narrative no PowerPoint",
+  "note": "Amazon's six-page narrative memos"
+ },
+ {
+  "anchor": "single-thread way",
+  "url": "https://www.inc.com/jeff-haden/when-jeff-bezoss-two-pizza-teams-fell-short-he-turned-to-brilliant-model-amazon-uses-today.html",
+  "section": "0:56:34",
+  "type": "concept",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Amazon two-pizza team rule explained",
+  "note": "Inc. on Amazon's single-threaded leader model; alt AWS blog breaking-through-bureaucracy"
+ }
+]

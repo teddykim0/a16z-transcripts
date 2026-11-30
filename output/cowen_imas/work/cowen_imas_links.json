@@ -1,0 +1,262 @@
+[
+ {
+  "anchor": "The METR report",
+  "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+  "section": "00:00:04",
+  "type": "report",
+  "confidence": "high",
+  "verified_via": "calibration",
+  "evidence_query": "examples/link-calibration.tsv (a prior finalized transcript) + search: METR report November 2026 Anthropic AI R&D acceleration",
+  "note": "METR's Nov 5, 2026 independent assessment of AI R&D acceleration at Anthropic; the editor linked this exact URL in a prior final. Link first mention only (also at 00:00:30, 00:02:16)."
+ },
+ {
+  "anchor": "S-1 statement",
+  "url": "https://www.anthropic.com/news/s1-sec",
+  "section": "00:00:30",
+  "type": "filing announcement",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Anthropic S-1 filing SEC IPO 2026 / sec.gov Archives edgar Anthropic PBC S-1 registration statement (fetch of URL confirmed Oct 26, 2026 announcement)",
+  "note": "Anthropic's own S-1 announcement (Oct 26, 2026). EDGAR filing URL not found (CIK 0002130357 per ppc.land); the news page does not link the filing."
+ },
+ {
+  "anchor": "Hayekian concerns",
+  "url": "https://www.econlib.org/library/Essays/hykKnw.html",
+  "section": "00:02:16",
+  "type": "essay",
+  "confidence": "suggested",
+  "verified_via": "search",
+  "evidence_query": "Hayek \"The Use of Knowledge in Society\" 1945 American Economic Review econlib",
+  "note": "Hayek 1945, full text on Econlib. Tacit/dispersed-knowledge reference; suggested only."
+ },
+ {
+  "anchor": "Ramp has a really nice data set",
+  "url": "https://ramp.com/data/ai-index",
+  "section": "00:07:22",
+  "type": "dataset/index",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Ramp AI Index",
+  "note": "Ramp AI Index now tracks token spend; anchor may shorten to 'Ramp' after editing."
+ },
+ {
+  "anchor": "a beautiful paper out there",
+  "url": "https://www.nber.org/papers/w23928",
+  "section": "00:10:36",
+  "type": "paper",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Aghion Jones Jones \"Artificial Intelligence and Economic Growth\" NBER w23928",
+  "note": "Aghion, B. Jones & C. Jones (2017), NBER WP 23928 — the singularity/knife-edge conditions paper."
+ },
+ {
+  "anchor": "a really nice paper estimating this",
+  "url": "https://www.econometricsociety.org/publications/econometrica/2021/01/01/structural-change-long-run-income-and-price-effects",
+  "section": "00:14:39",
+  "type": "paper",
+  "confidence": "suggested",
+  "verified_via": "search",
+  "evidence_query": "Comin Lashkari Mestieri \"Structural Change With Long-Run Income and Price Effects\" Econometrica",
+  "note": "Comin, Lashkari & Mestieri (Econometrica 2021). Uncertain: it uses postwar data, not ~200 years. Alternative closer on time span: Alder, Boppart & Müller, 'A Theory of Structural Change That Can Fit the Data' (>a century of data), CEPR DP13469 https://repec.cepr.org/repec/cpr/ceprdp/DP13469.pdf. Ask the editor/guest."
+ },
+ {
+  "anchor": "GDPB",
+  "url": "https://www.nber.org/papers/w25695",
+  "section": "00:18:32",
+  "type": "paper",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Brynjolfsson Collis Eggers GDP-B \"Measuring the welfare effects of new goods\" NBER",
+  "note": "Brynjolfsson, Collis, Diewert, Eggers & Fox, 'GDP-B: Accounting for the Value of New and Free Goods' (NBER WP 25695). Transcript garbles 'Avi Goldess' = Avi (Avinash) Collis; anchor will likely become 'GDP-B'."
+ },
+ {
+  "anchor": "atoms relative to bits",
+  "url": "https://foundersfund.com/the-future/",
+  "section": "00:21:06",
+  "type": "manifesto/essay",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "foundersfund.com \"What happened to the future\" manifesto",
+  "note": "Founders Fund manifesto 'What Happened to the Future?' (flying cars / 140 characters). Search result URL carried ?stream=top; using the clean path. Alternative: Tyler's own Conversations with Tyler ep. 1 with Thiel on atoms vs bits, https://conversationswithtyler.com/episodes/peter-thiel/ (same search set: Peter Thiel atoms vs bits interview)."
+ },
+ {
+  "anchor": "the great stagnation",
+  "url": "https://us.amazon.com/Great-Stagnation-America-Low-Hanging-Eventually/dp/0525952713",
+  "section": "00:22:24",
+  "type": "book",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "amazon.com Great Stagnation Cowen dp B004H0M8QS OR 0525952713",
+  "note": "Tyler Cowen, The Great Stagnation (Dutton hardcover listing, exact URL from search). No amzn.to link in calibration/map. Capitalize as title in edit."
+ },
+ {
+  "anchor": "the Hugging Face incident",
+  "url": "https://metr.org/hugging-face-incident-report-aug-2026.pdf",
+  "section": "00:22:53",
+  "type": "report",
+  "confidence": "high",
+  "verified_via": "calibration",
+  "evidence_query": "examples/link-calibration.tsv (a prior final: 'summarize the Hugging Face incident') + search: METR Hugging Face incident investigation report August 2026",
+  "note": "METR/Redwood incident investigation PDF the editor chose in a prior final. Alternative HTML: https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/ (link-map)."
+ },
+ {
+  "anchor": "said in his speech",
+  "url": "https://gizmodo.com/openai-board-member-tells-audience-an-ai-accident-is-the-most-likely-thing-to-kill-them-2000838491",
+  "section": "00:28:39",
+  "type": "news (talk)",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Paul Christiano speech November 2026 \"most likely cause of death\" AI",
+  "note": "Christiano's opening 2026 Hinton Lecture (Toronto, Nov 9, 2026), where he made the 'most likely cause of death' remark. No official video URL found. Could also anchor 'his talk and tweets' at 00:00:04 (first mention) instead; tweets not located."
+ },
+ {
+  "anchor": "organizing intelligence paper",
+  "url": "https://arxiv.org/abs/2611.05417",
+  "section": "00:29:05",
+  "type": "paper",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "\"Organizing Intelligence\" Imas Koh Legg arxiv OR deepmind.google OR ssrn",
+  "note": "Imas, Koh & Legg, 'Organizing Intelligence' (arXiv 2611.05417, Oct 2026). DeepMind-hosted PDF: https://storage.googleapis.com/deepmind-media/papers/organizing-intelligence.pdf. Erik's 'Alex recently wrote a related paper' (00:22:53) refers to this too; link the named mention."
+ },
+ {
+  "anchor": "Coasean ceiling",
+  "url": "https://doi.org/10.1111/j.1468-0335.1937.tb00002.x",
+  "section": "00:29:05",
+  "type": "paper",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Coase 1937 \"The Nature of the Firm\" Economica onlinelibrary.wiley.com doi 10.1111/j.1468-0335.1937.tb00002.x",
+  "note": "Coase (1937), 'The Nature of the Firm', Economica — DOI confirmed by search; DOI resolver used rather than a guessed Wiley slug."
+ },
+ {
+  "anchor": "Citizens United",
+  "url": "https://www.oyez.org/cases/2008/08-205",
+  "section": "00:40:48",
+  "type": "court decision",
+  "confidence": "suggested",
+  "verified_via": "search",
+  "evidence_query": "oyez Citizens United v. Federal Election Commission",
+  "note": "Oyez case page (docket 08-205), confirmed via api.oyez.org/cases/2008/08-205."
+ },
+ {
+  "anchor": "Marginal Revolution",
+  "url": "https://marginalrevolution.com/",
+  "section": "00:42:52",
+  "type": "blog",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Marginal Revolution blog Tyler Cowen Alex Tabarrok marginalrevolution.com",
+  "note": "Tyler's blog (search showed marginalrevolution.com/about). Link first mention only."
+ },
+ {
+  "anchor": "the Penguin Guide",
+  "url": "https://www.amazon.com/Penguin-Guide-Recorded-Classical-Music/dp/0141041625",
+  "section": "00:48:51",
+  "type": "book",
+  "confidence": "suggested",
+  "verified_via": "search",
+  "evidence_query": "amazon.com Penguin Guide to Recorded Classical Music",
+  "note": "Penguin Guide to Recorded Classical Music 2010, reportedly the last complete edition."
+ },
+ {
+  "anchor": "Piketty",
+  "url": "https://www.amazon.com/Capital-Twenty-First-Century-Thomas-Piketty/dp/0674979850",
+  "section": "00:49:03",
+  "type": "book",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "amazon.com Capital in the Twenty-First Century Piketty",
+  "note": "Piketty's Capital in the Twenty-First Century (r > g). The person is not linked; the book is the work being discussed."
+ },
+ {
+  "anchor": "Capital in the 21st century",
+  "url": "https://philiptrammell.substack.com/p/capital-in-the-22nd-century",
+  "section": "00:49:28",
+  "type": "essay",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Trammell Dwarkesh \"Capital in the 22nd Century\" essay",
+  "note": "Trammell & Dwarkesh Patel, 'Capital in the 22nd Century' (Dec 2025). The speaker says '21st'; the edit should probably correct it to '22nd'. Alternatively anchor Erik's \"Dwarkesh's essay\" at 00:49:03 (transcribed 'Dorkesh')."
+ },
+ {
+  "anchor": "things that I've written about",
+  "url": "https://aleximas.substack.com/p/what-will-be-scarce",
+  "section": "00:49:28",
+  "type": "essay",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Alex Imas \"What Will Be Scarce\" essay",
+  "note": "Imas's 'What Will Be Scarce?' (relational sector / scarcity-driven jobs). Oblique anchor; the editor may prefer it in Suggested."
+ },
+ {
+  "anchor": "economic policy for AGI",
+  "url": "https://deepmind.google/research/publications/260459/",
+  "section": "00:49:28",
+  "type": "paper",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Alex Imas paper economic policy for AGI",
+  "note": "Jacobs & Imas, 'Economic Policy for AGI' (Google DeepMind publications page, Sep 16, 2026; also on SSRN)."
+ },
+ {
+  "anchor": "Machine Age Fund",
+  "url": "https://a16z.com/the-machine-age-fund/",
+  "section": "00:52:35",
+  "type": "announcement",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "a16z \"Machine Age Fund\" announcement",
+  "note": "a16z's own $1.1B Machine Age Fund post (Aug 2026)."
+ },
+ {
+  "anchor": "Situational Awareness",
+  "url": "https://situational-awareness.ai/",
+  "section": "00:52:35",
+  "type": "essay series",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "Leopold Aschenbrenner Situational Awareness The Decade Ahead situational-awareness.ai",
+  "note": "Aschenbrenner, Situational Awareness: The Decade Ahead (June 2024). Don't relink the lowercase 'situational awareness, like document' at 00:56:52."
+ },
+ {
+  "anchor": "Lucas critique",
+  "url": "https://doi.org/10.1016/S0167-2231(76)80003-6",
+  "section": "00:54:14",
+  "type": "paper",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Lucas 1976 \"Econometric policy evaluation: A critique\" Carnegie-Rochester",
+  "note": "Lucas (1976), Carnegie-Rochester Conf. Series vol. 1, 19-46; DOI confirmed in search. URL contains parentheses (check_links regex handles one level). Second mention at 01:00:28 not linked."
+ },
+ {
+  "anchor": "Age of Em",
+  "url": "https://www.amazon.com/Age-Em-Work-Robots-Earth/dp/0198754620",
+  "section": "00:54:47",
+  "type": "book",
+  "confidence": "high",
+  "verified_via": "search",
+  "evidence_query": "amazon.com The Age of Em Robin Hanson",
+  "note": "Robin Hanson, The Age of Em (OUP hardcover)."
+ },
+ {
+  "anchor": "dogmatic slumbers",
+  "url": "https://www.gutenberg.org/ebooks/52821",
+  "section": "00:54:53",
+  "type": "book",
+  "confidence": "suggested",
+  "verified_via": "search",
+  "evidence_query": "gutenberg.org Kant's Prolegomena to Any Future Metaphysics ebook",
+  "note": "Kant's Prolegomena (source of 'dogmatic slumber'), Project Gutenberg #52821. Suggested only."
+ },
+ {
+  "anchor": "a new paper out on digital twins",
+  "url": "https://marginalrevolution.com/marginalrevolution/2026/11/experimentally-validated-digital-twins.html",
+  "section": "00:58:30",
+  "type": "paper (via blog post)",
+  "confidence": "medium",
+  "verified_via": "search",
+  "evidence_query": "Raj Chetty new paper digital twins 2026",
+  "note": "Chetty, Fogel, Katz, Noray, Porter & Reisinger, 'Experimentally validated digital twins' — MR post of Nov 11, 2026 (recording date). Primary Opportunity Insights PDF not found. 'Ross Jette' = Raj Chetty; fix in edit."
+ }
+]

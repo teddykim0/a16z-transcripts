@@ -9,11 +9,14 @@ Copy each upload into `examples/raw/` (keep its original filename) before workin
 
 1. **Read** `critical/system-prompt.md` and `critical/style-guide.md`
 2. **Load calibration examples.** Use a hand-finalized pair from `examples/finished/` (with its raw in
-   `examples/raw/`) when one exists. Until then, use the house reference episode: raw
-   `examples/raw/a16z Fred Wilson & Chris Dixon.txt` → edited `output/a16z_wilson_dixon/a16z_wilson_dixon_edited.md`.
-   That edit was **not hand-finalized** and over-uses ellipses (7.8 per 1,000 against a house range of
-   0.25–2.28), so study it for structure, section headers and paragraph rhythm, not punctuation.
-   Extract DOCX text via Python zipfile (see below).
+   `examples/raw/`) when one exists. Until then, use the house reference episodes in `output/`, raws in `examples/raw/`:
+   - `andy_jassy/` (2026, Ben Horowitz + Erik Torenberg; verbatim YouTube RTF, cold open, timestamps): the best match for a CEO or founder interview
+   - `cowen_imas/` (2026, Erik Torenberg; Descript-style RTF, two guests, timestamps): the best match for a multi-guest ideas conversation
+   - `a16z_wilson_dixon/` (2018, Sonal Chokshi; plain text, no timestamps)
+
+   None is hand-finalized. Study them for structure, section headers and paragraph rhythm, and take
+   punctuation from the rules and the style audit. The Wilson/Dixon edit in particular over-uses ellipses
+   (7.8 per 1,000 against a house range of 0.25–2.28). Extract DOCX text via Python zipfile (see below).
 3. **Convert** if needed (RTF via `libreoffice --headless --convert-to txt`, or Python regex strip)
 4. **Mechanical Python cleanup** (do NOT regenerate the transcript with an LLM at this step). A short Python script handles:
    - **Find the source's own section headers by FORMATTING, not by line shape.** Producer-supplied headers are a distinct paragraph style. In RTF they carry a larger `\fsNN` (e.g. `\fs28` = 14pt vs `\fs22` = 11pt body). In DOCX they carry a Heading `w:pStyle`. Parse paragraph by paragraph and key on that. A "short line with no terminal punctuation" heuristic **will** miss headers phrased as questions (two of six were once missed this way and landed in the body as stray text). Always cross-check the count of detected headers against the distinct-style paragraph count.
@@ -44,17 +47,21 @@ Copy each upload into `examples/raw/` (keep its original filename) before workin
 8. **Insert TOC and section headers** via Edit (the orchestrator does this, not the agents, since they can't see neighboring chunks)
    - **Titles: SHORT.** 2–5 words, noun phrase. In past finalizations the editor shortened nearly every long title, including ones preserved verbatim from a producer's own TOC: "Tens of thousands of agents, an impossible task, and a universal cheat" → "Agents get kicked off". **A producer's TOC is a draft to follow for topic, not wording.** Deferring to the producer's wording has been wrong even when their titles were fresh: the two titles the editor changed in one finalization were exactly the two where we had dropped our own shorter draft for the producer's.
    - **Section COUNT: scale with running time, at about one section per 6–9 minutes** (the Wilson/Dixon episode: the producer's 5 headers became 10 for ~65 minutes). Split on the interval evidence, not on deference to a broad producer title: a 29-minute stretch left whole because the producer's title named all three topics was later split by the editor exactly where we had seen the break.
-   - **Structure:** no Title paragraph. Start with Heading-2 `## Contents`, then one TOC line per section, then Heading-2 `## Transcript`, then the `###` sections. `critical/tools/md_to_docx.py` turns every TOC line under `## Contents` that matches a later `### …` heading into a clickable link to that heading.
-   - **Timestamps only when the raw carries them.** Then both the TOC line and the header read `HH:MM:SS – Title`, using the timestamp of the first turn under the header. **Don't renumber timestamps**, because the editor re-times the TOC after their own cuts.
+   - **Structure (raw has timestamps, the usual case for YouTube/Descript exports):** no Title paragraph. Start with Heading-2 `## Timestamps`, then one TOC line per section reading `HH:MM:SS – Title`, then Heading-2 `## Transcript`, then `### HH:MM:SS – Title` sections. Use the time of the first turn under each header. The first section is `00:00:00` by convention, even after a cold open. When the raw has only whole-minute markers, interpolate by word offset within the minute (`scripts/andy_jassy/timeat.py`). **Don't renumber timestamps**, because the editor re-times the TOC after their own cuts.
+   - **Raw without timestamps** (Wilson/Dixon): the same layout with Heading-2 `## Contents` and plain titles.
+   - `critical/tools/md_to_docx.py` turns every TOC line under `## Timestamps` or `## Contents` that matches a later `### …` heading into a clickable link to that heading.
 9. **Link enrichment** (Edit-only, see `critical/linking-guide.md`). Links are on by default, but the editor can opt an episode out (Wilson/Dixon: "no links necessary").
-    - Identify candidates by tier (obscure terms/concepts > people > companies/products/books > papers/tweets/videos). Weigh each against the interview's subject: don't trivially link the episode's central topic, and link the supporting concepts a layman wouldn't know to look up
+    - **a16z policy: primary sources only.** Papers, reports, news articles about a referenced event or figure, company announcements, shareholder letters, official product pages, books (Amazon short links), essays, datasets. **No Wikipedia for most things and no generic concept explainers.** Still err toward over-linking within that set, because the editor trims. (Jassy went 76 → 34 inline under this rule; Cowen/Imas shipped 24, none of them Wikipedia.)
+    - **Value = discovery, not convenience.** The best link is the specific paper, report, news story or announcement a speaker points at without naming ("they published a plot", "the METR report came out"). Research those first. A named principle stated but never named (e.g. "that's not the way it works for AIs" → Moravec's paradox) goes to Suggested links unless a primary source exists. Every link brief asks for this pass explicitly.
+    - **Find the actual artifact**: the original article or paper, not a summary of it. Pick the page that best serves the reader, and record the runner-up in the research JSON `note`.
+    - Weigh each candidate against the interview's subject: don't trivially link the episode's central topic
     - Link the **first *named* mention** (if first referenced obliquely and named only later, link the named mention)
     - Consult `critical/link-map.json` first; **verify every URL** (web fetch/search, guard disambiguation) before inserting
     - High/medium confidence → inline `[anchor](url)`; on-the-fence → a "Suggested links (review)" section at the bottom
     - Append newly resolved entities to `critical/link-map.json`
     - **Never guess a URL slug, never use wikichip.org** (a past delivery shipped four dead WikiChip links and 7 missing or misaddressed URLs). Research JSON must carry `verified_via` + `evidence_query` per entry, and **`python3 critical/tools/check_links.py output/<episode>/<name>_edited.md output/<episode>/work/<name>_links*.json` must pass before the `.docx` is built**
 10. **Style audit (measurable).** Run `python3 critical/tools/style_audit.py output/<episode>/<name>_edited.md`. It compares
-    punctuation rates against the house baseline (aggregates from 14 hand-finalized transcripts, plus anything in `examples/finished/`). It flags anything outside the observed range
+    punctuation rates against the house baseline (aggregates from 16 hand-finalized transcripts, plus anything in `examples/finished/`). It flags anything outside the observed range
     and anything more than 1.5x off the recency median. The system's standing failure mode is
     **em-dash overuse**: any em-dash joining two complete clauses should be a full stop, and a plain
     aside takes commas. **Do not add ellipses.** Use one only for a real trail-off, never as a container for "I
@@ -184,8 +191,8 @@ scripts/<episode>/   one-off per-episode scripts
 - **Never** "correct" technical jargon or unfamiliar terms
 - Under-edit > over-edit
 - Speaker labels: `**Name**` on its own line, no colon
-- Section headers: `## Contents` TOC + `## Transcript` + short `###` titles (see `critical/system-prompt.md`)
-- Hyperlinks: add automatically per `critical/linking-guide.md` unless the editor opts out. Verify every URL, link first-named mentions, don't over-link the episode's subject
+- Section headers: `## Timestamps` TOC (or `## Contents` when the raw has no timestamps) + `## Transcript` + short `###` titles (see `critical/system-prompt.md`)
+- Hyperlinks: primary sources only, added automatically per `critical/linking-guide.md` unless the editor opts out. Verify every URL, link first-named mentions, don't over-link the episode's subject
 - Final delivery is a `.docx` (via `critical/tools/md_to_docx.py`) uploaded to Drive, so bold names, headings and links survive in Google Docs without copy-paste
 - Always load a calibration example before editing
 - Always update `critical/SESSION_CONTEXT.md` before ending a session

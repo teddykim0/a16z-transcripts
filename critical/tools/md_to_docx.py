@@ -237,7 +237,7 @@ def convert(md_path: str, docx_path: str):
     doc.styles["Normal"].font.name = "Arial"
     doc.styles["Normal"].font.size = Pt(11)
 
-    # TOC lines under "## Contents" (or the older "## Timestamps") that match a later "### …"
+    # TOC lines under "## Timestamps" (or "## Contents" when there are no timestamps) that match a later "### …"
     # heading become internal links to that heading.
     h3 = [m.group(1).strip() for m in re.finditer(r"^###\s+(.*)$", md, re.M)]
     bookmarks = {t: f"_toc_{i}" for i, t in enumerate(h3)}

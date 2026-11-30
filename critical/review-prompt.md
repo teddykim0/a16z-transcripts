@@ -19,7 +19,8 @@ You are reviewing an edited a16z Podcast transcript. Compare it against the raw 
 - [ ] Technical terms are preserved exactly as spoken; unfamiliar product names were flagged, not "corrected"
 - [ ] Numbers, statistics and dates are unchanged (number-style rules aside)
 - [ ] Names of people, companies, papers and products are unchanged, except logged transcription fixes
-- [ ] Hedging ("I think", "maybe", "not sure") is preserved where it reflects genuine uncertainty or asserts an opinion
+- [ ] Hedging ("maybe", "not sure") is preserved where it reflects genuine uncertainty; "I think" lands at about 3.5–4 per 1,000, kept only where it contrasts the speaker's view with someone else's
+- [ ] Thinking-aloud scaffolding ("If I could think a moment,", a turn-opening "No," before "that's a great question") is cut
 - [ ] Slips with one obvious intended word were fixed and logged; genuine garbles were left and flagged
 - [ ] Every arbitrated correction was applied to every instance in the passage
 - [ ] Grammar smoothing stayed light (agreement, `there's` + plural, consistent tense); no `which`→`that`, `between`→`among`, `till`/`anyways` "corrections"
@@ -36,9 +37,9 @@ You are reviewing an edited a16z Podcast transcript. Compare it against the raw 
 
 ## 4. Section headers and structure
 
-- [ ] No Title paragraph; `## Contents`, TOC lines, `## Transcript`, then `###` sections
+- [ ] No Title paragraph. Timestamped raw (the usual case): `## Timestamps`, TOC lines `HH:MM:SS – Title`, `## Transcript`, then `### HH:MM:SS – Title` sections. Only a raw without timestamps gets `## Contents` with plain titles
 - [ ] Every TOC line matches its `###` heading exactly (so `critical/tools/md_to_docx.py` links it)
-- [ ] Timestamps (`HH:MM:SS – Title`) only if the raw carries them, and not renumbered
+- [ ] Timestamps not renumbered; the first section is 00:00:00 even after a cold open; times from whole-minute markers were interpolated by word offset
 - [ ] Headers appear at natural topic boundaries
 - [ ] Titles are short noun phrases (2–5 words), not the producer's long wording
 - [ ] Count is about one section per 6–9 minutes of running time
@@ -47,6 +48,9 @@ You are reviewing an edited a16z Podcast transcript. Compare it against the raw 
 - [ ] No orphan speaker label directly above a header
 - [ ] No header in the middle of a speaker's continuous thought
 - [ ] The intro is folded into the first section; a cold-open teaser that recurs later is dropped
+- [ ] **Seams** (on a producer's cut): cross-speaker completions folded, echo turns deleted, no new paragraph started at a seam, and **every seam that still reads abruptly is listed with its timestamp in the delivery message**
+- [ ] **Spliced turn edges** (Descript/YTDown/YTSave raws): the first and last sentence of every turn checked against who could have said it; interleaved backchannels ("$169 billion- Wow / dollar") removed
+- [ ] On a re-cut with an older transcription: phrases present only in the older one are listed in the delivery message for an ear-check, with a new-to-old time map
 
 ## 5. Paragraph structure
 
@@ -86,6 +90,9 @@ Skip this section if the editor said "no links" for the episode.
 
 - [ ] Every inline URL was verified to resolve to the correct entity (no hallucinated or guessed links)
 - [ ] Only the **first named mention** of an entity is linked (exception: a named mention following an earlier oblique reference)
+- [ ] **a16z primary-source policy**: inline links are papers, reports, news articles about a referenced event, announcements, shareholder letters, official product pages, books (Amazon short links), essays, datasets or fund pages. No Wikipedia for most things and no generic concept explainers; within that set, erring toward over-linking is fine
+- [ ] **Unnamed-reference pass done**: the specific paper, report, news story or announcement a speaker points at without naming was searched for and linked (the actual artifact, not a summary). A named idea stated without naming goes to Suggested links unless its original essay or paper exists
+- [ ] No entity linked twice, even with two different targets; an event beats a concept
 - [ ] The episode's central subject is not over-linked; supporting and obscure concepts are prioritized
 - [ ] On-the-fence candidates are in the "Suggested links (review)" section, not inline
 - [ ] A `<!-- LINK LOG -->` lists every link with anchor, URL, tier and confidence
@@ -95,8 +102,9 @@ Skip this section if the editor said "no links" for the episode.
 
 Run `python3 critical/tools/style_audit.py output/<episode>/<name>_edited.md`. It compares punctuation rates against the embedded house-style baseline and every transcript in `examples/finished/`, and flags anything outside the observed range or more than 1.5x off the recency median.
 
-- [ ] **Em-dash** at or under the recency line (recent finals ran 2.4–2.8 per 1,000). The default failure is overuse: an em-dash joining two complete clauses should be a full stop, an aside takes commas, an elaboration takes a colon
-- [ ] **Ellipsis** at or below the source's own count. **Do not add ellipses.** None is a container for "I don't know" or for an abandoned restart, and none truncates a sentence
+- [ ] **Em-dash** at or under the recency line (recent finals ran 2.4–3.1 per 1,000), measured after combine. The default failure is overuse: an em-dash joining two complete clauses should be a full stop, a short plain aside takes commas, an elaboration takes a colon. A long aside or one with its own commas keeps its dashes
+- [ ] **Titles**: standalone works italic, papers/essays/articles in quotes (outside the link, comma/period inside), descriptive references in neither
+- [ ] **Ellipsis** near the source's own count. None is a container for "I don't know" or for an abandoned restart, and none truncates a sentence. A spoken pivot ("well", "again") or a sentence the speaker abandons and then comments on may take one
 - [ ] **Colons** not stripped to zero. A colon that introduces an elaboration stays
 - [ ] **Semicolons** about zero
 - [ ] Numeric ranges hyphenated (`$10-15 million`), not "X to Y" and not comma pairs; multipliers as `10x`

@@ -1,9 +1,36 @@
 # Linking Guide: Hyperlink Enrichment
 
-*Calibrated against the editor's finalized transcripts from this system's earlier work (seven
-finalizations, 756 real links). House link choices live in `examples/link-calibration.tsv`
-(`anchor<TAB>url`). Mine it for source choices, and reuse `critical/link-map.json` for recurring
-entities.*
+*Calibrated against the editor's finalized transcripts from this system's earlier work (nine
+finalizations, about 930 real links) and against the editor's own link brief for a16z. House link
+choices live in `examples/link-calibration.tsv` (`anchor<TAB>url`). Mine it for source choices, and
+reuse `critical/link-map.json` for recurring entities.*
+
+## THE a16z RULE: primary sources only
+
+This is the governing link policy for every a16z episode. Every other section of this guide applies
+**inside** it.
+
+**Link only to primary sources:** papers, reports, news articles about a referenced event or figure,
+company announcements, shareholder letters, official product pages, books (Amazon short links),
+essays, datasets and fund pages. **No Wikipedia for most things, and no generic concept explainers**
+(what is inference, what is run rate, what is "AI native"). Within that set, **still err toward
+over-linking**: the editor trims.
+
+- The editor's brief, in their words: "stick to links for only things like papers and stuff… err on
+  overlinking… no need to wiki link to most things."
+- Measured: Andy Jassy went from 76 inline links (the old, Wikipedia-and-explainer playbook) to
+  **34 inline (+2 suggested)** under this rule; Cowen/Imas shipped **24 inline + 2 suggested, no
+  Wikipedia**.
+- **The top priority is the specific paper, report, news story or announcement a speaker points at
+  without naming it** ("a study came out last year", "they just announced", "the METR report"). See
+  "Link a reference the speaker makes without naming it" below.
+- **Wikipedia is an exception, not a default.** Use it only when no primary source exists for a
+  thing the reader genuinely needs and the editor has asked for it, or as a "Suggested links
+  (review)" entry the editor can promote. A named concept the speaker states without naming
+  (Moravec's paradox) goes to Suggested links unless its original essay or paper exists, in which
+  case link that inline.
+- Filtering by URL domain (as `scripts/andy_jassy/triage_links.py` does) is a quick check: any `wikipedia.org`,
+  `investopedia.com`, `britannica.com` or vendor "what is X" page in the inline set needs a reason.
 
 ## Links are on by default
 
@@ -14,7 +41,7 @@ and say so in the delivery message.
 
 ## Where this runs in the pipeline
 
-After chunks are combined and the Contents list and section headers are inserted, before the `.docx`
+After chunks are combined and the TOC and section headers are inserted, before the `.docx`
 delivery. **Edit tool only**: never rewrite the file. Inline Markdown links become real hyperlinks when
 `critical/tools/md_to_docx.py` converts the file for delivery.
 
@@ -24,38 +51,113 @@ miss.
 
 ## Calibration facts (headline)
 
-- **The editor links aggressively.** Finished transcripts ran from about one link per 98 words to one
-  per 230 words. VC/founder conversations ran lighter, at 46-74 links per episode. Assume an hour-long
-  a16z episode wants several dozen links, and a long, technical one wants 100+.
-- **Wikipedia is ~55% of links, not 100%.** The rest are explainers, primary sources, papers, news,
-  X profiles, firm pages, books, videos and cross-references. Picking the *right kind* of source matters.
-- **Link core-subject terms once, at first mention; don't skip them.** In an AI episode the editor linked
-  "AI safety", "AI alignment", "superintelligence" and "LLM" even though the whole episode was about
-  them. Link a core term **once** at its first named mention, then never again.
-- **Also link foundational concepts a layman wouldn't know**, even if they're basic *within the field*:
-  GPUs, gradient descent, topology, hill climbing, order of magnitude (when it carries meaning). The
-  test is "would a general reader know this", not "would a technical reader".
+- **a16z density is set by the primary-source rule, not by the general calibration.** An hour-long
+  a16z episode lands at roughly 25-40 inline links (Cowen/Imas 24, Jassy 34). Within the primary-source
+  set, err toward over-linking; the editor trims.
+- **Elsewhere the editor links aggressively.** On the earlier finalizations (other shows, where
+  Wikipedia and explainers were welcome) density ran from about one link per 98 words to one per 230,
+  and Wikipedia was about 55% of links. Those numbers describe how hard the editor looks for targets,
+  not which targets an a16z episode takes.
+- **Core-subject terms and foundational jargon** (LLM, GPUs, inference, run rate) were linked to
+  Wikipedia or explainers on those earlier shows. On a16z they are **not** linked unless a primary
+  source exists for the specific thing said (the paper that introduced it, the product page for the
+  named product, the report that measured the figure).
 
 The full set of lessons is in "Calibration facts from past finalizations" below.
 
+## The governing principle: discovery over convenience
+
+A link on something the speaker names mostly saves the reader a search. A link on something the text
+describes but never names reveals that it exists, which the reader could not easily learn from the
+text. **Rank every candidate by how hard the target is to discover from the text:**
+
+1. **Discovery links, the highest value.** Papers, reports, events, results or sources the text points
+   at without naming: the actual news story behind "solving two Millennium Prize Problems", the paper
+   behind "they published a plot", the earlier a16z episode behind "as we discussed last time", the
+   shareholder letter behind "I wrote about this a few years ago". Search hard for these and never
+   trade them away for volume.
+2. **Disambiguation links.** A name a reader could search but would land on the wrong thing or
+   struggle to find: a little-known person, an internal codename, a product that shares its name with
+   something else.
+3. **Convenience links.** A named entity with an obvious page. On a16z these are wanted only when the
+   page is a primary source (the company's announcement, the product page, the fund page). They are
+   the first to cut when a passage is dense, and never a reason to skip a pass for the first two kinds.
+
+When a research agent's count runs high, check that the share of tier 1 links isn't low. A long list of
+convenience links with no discovery links fails the editor even if every URL is correct.
+
+## Link taste: the best page, not the default page
+
+Once a target is chosen, **pick the page that will best help this reader understand it**, within the
+primary-source set. The default page (a homepage, a press-release index) is a fallback, not the goal.
+
+- **Search for quality, not just existence.** Run at least one query aimed at the best artifact (the
+  paper's own page or PDF, the original announcement post, the report's landing page, the chart of the
+  exact figure cited), not only the first hit.
+- **What wins:** the original paper or report over coverage of it; the company's own announcement over
+  a trade-press rewrite; a chart or dataset of the exact number a speaker cites over an article that
+  mentions it; the specific shareholder letter over the investor-relations index; the canonical essay
+  on the author's own site over a repost.
+- **What loses:** SEO explainer farms and listicles, vendor marketing pages, a paywalled article when
+  an open primary is as good, and anything thinner than the source it summarizes.
+- **Match the page to the reader's need at that moment.** A claim built on a dataset needs the chart;
+  a quoted line needs the source text; a referenced event needs the news story.
+- **Record the runner-up.** The research JSON `note` names the alternative considered and why the
+  chosen page beat it ("Reuters summary vs. the company's own post; the post has the numbers"). The
+  editor can then swap it, and the next finalization diff shows whose taste won.
+
+## Link a reference the speaker makes without naming it (HIGH PRIORITY)
+
+A speaker often points at a specific paper, report, study, announcement or event without naming it:
+"a study came out showing…", "they just announced a deal", "the report found 40%". The reader doesn't
+know there is a name to look up. **On a16z this is the top priority**, because the target is almost
+always a primary source.
+
+The same move applies to ideas: a speaker can state a known, named principle without naming it. In one
+finalization the editor linked the sentence "But that's not the way it works for AIs", said while
+explaining that what is easy for humans is hard for machines and the reverse, to Moravec's paradox. Our
+research had missed it because it only looked for *named* things.
+
+- **Do a separate research pass for it.** Read each turn and ask: is the speaker pointing at a
+  specific paper, report, dataset, announcement, letter, lawsuit, deal or event? Is the speaker stating
+  a known principle, effect, paradox, law or result (Goodhart's law, Jevons paradox, Amdahl's law,
+  comparative advantage, the bitter lesson, the lump-of-labour fallacy)?
+- **Anchor the sentence or clause that states it**, not a keyword. Use the shortest span that carries
+  it ("But that's not the way it works for AIs", "a study came out last year").
+- **This overrides "first named mention"** only when the thing is never named. If the speaker names it
+  later, link the named mention instead.
+- **Placement on a16z:** an unnamed paper, report, announcement or event → inline when found and
+  verified. An unnamed named *concept* → "Suggested links (review)", unless its primary source (the
+  original essay or paper, such as Sutton's "The Bitter Lesson" for the bitter lesson) exists, in which case
+  link that inline.
+- **Confidence:** high or medium when the sentence is close to a textbook statement or plainly refers
+  to one identifiable item. If it only gestures, use the suggested list.
+- Every link brief must ask for this pass explicitly, and every research JSON tags these entries
+  `"type": "unnamed-concept"` (or `"unnamed-source"` for a paper/report/event) so the hit rate can be
+  measured on the next finalization.
+
 ## Source playbook: pick the link type by what the thing IS
 
-| Thing mentioned | Link to | Examples |
-|---|---|---|
-| **Technical term / jargon** | The clearest **explainer** (often not Wikipedia) | tokens → blogs.nvidia.com/blog/ai-tokens-explained; context length → ibm.com/think/topics/context-window; KV cache → huggingface.co/blog/not-lain/kv-caching; GPU kernel → modal.com/gpu-glossary; inference → cloud.google.com/discover/what-is-ai-inference |
-| **General concept / phenomenon** | Wikipedia | brain-computer interfaces, quantum computing, cross-entropy, catch-up growth (investopedia) |
-| **Named idea / essay / hypothesis** | The **primary source** | "The Bitter Lesson" → incompleteideas.net; "scaling hypothesis" → gwern.net; an essay title → the author's own site |
-| **Academic paper** | **arXiv** (or the official PDF) | DeepSeek R1 → arxiv.org/abs/2501.12948; prover-verifier → arxiv.org/abs/2407.13692 |
-| **Person: VC / founder / operator** | **Firm team page** or **X profile** | a partner → the firm's /team/ page or x.com/<handle> |
-| **Person: a16z partner or staff** | The **a16z.com team page** when one exists, else X profile | find the page by search; never construct the slug |
-| **Person: researcher / academic / public figure** | Wikipedia, personal site, Google Scholar, or a faculty/bio page | |
-| **The guest(s)** | A **bio page** at intro: firm team page, faculty page, company bio, or LinkedIn | not a Wikipedia stub or a press release |
-| **Company / fund / lab** | Wikipedia (established) or homepage (startup) | established VC firms, chipmakers → Wikipedia; a young startup → its homepage |
-| **Product / feature** | Official product page | Claude Code → claude.com/product/claude-code; Robotaxi → tesla.com/robotaxi; Trainium → aws.amazon.com |
-| **Book** | **Amazon** (`amzn.to` short link), title italicized | `[*Guns, Germs, and Steel*](https://amzn.to/...)` |
-| **Referenced real-world event** (funding, policy, hire, lawsuit, acquisition) | A **news article** about it | a $3B raise → techcrunch; an acquisition → theverge/cnbc; a state AI bill → natlawreview; export controls → axios/csis |
-| **"When we spoke / as I said at that talk / one of your posts"** | The **other episode / talk / clip / post** (anchor the whole phrase) | an earlier a16z Podcast episode, a YouTube talk with `?t=`, a blog post |
-| **Tweet referenced** | The specific X post | x.com/<handle>/status/... |
+The a16z default is always a primary source. Wikipedia appears only in the exception column.
+
+| Thing mentioned | a16z default (primary source) | Examples | Exception |
+|---|---|---|---|
+| **Academic paper / working paper** | **arXiv**, the journal page, NBER, SSRN or the official PDF | DeepSeek R1 → arxiv.org/abs/2501.12948; an economics working paper → nber.org/papers/... | |
+| **Report / study / dataset** | The publisher's **report page or PDF**, or the dataset itself | the METR report → metr.org; an Opportunity Insights study → its paper page; a statistic → the agency's table | |
+| **Referenced real-world event** (funding, policy, hire, lawsuit, acquisition, launch) | A **news article** about that event, at the first mention | a $3B raise → techcrunch; an acquisition → theverge/cnbc; a state AI bill → natlawreview; export controls → axios/csis | |
+| **Company announcement / milestone** | The company's **own announcement** (newsroom, blog post), else news | a program launch → the company's press post | |
+| **Shareholder letter / memo / filing** | The letter or filing itself | an annual shareholder letter → the company's IR PDF; an S-1 → sec.gov | |
+| **Product / feature / service** | Official product page | Claude Code → claude.com/product/claude-code; Trainium → aws.amazon.com/ai/machine-learning/trainium | |
+| **Named essay / thesis / idea with an author** | The **primary source** on the author's own site | "The Bitter Lesson" → incompleteideas.net; an a16z essay → a16z.com/... | |
+| **Book** | **Amazon short link** (`link.amazon/…`; `amzn.to` on earlier finals), title italicized | `[*Guns, Germs, and Steel*](https://link.amazon/...)` | |
+| **Fund / firm / startup** | The **fund page or homepage** | a fund → its fund page; a startup → its homepage | Wikipedia only if the editor asks |
+| **The guest(s)** | A **bio page** at intro: firm team page, faculty page, company bio | not a Wikipedia stub or a press release | |
+| **Person: a16z partner or staff** | The **a16z.com team page** when one exists | find the page by search; never construct the slug | X profile |
+| **Person: VC / founder / operator / academic** | Firm team page, faculty page, personal site, or X profile | | Wikipedia only for a public figure with no other page, and only if the editor asks |
+| **"When we spoke / as I said at that talk / one of your posts"** | The **other episode / talk / clip / post** (anchor the whole phrase) | an earlier a16z Podcast episode, a YouTube talk with `?t=`, a blog post | |
+| **Tweet referenced** | The specific X post | x.com/<handle>/status/... | |
+| **Named concept stated or named** (Moravec's paradox, Jevons paradox) | The original essay or paper if one exists | the bitter lesson → incompleteideas.net | otherwise Wikipedia in **Suggested links (review)** |
+| **Technical term / jargon / general concept** | **Not linked** | inference, run rate, AI native, tokens | a concept explainer only if the editor asks |
 
 ## Anchoring rules
 
@@ -138,16 +240,22 @@ from the delivered `.docx` (they stay in the repo `.md`).
 
 ## a16z emphasis
 
-a16z episodes are VC/tech conversations, often with 2-4 speakers, across crypto, AI, startups and
-policy. Density is moderate to high, rising with how technical the episode is.
+a16z episodes are VC/tech conversations, often with 2-4 speakers, across crypto, AI, startups,
+economics and policy. **Primary sources only** (see the rule at the top); within that set, err toward
+over-linking.
 
-- **People:** VC and founder guests → firm team page or X profile; a16z people → the a16z.com team page
-  when it exists (found by search, never a constructed slug). Link each guest's name at the intro to a
-  bio page.
-- **Companies and funds** → Wikipedia (established) or homepage (startup).
-- **Milestones** (a raise, an acquisition, a launch, a bill) → the news article about that event.
-- **Jargon** (crypto, ML, infrastructure) → explainers; **named essays and theses** → the primary source;
-  **papers** → arXiv.
+- **Papers, reports, studies, datasets** → the paper or report itself. These are the core of an a16z
+  link set: on Cowen/Imas nearly every inline link was a paper, report, book, essay, dataset or fund page.
+- **Milestones and events** (a raise, an acquisition, a launch, a bill, a lawsuit) → the news article
+  about that event, or the company's own announcement.
+- **Operating claims** (a shareholder letter, an S-1, an earnings figure) → the letter or filing.
+- **Products and programs** → the official product or program page.
+- **People:** guests → a bio page at the intro; a16z people → the a16z.com team page when it exists
+  (found by search, never a constructed slug).
+- **Companies and funds** → homepage or fund page, and only when the company's own page tells the
+  reader something; household names (Amazon, Google, Nvidia) stay unlinked unless a specific
+  announcement is being discussed.
+- **Jargon and general concepts** → not linked. **Named essays and theses** → the primary source.
 - **Cross-references** to earlier a16z Podcast episodes, talks, or a16z posts → that episode or post,
   verified by search.
 
@@ -165,22 +273,69 @@ added). The numbers:
 | E | 68 | 55 (81%) | 13 (4 re-pointed, 13 re-anchored) | 19 | 75 | ~1 per 178 words |
 | F | 139 | 136 (98%) | 3 | 28 | 167 | ~1 per 98 words |
 | G | 108 | 99 (92%) | 5 (4 re-pointed) | 4 | 107 | ~1 per 188 words |
+| H (biography/history) | 57 (+2 suggested) | 51 (89%) | 6 re-pointed | 6 | 63 | ~1 per 112 words |
+| I (three-speaker AI) | 120 (+4 suggested) | 110 (92%) | 10 | 4 (added or re-pointed) | 114 | |
 
 The keep rate is consistently 81-98%. Where we missed, **we under-linked**: the editor added far more
-than they removed in every finalization but the two most recent, where density was right.
+than they removed in the earlier finalizations, and in the four most recent density was about right.
 
-1. **Density.** Aim for roughly one link per 100-230 words, higher for technical or history-heavy
-   episodes. Don't stop at a "healthy-looking" count: check that each section has links (lesson 12).
+a16z deliveries so far (not yet hand-finalized), under the primary-source rule:
 
-2. **Link the episode's core terms once.** RL, LLMs, deep learning, alignment, weights, SFT and pass@1
-   were all added by the editor in an AI episode where we had let them slip. One link each, at first
-   mention.
+| a16z episode | Inline | Suggested | Notes |
+|---|---|---|---|
+| Wilson/Dixon (2018) | 0 | 0 | opted out ("no links necessary") |
+| Tyler Cowen & Alex Imas | 24 | 2 | papers, reports, books, essays, a dataset, a fund page; no Wikipedia |
+| Andy Jassy | 34 | 2 | first shipped 76 inline + 5 suggested under the old playbook; re-run under the rule |
 
-3. **Link ordinary technical and infrastructure jargon.** The editor added package manager, sandboxes,
-   virtual machine, Bash, GPUs, LLMs, pull request, telemetry, gradient updates, vulnerability, prompt
-   injection, ablations, model-weight exfiltration, ML, online learning and tokens. We had explicitly
-   rejected "package manager" and "sandbox" as too well known: wrong. A term the speaker glosses in-line
-   still gets a link.
+**Finalization H lessons (biography/history):**
+- **Books → Amazon short links** (`link.amazon/B0…`): the editor re-pointed all four of our full
+  `amazon.com/dp/` URLs. They also linked an intro reference to the guest's book series to its Amazon page.
+- **Find the actual artifact, again.** Our trade-press *summary* of a newspaper investigation became
+  the newspaper's article itself; a business-news piece on a failed rail project became a local
+  outlet's story on its failure. Search could not reach the newspaper's site for verification, so we
+  settled for a secondary source; the editor didn't. **Put the primary article inline, or at least in
+  Suggested links, even when only a summary verifies, and say so.**
+- **Episode-angle re-points**: a generic housing concept → a library's history of that housing in the
+  episode's city.
+- **Added what we skipped as unresolvable**: a minor figure (his newspaper obituary) *and* the claim
+  about him (a magazine piece on the dispute), a candidate's first campaign, and the human "cost" of a
+  foreign infrastructure program → a story on displacement clashes, placed next to our kept link in the
+  same clause. **Two links in one clause is fine.**
+- **Producer overlay notes are good link targets**: all four overlay notes ("article overlays of …",
+  a book cover) became links the editor kept or re-pointed.
+- Neither suggested link was used.
+
+**Finalization I lessons (three-speaker AI):**
+- **Removed: generic explainers on loose anchors.** An economy article for a passing analogy, an
+  encyclopedia bio of a philosopher (the quote link stayed), a robot demo, a phrase-origin page, an ARR
+  explainer, a training-technique explainer, two market-news stories on throwaway clauses ("Nvidia's
+  down"), and a **second** link to an entity already linked. **Don't double-link one entity, even
+  with two different targets.**
+- **The event beats the concept.** "Millennium Prize Problems" moved off its Wikipedia page onto the
+  news story of the actual event, at the *first* mention ("solving Millennium Prize Problems").
+- **Added**: an S-1, "coding agents", and Moravec's paradox on a sentence that states it without
+  naming it ("But that's not the way it works for AIs").
+- Four anchors had to be remapped after editing because research ran on the cleaned file.
+
+**Pipeline lessons from the a16z deliveries:**
+- **Researcher anchors come from pre-edit text.** Map each to the edited wording before insertion
+  (`scripts/cowen_imas/insert_links.py` does it explicitly); an unmapped anchor silently fails to land.
+- **Demoting a candidate in `insert_links.py` still reserved its URL.** A demoted "dominant provider →
+  Nvidia" blocked a speaker's real, later "NVIDIA" link. **Drop such entries instead of demoting them.**
+- Filter the inline set by domain before delivery (`scripts/andy_jassy/triage_links.py`) to catch
+  Wikipedia and explainer URLs that slipped past the rule.
+
+1. **Density.** On a16z, density follows from the primary-source rule (about 25-40 for an hour). On
+   the earlier shows it ran one link per 100-230 words. Either way, don't stop at a "healthy-looking"
+   count: check that each section has links (lesson 12).
+
+2. **Core terms (earlier shows).** RL, LLMs, deep learning, alignment and similar were added once each
+   by the editor in an AI episode. **On a16z, don't link a core term to Wikipedia or an explainer**;
+   link it only through a primary source for the specific thing said.
+
+3. **Jargon (earlier shows).** The editor added package manager, sandboxes, GPUs, pull request,
+   telemetry, tokens and more on those episodes. **On a16z jargon is not linked** unless the speaker
+   names a specific product, paper or report.
 
 4. **Find the actual artifact: news for events, primaries for ideas.** The misses had one shape: **we
    linked the dictionary and missed the news.** Every referenced event, figure or quote gets its news
@@ -190,7 +345,9 @@ than they removed in every finalization but the two most recent, where density w
    essay's title links to that essay. An essay beats the tweet that coined a term when one exists.
    **A primary report belongs on the phrase that asks for it** (a host's "summarize the incident" →
    the incident report PDF). A vague phrase about a real event ("a very challenging moment for
-   cybersecurity") links to that event.
+   cybersecurity") links to that event. **The event beats the concept**: move a link from a concept
+   page to the news story of the actual event, at the first mention. **Don't double-link one entity**,
+   even with two candidate targets; pick the better one.
 
 5. **Demote only when you cannot identify the target.** This lesson repeated in four finalizations.
    Every primary we parked in "Suggested links" (a technical-report PDF, a forensic timeline, an
@@ -203,8 +360,8 @@ than they removed in every finalization but the two most recent, where density w
    gives the reader a **specific referent in this episode's context**.
    - When the episode is *not about* the thing, household names and labs are wallpaper. In AI episodes
      the editor removed links on OpenAI, Anthropic, ChatGPT, Minecraft, Upwork, TSMC, Claude Code, SATs,
-     poker and "the AI safety space", and bare homepage links to Amazon, GitHub and Steve Jobs. If such
-     an entity is worth linking at all, use Wikipedia, not the homepage.
+     poker and "the AI safety space", and bare homepage links to Amazon, GitHub and Steve Jobs. On
+     a16z, leave such an entity unlinked unless a specific announcement, filing or product is meant.
    - When the episode *is about* the thing, link its basic nouns once: a chips episode linked
      transistor, CPU, capacitor, diode and TSMC; a history episode linked llama, smallpox and silk, each
      re-pointed to the episode's angle (llama → Inca animal husbandry, silk → Silk Road).
@@ -229,8 +386,8 @@ than they removed in every finalization but the two most recent, where density w
    Wikipedia for techniques (LLM-as-a-judge → evidentlyai, GRPO → cameronrwolfe, weights → Stanford
    HAI, SFT → the Hugging Face LLM course), but Wikipedia beats a vendor doc for an established concept
    (perplexity, RLHF, scaling laws) and was preferred over a corporate homepage for an established
-   company. Use Wikipedia section anchors for a specific event (`Article#Death`) over the article about
-   an object. Non-English Wikipedia is fine when no English article exists.
+   company. **On a16z the Wikipedia and explainer half of this lesson does not apply**; keep the
+   "specific over general" half (the exact model card, the exact repo, the exact report).
 
 9. **Link the guest's name to a bio page.** At the intro, link each guest to their faculty page, firm or
    company bio, or LinkedIn, not a Wikipedia stub or a press release. The editor linked one interviewee
@@ -240,9 +397,9 @@ than they removed in every finalization but the two most recent, where density w
 10. **Don't "normalize" a URL a producer supplied.** We rewrote a producer's `arxiv.org/pdf/...` link to
     `/abs/`; the editor changed it back.
 
-11. **Books go to `amzn.to`, title italicized.** `[*Title*](https://amzn.to/...)`. Playful explainers
-    are fine where they fit (a gaming wiki for "KD ratio"). The editor also links tweets and YouTube
-    talks.
+11. **Books go to an Amazon short link, title italicized.** `[*Title*](https://link.amazon/...)` in the
+    newest finalization (`amzn.to` earlier; the editor re-pointed full `amazon.com/dp/` URLs to the short
+    form). The editor also links tweets and YouTube talks.
 
 12. **Parallel link agents.** Link research parallelizes across parts of the transcript. Finalize the
     part split before writing the per-agent prompts: on one episode a rebalanced split left a whole
