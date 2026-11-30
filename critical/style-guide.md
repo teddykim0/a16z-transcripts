@@ -52,7 +52,7 @@ Rows describe each entity neutrally (who they are, how they're spelled, how they
 | Hjalmar Wijk | AI researcher, METR |
 | Toby Ord | Philosopher (existential risk, *The Precipice*) |
 | Zico Kolter | CMU professor (AI safety). Common misheard: "Zika Coulter" |
-| Eric Jang | AI researcher; former VP of AI at 1X Technologies, formerly Google DeepMind Robotics. Common misheard: "Eric Jiang". GitHub username **ericjang** (one word, lowercase) |
+| Eric Jang | AI researcher; former VP of AI at 1X Technologies, formerly Google DeepMind Robotics. Common misheard: "Eric Jiang". |
 | Reiner Pope | AI/hardware researcher. Common misheard: "Rainer" |
 | Charlie O'Neill | Head of model training, Baseten. Australian; keep "maths", "uni", "year 7" |
 | Beren Millidge | CTO, Zyphra. Common misheard: "Bernd" |
@@ -79,7 +79,7 @@ Rows describe each entity neutrally (who they are, how they're spelled, how they
 | Peter Wennink | Former CEO of ASML |
 | Bret Taylor | CEO of Sierra, former Salesforce co-CEO. "Bret", not "Brett" |
 | Shawn Malhotra | CTO at Sierra. Common misheard: "Sean moho" |
-| Tobi Lütke | CEO/founder of Shopify. "Tobi", not "Toby". **Keep the umlaut** in every instance and in the speaker label. German-born; his ESL rhythm is worth preserving. Common misheard: "Toby Luki" |
+| Tobi Lütke | CEO/founder of Shopify. "Tobi", not "Toby". **Keep the umlaut** in every instance and in the speaker label. Common misheard: "Toby Luki" |
 | Kyle Vogt | Founder of The Bot Company ("Bot Co." in casual speech), formerly Cruise |
 | Kathy Sierra | Author on product design: "Don't make better cameras. Make better photographers." |
 | Karl Popper | Philosopher, often cited by founders (problems, falsifiability) |
@@ -138,7 +138,7 @@ Rows describe each entity neutrally (who they are, how they're spelled, how they
 | Tyler Cowen | Economist. Common misheard: "Tyler Cohen"; a tool may also render him "Tal" |
 | Avi Collis | Economist, Erik Brynjolfsson's GDP-B coauthor. Common misheard: "Avi Goldess" |
 | Raj Chetty | Economist (Opportunity Insights; a digital-twins paper). Common misheard: "Ross Jette" (ear-check) |
-| Phil Trammell | Economist (Epoch; Stanford). Transcription tools may label him "SPEAKER C" |
+| Phil Trammell | Economist (Epoch; Stanford) |
 | Alex Imas | Economist (Google DeepMind AGI economics; University of Chicago). Essay *What Will Be Scarce?*. Common misheard: "Alex Emos", "Alex Dymos", "Alex Dimas" |
 | Basil Halperin | Macroeconomist (AGI and real interest rates). Common misheard: "Basil Halpern" |
 | Chad Jones | Stanford growth economist Charles I. ("Chad") Jones (ideas getting harder to find) |

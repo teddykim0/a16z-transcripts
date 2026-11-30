@@ -775,7 +775,7 @@ Thank you. My pleasure.
 <!-- DECISIONS LOG (Cowen/Imas, a16z, 2026-11-17)
 Source: Descript-style verbatim RTF (YTDown export), 141 turns, 10,655 words, 62:04. No producer headers (only the \fs48 filename title).
 Delivered: 123 speaker turns, ~9,600 words of prose (~90% of raw; normal for a verbatim, filler-heavy source). 12 sections (~5 min each: denser than the 6-9 min norm; merge candidates: "Nvidia and underrated ideas" into "Where the rents go", or "Organizing intelligence" into "Alignment as mechanism design").
-Structure: Dwarkesh-style timestamped TOC (the raw has per-turn timestamps); strip the timestamps if a16z wants plain titles like the Wilson/Dixon episode.
+Structure: timestamped TOC (the raw has per-turn timestamps); strip the timestamps if a16z wants plain titles like the Wilson/Dixon episode.
 
 ATTRIBUTION (orchestrator, by content):
 - 21:06 Tyler's "I like to say, 'GDP, the most underrated statistic that there is.'" had been split into Erik's next turn.

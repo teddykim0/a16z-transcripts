@@ -5,7 +5,7 @@ DEMOTE = {"one dominant provider who's very good": "Andy pointedly doesn't name 
           "all of the nervousness of the last month or two about m": "speculative event match",
           "somewhere between myths and mistruths": "news echo of the episode's own claim, low value",
           "our AI business in AWS is over $25 billion in run rate": "crypto-news secondary source only",
-          "ChatGPT": "user removed ChatGPT on Beren",
+          "ChatGPT": "household name; the editor has removed it before",
           "build it and they will come": "allusion most readers know"}
 out = []
 for f in ('andy_jassy_links1.json', 'andy_jassy_links2.json'):
