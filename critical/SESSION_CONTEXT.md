@@ -85,8 +85,9 @@ references to essays, posts and people that a general reader will not know.
   with plain titles.
 - Section titles: short 2–5 word noun phrases. A producer's titles or in-doc TOC are a draft for
   topic, never for wording, even when they are fresh.
-- Section count: about one per 6–9 minutes of running time. Trust the interval evidence over
-  deference to a broad producer title.
+- Section count: about one per 3 minutes of running time for a16z (editor, 2026-11-30), on the
+  production team's chapter boundaries when they have published chapters (video times may run ahead of
+  the transcript's; check each). Otherwise trust the interval evidence over deference to a broad producer title.
 - Never renumber timestamps; the editor re-times after their own cuts. Keep timestamp data through
   the pipeline. When the raw has only whole-minute markers, interpolate a section's time by word
   offset within its minute (`scripts/andy_jassy/timeat.py`).
@@ -439,7 +440,8 @@ section 5 and the rule docs.
   Final 7,650 words (77%). And/So/But 23.9 → 8.0, "I think" 8.3 → 3.4, "you know" 10.2 → 0.3.
 - Orchestrator: flywheel echo turns removed, nine dangling turn-final dashes resolved, "..." → "…", ranges hyphenated,
   "World got acquired" (World Labs; AMD acquisition linked). Em-dash 3.66 (crosstalk), ellipsis 0.92, colon 0.13 (source had none).
-- 7 sections. 21 inline + 8 suggested links, all primary sources; `check_links.py` 0 failing (search evidence only:
+- First delivered with 7 sections; the editor then asked for a16z's higher density, and it was re-sectioned to 16 on the
+  production team's published chapters (video times ~53 s ahead of the transcript). 21 inline + 8 suggested links, all primary sources; `check_links.py` 0 failing (search evidence only:
   the container could not fetch the sites). Discovery hits: Rohlfs 1974 for "an economist at Bell Labs", the Lerner
   index described without being named, Fradkin's own OpenRouter paper, Casado's "The Empty Promise of Data Moats",
   the NBER Bing/Google paper, a16z's Clubhouse round on "an interesting investment".
