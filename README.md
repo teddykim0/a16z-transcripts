@@ -48,7 +48,10 @@ Three worked examples are in `output/`, with their raws in `examples/raw/`:
 | `cowen_imas/`: Tyler Cowen & Alex Imas on the economics of AI (2026) | Erik Torenberg | Descript-style RTF | 12 timestamped sections, 24 links |
 | `a16z_wilson_dixon/`: Fred Wilson & Chris Dixon (2018) | Sonal Chokshi | Plain text | 10 sections, no links (by request) |
 
-They were edited by the pipeline and have not been hand-finalized.
+| `fradkin_casado/`: Andrey Fradkin & Martin Casado on defensibility (2026) | Martin Casado | Descript-style RTF | 16 sections on the production team's chapters, 21 links. **Hand-finalized** (`examples/finished/`) |
+
+All four were edited by the pipeline; Fradkin/Casado was then finalized by hand, and the diff between the two
+drives the rules (see `output/fradkin_casado/work/final_diff_changes.txt`).
 
 ## Using it
 

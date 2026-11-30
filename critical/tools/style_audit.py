@@ -65,7 +65,7 @@ EMBEDDED_BASELINE = {
 
 # Newest hand-finalized files in examples/finished/, newest first (substring of the file name).
 # File mtime is useless here (a fresh clone stamps every file the same), so keep this explicit.
-NEWEST_FIRST: tuple = ()
+NEWEST_FIRST: tuple = ("Andrey Fradkin",)
 
 
 def md_text(path: str) -> str:
@@ -124,7 +124,10 @@ def main() -> None:
         lo, hi = min([b["lo"]] + vals), max([b["hi"]] + vals)
         # Medians: the embedded median stands in for its 16 docs; local docs shift it only once there are several.
         med = statistics.median([b["median"]] * B["n"] + vals) if vals else b["median"]
-        rmed = statistics.median(rate(t, pat) for t in recent) if recent else b["recent"]
+        # Local recent finals steer the target, blended with the embedded recency median until there
+        # are three or more of them (one a16z final alone is too thin to steer by).
+        rvals = [rate(t, pat) for t in recent]
+        rmed = statistics.median(rvals + ([b["recent"]] if len(rvals) < 3 else [])) if rvals else b["recent"]
         got = rate(target, pat)
         if got > hi:
             verdict, sev = "OVER", got / max(med, 0.01)

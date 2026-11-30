@@ -151,7 +151,7 @@ The a16z default is always a primary source. Wikipedia appears only in the excep
 | **Named essay / thesis / idea with an author** | The **primary source** on the author's own site | "The Bitter Lesson" → incompleteideas.net; an a16z essay → a16z.com/... | |
 | **Book** | **Amazon short link** (`link.amazon/…`; `amzn.to` on earlier finals), title italicized | `[*Guns, Germs, and Steel*](https://link.amazon/...)` | |
 | **Fund / firm / startup** | The **fund page or homepage** | a fund → its fund page; a startup → its homepage | Wikipedia only if the editor asks |
-| **The guest(s)** | A **bio page** at intro: firm team page, faculty page, company bio | not a Wikipedia stub or a press release | |
+| **The guest(s)** | **No link on a16z.** The editor removed our guest bio (faculty page) on Fradkin/Casado | | |
 | **Person: a16z partner or staff** | The **a16z.com team page** when one exists | find the page by search; never construct the slug | X profile |
 | **Person: VC / founder / operator / academic** | Firm team page, faculty page, personal site, or X profile | | Wikipedia only for a public figure with no other page, and only if the editor asks |
 | **"When we spoke / as I said at that talk / one of your posts"** | The **other episode / talk / clip / post** (anchor the whole phrase) | an earlier a16z Podcast episode, a YouTube talk with `?t=`, a blog post | |
@@ -250,7 +250,7 @@ over-linking.
   about that event, or the company's own announcement.
 - **Operating claims** (a shareholder letter, an S-1, an earnings figure) → the letter or filing.
 - **Products and programs** → the official product or program page.
-- **People:** guests → a bio page at the intro; a16z people → the a16z.com team page when it exists
+- **People:** guests → no bio link on a16z (editor removed it); a company is linked through its announcement or the news about it, never its homepage; a16z people → the a16z.com team page when it exists
   (found by search, never a constructed slug).
 - **Companies and funds** → homepage or fund page, and only when the company's own page tells the
   reader something; household names (Amazon, Google, Nvidia) stay unlinked unless a specific
@@ -275,6 +275,7 @@ added). The numbers:
 | G | 108 | 99 (92%) | 5 (4 re-pointed) | 4 | 107 | ~1 per 188 words |
 | H (biography/history) | 57 (+2 suggested) | 51 (89%) | 6 re-pointed | 6 | 63 | ~1 per 112 words |
 | I (three-speaker AI) | 120 (+4 suggested) | 110 (92%) | 10 | 4 (added or re-pointed) | 114 | |
+| **Fradkin/Casado (a16z, first a16z final)** | 21 (+8 suggested) | 19 (90%) | 2: guest bio page, company homepage | 0 | 19 | ~1 per 400 words |
 
 The keep rate is consistently 81-98%. Where we missed, **we under-linked**: the editor added far more
 than they removed in the earlier finalizations, and in the four most recent density was about right.
@@ -389,11 +390,7 @@ a16z deliveries so far (not yet hand-finalized), under the primary-source rule:
    company. **On a16z the Wikipedia and explainer half of this lesson does not apply**; keep the
    "specific over general" half (the exact model card, the exact repo, the exact report).
 
-9. **Link the guest's name to a bio page.** At the intro, link each guest to their faculty page, firm or
-   company bio, or LinkedIn, not a Wikipedia stub or a press release. The editor linked one interviewee
-   we had left unlinked as "no profile found": demote only when no target exists. For a16z guests, the
-   firm team page or X profile; for a16z people, the a16z.com team page when it exists.
-
+9. **No guest bio links and no company homepages on a16z** (Fradkin/Casado final: the editor removed the guest's faculty page and OpenRouter's homepage and kept 19 of our 21 links, adding none). A homepage or profile is a convenience link, not a source. Link a company through the announcement or news story the speaker refers to.
 10. **Don't "normalize" a URL a producer supplied.** We rewrote a producer's `arxiv.org/pdf/...` link to
     `/abs/`; the editor changed it back.
 

@@ -1,0 +1,90 @@
+
+### 1 replace  ours[147:148] theirs[147:148]
+   [a communication network, man.] '' -> 'Actually, we don’t have a lot of Slacks. We have a lot of GitHubs. You’re right, and Discord.'
+
+### 2 delete  ours[149:154] theirs[149:149]
+  OURS:
+   | Well, but I was —
+   | **Martin Casado**
+   | Actually, we don’t have a lot of Slacks. We have a lot of GitHubs. You’re right, and Discord.
+   | **Andrey Fradkin**
+   | Go ahead, please.
+  THEIRS:
+
+### 3 replace  ours[171:173] theirs[166:167]
+  OURS:
+   | TIBCO.
+   | SAP. I don’t know, Oracle.
+  THEIRS:
+   | TIBCO. SAP. I don’t know, Oracle.
+
+### 4 replace  ours[206:211] theirs[200:201]
+  OURS:
+   | So I’m just wondering how much of your model is not about this zero-sum equilibria, but the fact that you could be in these great markets versus not great markets.
+   | **Andrey Fradkin**
+   | Yeah.
+   | **Martin Casado**
+   | I’m sure you guys have a model for everything.
+  THEIRS:
+   | So I’m just wondering how much of your model is not about this zero-sum equilibria, but the fact that you could be in these great markets versus not great markets. I’m sure you guys have a model for everything.
+
+### 5 delete  ours[215:218] theirs[205:205]
+  OURS:
+   | **Martin Casado**
+   | Yeah, totally fair.
+   | **Andrey Fradkin**
+  THEIRS:
+
+### 6 replace  ours[225:230] theirs[212:213]
+  OURS:
+   | People will ask, “Why didn’t AWS kill all these infrastructure companies?” Or they’ll ask, “Why didn’t Anthropic kill all of these companies?” Can you think of a single company that AWS has put out of business?
+   | **Andrey Fradkin**
+   | Hmm.
+   | **Martin Casado**
+   | I don’t know. I’ve been doing this for a decade in infrastructure, and I’ve never seen it happen ever.
+  THEIRS:
+   | People will ask, “Why didn’t AWS kill all these infrastructure companies?” Or they’ll ask, “Why didn’t Anthropic kill all of these companies?” Can you think of a single company that AWS has put out of business? I don’t know. I’ve been doing this for a decade in infrastructure, and I’ve never seen it
+
+### 7 replace  ours[234:243] theirs[217:218]
+  OURS:
+   | That’s probably true. I love the AWS example. Let me just go back to it for a second.
+   | **Martin Casado**
+   | Please.
+   | **Andrey Fradkin**
+   | It is also a platform, and I think one of the reasons —
+   | **Martin Casado**
+   | That’s another one. Okay, keep going.
+   | **Andrey Fradkin**
+   | — that it’s maybe not killing them is that at some point they decided that they were going to be a host to all these other great companies that are offering differentiated services. They’re going to make it easier for their clients to access all this stuff.
+  THEIRS:
+   | That’s probably true. I love the AWS example. Let me just go back to it for a second. It is also a platform, and I think one of the reasons that it’s maybe not killing them is that at some point they decided that they were going to be a host to all these other great companies that are offering diffe
+
+### 8 replace  ours[253:258] theirs[228:229]
+  OURS:
+   | Oracle is another —
+   | **Andrey Fradkin**
+   | Classic.
+   | **Martin Casado**
+   | Example of this. SAP is another classic example. Good. Can we talk about data?
+  THEIRS:
+   | Oracle is another example of this. SAP is another classic example. Good. Can we talk about data?
+
+### 9 replace  ours[348:353] theirs[319:320]
+  OURS:
+   | Yeah, but isn’t that also tautologically true?
+   | **Andrey Fradkin**
+   | Well, some industries —
+   | **Martin Casado**
+   | Obviously in the limit.
+  THEIRS:
+   | Yeah, but isn’t that also tautologically true? Obviously in the limit.
+
+### 10 replace  ours[368:373] theirs[335:336]
+  OURS:
+   | Yeah. Well, I have friends who are professional investors. I’m not a professional investor, right? But sometimes I think about investing in companies that I have, and it’s really hard. I don’t think I have some unique ability to predict which companies are going to be successful. If you’re an econom
+   | **Martin Casado**
+   | I see. So that’s —
+   | **Andrey Fradkin**
+   | I think you’re an idiot.
+  THEIRS:
+   | Yeah. Well, I have friends who are professional investors. I’m not a professional investor, right? But sometimes I think about investing in companies that I have, and it’s really hard. I don’t think I have some unique ability to predict which companies are going to be successful. If you’re an econom

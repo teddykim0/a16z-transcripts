@@ -754,21 +754,21 @@ The second lookbehind keeps ratios intact (`1 in 3`, not `1 in three`). Afterwar
 - **RTF word-wrap artifacts:** a space after a hyphen (`pre- training`) or inside a contraction (`it' s`). Repair them mechanically.
 - **Scripted voiceover** (narration in a produced segment) is recorded script: don't edit its wording, only house punctuation. Label a narrated archival clip **Video narrator**.
 - **Sponsor or ad reads:** offer them as marked asides, which makes deletion one action, but expect the editor to cut them. Never let a link inside an ad be the only link for an entity that also appears in the conversation.
-- Short interjections that complete the other speaker's sentence ("It's a bank.", "Discomfort.") are kept as their own turns.
+- Short interjections that complete the other speaker's sentence ("It's a bank.", "Discomfort.") are kept as their own turns **when they add something the speaker doesn't then say**. Acknowledgments, prompts to continue, redundant completions, unanswered aborted starts and sentence-breaking reactions are cut and the sentence rejoined (see `critical/system-prompt.md` → Crosstalk).
 
 ### Section titles
 
 - Short: 2–5 word noun phrases ("Off-policy training", not "Replay buffers, off-policy training, and credit assignment").
 - An opening intro or motivation passage folds into the first content section; no separate "Intro" section.
 - When two adjacent sections cover one continuous arc, use one header (the editor merged "The Big Labs" and "Open Source and Neo-Labs" into "Frontier Labs & Open Source").
-- a16z density: about one section per 3 minutes; follow the production team's published chapter boundaries when they exist (see `critical/system-prompt.md` → Section headers).
+- One section per point, not per minutes: break where a new definition, claim, lesson, example or question starts; follow the production team's published chapters when they exist (see `critical/system-prompt.md` → Section headers).
 - Break a host's long run-on questions into shorter sentences.
 
 ### a16z format
 
 - **Speakers:** hosts vary (Sonal Chokshi, Erik Torenberg, Ben Horowitz so far); often 2–4 speakers. Speaker labels are `**Name**` on their own line, no colon. Use the full name the first time and keep it consistent; verify labels by content, since swapped labels happen.
 - **Delivered structure:** no Title paragraph. **When the raw has timestamps** (the usual case for YouTube/Descript RTF exports): Heading-2 **"Timestamps"** with TOC lines `HH:MM:SS – Title`, then Heading-2 **"Transcript"**, then Heading-3 `HH:MM:SS – Title` sections. **Only when the raw has no timestamps:** Heading-2 **"Contents"** with plain titles, and plain `###` headings. Either way `critical/tools/md_to_docx.py` makes each TOC line a clickable link to its heading.
-- **Section titles:** short 2–5 word noun phrases, about one section per 3 minutes of audio (production chapter boundaries when published).
+- **Sections:** one per point (production chapter boundaries when published). **Titles:** the production team's state the takeaway ("Why growing markets beat moats"); ours have been short topic labels. Open question for the editor; see `critical/system-prompt.md`.
 - **Timestamps:** the first turn under each header; interpolate by word offset when the raw only has whole-minute markers. The first section is 00:00:00 by convention, even after a cold open. Don't renumber timestamps; the editor re-times the TOC after their own cuts.
 - **Links:** added by the link-enrichment stage; the editing pass leaves names and terms as plain text. **a16z links are primary sources only** (papers, reports, news about a referenced event, announcements, shareholder letters, official product pages, books, essays, datasets, fund pages; no Wikipedia for most things, no concept explainers), erring toward over-linking within that set. Full policy in `critical/linking-guide.md`. The editor may say "no links" for an episode.
 - **Topics:** VC, startups, crypto, AI, economics, policy. The tables above carry the names and terms that recur; add new ones after each finalization.

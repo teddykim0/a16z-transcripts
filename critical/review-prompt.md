@@ -32,7 +32,7 @@ You are reviewing an edited a16z Podcast transcript. Compare it against the raw 
 - [ ] Speaker names are consistent throughout (no "Sonal" vs "Sonal Chokshi" mixing)
 - [ ] No misattributed text
 - [ ] Labels match content (biographical self-references). Whole sources have arrived with labels swapped, including the a16z Wilson/Dixon raw
-- [ ] Every short line at a speaker boundary (completions, interjections) checked. This is the most-corrected category in multi-speaker episodes
+- [ ] Every short line at a speaker boundary (completions, interjections) checked: kept only if it adds something; otherwise cut and the interrupted sentence rejoined without dashes (`critical/system-prompt.md` → Crosstalk). This is the most-corrected category in multi-speaker episodes
 - [ ] **Cross-chunk name consistency:** grep the combined file for variant spellings of each proper noun (e.g. "Carlota Perez / Carlotta Peres / Carlota Pérez"). No single chunk agent can see these
 
 ## 4. Section headers and structure
@@ -42,7 +42,7 @@ You are reviewing an edited a16z Podcast transcript. Compare it against the raw 
 - [ ] Timestamps not renumbered; the first section is 00:00:00 even after a cold open; times from whole-minute markers were interpolated by word offset
 - [ ] Headers appear at natural topic boundaries
 - [ ] Titles are short noun phrases (2–5 words), not the producer's long wording
-- [ ] Count is about one section per 3 minutes of running time (a16z); production chapter boundaries followed when published, each checked against the transcript's turns
+- [ ] Each section is one point (a definition, claim, lesson, example or question) that can be stated in one line; no section hides two points under a subject-area umbrella; production chapter boundaries followed when published, each checked against the transcript's turns
 - [ ] Each header sits at the turn where the topic is announced. Re-read the two turns above it
 - [ ] A header that falls mid-monologue is followed by a fresh speaker label
 - [ ] No orphan speaker label directly above a header

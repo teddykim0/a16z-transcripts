@@ -85,9 +85,9 @@ references to essays, posts and people that a general reader will not know.
   with plain titles.
 - Section titles: short 2–5 word noun phrases. A producer's titles or in-doc TOC are a draft for
   topic, never for wording, even when they are fresh.
-- Section count: about one per 3 minutes of running time for a16z (editor, 2026-11-30), on the
-  production team's chapter boundaries when they have published chapters (video times may run ahead of
-  the transcript's; check each). Otherwise trust the interval evidence over deference to a broad producer title.
+- Sections: one per point (a definition, claim, lesson, example or question), not per minutes (editor, 2026-11-30:
+  "extract the more abstract reason why those breaks are there"). Use the production team's published chapter
+  boundaries when they exist; their video times may run ahead of the transcript's, so check each.
 - Never renumber timestamps; the editor re-times after their own cuts. Keep timestamp data through
   the pipeline. When the raw has only whole-minute markers, interpolate a section's time by word
   offset within its minute (`scripts/andy_jassy/timeat.py`).
@@ -358,12 +358,22 @@ Use the most capable model available for editing; a smaller model dropped passag
 43. **Italic title + link:** write `[*Title*](url)`. If a link lands inside existing italics (`*[Title](url)*`),
     `md_to_docx.py` drops the link silently. Count hyperlinks in the built `.docx` against the `.md`.
 
+44. **Crosstalk: an interjection stays only if it adds something.** The first a16z finalization changed no
+    words at all (97.9% of sentences verbatim); all 10 changes removed the listener's interjections ("Yeah.", "Please.",
+    "Classic.", "Well, some industries —", "I see. So that's —") and rejoined the speaker's sentence without dashes. It
+    kept the ones that add content ("It's externalities.", a two-way overlap). Em-dashes 3.66 → 2.76. Rule in
+    `critical/system-prompt.md` → Crosstalk.
+45. **Sections are points, not minutes.** The editor rejected "one section per 3 minutes" as mechanical: a section is
+    one point a reader could jump to (definition, claim, lesson, example, question); length follows from content. The
+    production team's chapters (1-8 minutes) encode exactly that judgment, so use them when published.
+46. **a16z links: no guest bio and no company homepage.** The editor kept 19 of 21 and removed only those two.
+
 ## 6. Current status
 
 - **2026-11-18: this repo was split out** from a broader multi-podcast editing system, keeping the
   pipeline, tools and general rules and dropping show-specific material. It is a16z-only.
-- **Three a16z episodes so far. None has been hand-finalized**, so none is ground truth; do not
-  calibrate punctuation against them.
+- **Four a16z episodes so far. Fradkin/Casado is hand-finalized** (`examples/finished/`, the ground truth and the
+  style_audit recency target); the other three are not, so don't calibrate punctuation against them.
 - **Fred Wilson & Chris Dixon (2018)**, hosted by Sonal Chokshi. Raw: `examples/raw/a16z Fred Wilson &
   Chris Dixon.txt` (pasted plain text, ~10.5k words, three speakers). Output:
   `output/a16z_wilson_dixon/a16z_wilson_dixon_edited.md` + `.docx` (~9,100 prose words, 10
@@ -402,8 +412,9 @@ Use the most capable model available for editing; a smaller model dropped passag
     was renamed "(v1, heavy links)" (lesson 38).
   - Verified real: Horowitz Andreessen Academy, AWS Continuum, Amazon's Built Together program,
     Amazon Leo.
-- **`examples/finished/` is empty.** `critical/tools/style_audit.py` uses an embedded baseline
-  aggregated from 16 earlier hand-finalized transcripts. When the editor returns a finalized a16z
+- **`examples/finished/` holds the Fradkin/Casado final.** `critical/tools/style_audit.py` uses an embedded baseline
+  aggregated from 16 earlier hand-finalized transcripts plus every file there, and blends the a16z finals into
+  the recency target until there are three. When the editor returns a finalized a16z
   transcript, save it to `examples/finished/`, add it to `NEWEST_FIRST` in `style_audit.py`, and run
   the finalization diff described in `AGENTS.md` (prose, speaker ownership, links, headers).
 - Calibration pairs for agents: until a finalized a16z pair exists, use the embedded house rules and
@@ -447,4 +458,17 @@ section 5 and the rule docs.
   the NBER Bing/Google paper, a16z's Clubhouse round on "an interesting investment".
 - Delivered as Google Doc "Andrey Fradkin & Martin Casado — Transcript". 15 ear-checks listed in the file's DECISIONS LOG.
 - Not found: the Casado–Fradkin network-effects thread on X that prompted the episode.
+
+### 2026-11-30: Fradkin & Casado finalization diff (first a16z final)
+- Saved as `examples/finished/Andrey Fradkin & Martin Casado _ Transcript.docx` (the editor edited the 7-section v1 Doc).
+  Text: `output/fradkin_casado/work/finished_editor.md` (`scripts/fradkin_casado/docx_to_md.py`); changes:
+  `output/fradkin_casado/work/final_diff_changes.txt`. Compared against v1 rebuilt from git through the same converter.
+- 97.9% of our sentences verbatim, 99.8% word-sequence match, **no word-level changes**. All 10 change sites are
+  crosstalk: interjections cut and sentences rejoined (427 → 390 paragraphs). Rates otherwise identical.
+- Links: kept 19 of 21; removed the guest's faculty page and OpenRouter's homepage; added none. (Google Docs export
+  split the HBR link into three runs: an artifact, not an edit.)
+- Sections: the editor asked for the production team's density, then for the reason behind it rather than a
+  per-minute rule. Recorded as "one section per point". **Open question:** title style. The production team's titles
+  state the takeaway ("Why growing markets beat moats"); ours have been short topic labels.
+- style_audit: added to `NEWEST_FIRST`, blended with the embedded recency median until there are three a16z finals.
 
