@@ -5,7 +5,8 @@ set -euo pipefail
 # Usage: ./edit-transcript.sh <input-file> [--no-review]
 #
 # Accepts: .md, .txt, .rtf, .mp3, .wav, .m4a, .mp4, .mov, .webm
-# Requires: ANTHROPIC_API_KEY environment variable
+# Requires: TRANSCRIPT_PROVIDER (anthropic | openai | gemini), TRANSCRIPT_MODEL, and that
+#           provider's API key (ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY)
 # Optional: libreoffice (for RTF), ffmpeg + whisper (for audio/video)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"  # repo root (script lives in critical/tools/)
@@ -17,7 +18,8 @@ SYSTEM_PROMPT="$SCRIPT_DIR/critical/system-prompt.md"
 REVIEW_PROMPT="$SCRIPT_DIR/critical/review-prompt.md"
 STYLE_GUIDE="$SCRIPT_DIR/critical/style-guide.md"
 
-MODEL="${TRANSCRIPT_MODEL:-claude-sonnet-4-6}"
+PROVIDER="${TRANSCRIPT_PROVIDER:-}"
+MODEL="${TRANSCRIPT_MODEL:-}"
 MAX_TOKENS="${TRANSCRIPT_MAX_TOKENS:-16000}"
 EXAMPLE_WORDS="${TRANSCRIPT_EXAMPLE_WORDS:-2000}"
 
@@ -29,8 +31,9 @@ usage() {
     echo "Supported formats: .md .txt .rtf .mp3 .wav .m4a .mp4 .mov .webm"
     echo ""
     echo "Environment variables:"
-    echo "  ANTHROPIC_API_KEY    Required. Your Anthropic API key."
-    echo "  TRANSCRIPT_MODEL     Model to use (default: claude-sonnet-4-6)"
+    echo "  TRANSCRIPT_PROVIDER  Required. anthropic | openai | gemini"
+    echo "  TRANSCRIPT_MODEL     Required. The model ID to use (pick that provider's most capable model)"
+    echo "  ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY   Required: the key for your provider"
     echo "  TRANSCRIPT_MAX_TOKENS  Max output tokens (default: 16000)"
     exit 1
 }
@@ -43,7 +46,13 @@ die() {
 check_deps() {
     command -v curl >/dev/null 2>&1 || die "curl is required but not installed"
     command -v jq >/dev/null 2>&1 || die "jq is required but not installed (apt install jq)"
-    [ -n "${ANTHROPIC_API_KEY:-}" ] || die "ANTHROPIC_API_KEY environment variable is not set"
+    [ -n "$MODEL" ] || die "TRANSCRIPT_MODEL is not set (the model ID to use)"
+    case "$PROVIDER" in
+        anthropic) [ -n "${ANTHROPIC_API_KEY:-}" ] || die "ANTHROPIC_API_KEY is not set" ;;
+        openai)    [ -n "${OPENAI_API_KEY:-}" ]    || die "OPENAI_API_KEY is not set" ;;
+        gemini)    [ -n "${GEMINI_API_KEY:-}" ]    || die "GEMINI_API_KEY is not set" ;;
+        *) die "TRANSCRIPT_PROVIDER must be anthropic, openai or gemini" ;;
+    esac
 }
 
 # --- Show Detection ---
@@ -171,45 +180,56 @@ Then re-run this script."
 
 # --- API Calls ---
 
-call_claude() {
-    local system_content="$1"
-    local user_content="$2"
+# build_payload SYSTEM USER -> request JSON for the configured provider
+build_payload() {
+    local system_content="$1" user_content="$2"
+    case "$PROVIDER" in
+        anthropic)
+            jq -n --arg model "$MODEL" --argjson max "$MAX_TOKENS" --arg system "$system_content" --arg user "$user_content" \
+                '{model: $model, max_tokens: $max, system: $system, messages: [{role: "user", content: $user}]}' ;;
+        openai)
+            jq -n --arg model "$MODEL" --argjson max "$MAX_TOKENS" --arg system "$system_content" --arg user "$user_content" \
+                '{model: $model, max_completion_tokens: $max,
+                  messages: [{role: "system", content: $system}, {role: "user", content: $user}]}' ;;
+        gemini)
+            jq -n --argjson max "$MAX_TOKENS" --arg system "$system_content" --arg user "$user_content" \
+                '{systemInstruction: {parts: [{text: $system}]},
+                  contents: [{role: "user", parts: [{text: $user}]}],
+                  generationConfig: {maxOutputTokens: $max}}' ;;
+    esac
+}
 
-    local payload
-    payload=$(jq -n \
-        --arg model "$MODEL" \
-        --argjson max_tokens "$MAX_TOKENS" \
-        --arg system "$system_content" \
-        --arg user "$user_content" \
-        '{
-            model: $model,
-            max_tokens: $max_tokens,
-            system: $system,
-            messages: [
-                { role: "user", content: $user }
-            ]
-        }')
+# call_llm SYSTEM USER -> the model's text reply on stdout
+call_llm() {
+    local payload response http_code body
+    payload="$(build_payload "$1" "$2")"
+    case "$PROVIDER" in
+        anthropic)
+            response=$(printf '%s' "$payload" | curl -s -w "\n%{http_code}" https://api.anthropic.com/v1/messages \
+                -H "Content-Type: application/json" -H "x-api-key: $ANTHROPIC_API_KEY" \
+                -H "anthropic-version: 2023-06-01" --data-binary @-) ;;
+        openai)
+            response=$(printf '%s' "$payload" | curl -s -w "\n%{http_code}" https://api.openai.com/v1/chat/completions \
+                -H "Content-Type: application/json" -H "Authorization: Bearer $OPENAI_API_KEY" --data-binary @-) ;;
+        gemini)
+            response=$(printf '%s' "$payload" | curl -s -w "\n%{http_code}" \
+                "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent" \
+                -H "Content-Type: application/json" -H "x-goog-api-key: $GEMINI_API_KEY" --data-binary @-) ;;
+    esac
 
-    local response
-    response=$(curl -s -w "\n%{http_code}" \
-        https://api.anthropic.com/v1/messages \
-        -H "Content-Type: application/json" \
-        -H "x-api-key: $ANTHROPIC_API_KEY" \
-        -H "anthropic-version: 2023-06-01" \
-        -d "$payload")
-
-    local http_code
     http_code=$(echo "$response" | tail -1)
-    local body
     body=$(echo "$response" | sed '$d')
-
     if [ "$http_code" != "200" ]; then
         echo "API error (HTTP $http_code):" >&2
         echo "$body" | jq -r '.error.message // .' >&2
         return 1
     fi
 
-    echo "$body" | jq -r '.content[0].text'
+    case "$PROVIDER" in
+        anthropic) echo "$body" | jq -r '[.content[] | select(.type == "text") | .text] | join("")' ;;
+        openai)    echo "$body" | jq -r '.choices[0].message.content' ;;
+        gemini)    echo "$body" | jq -r '[.candidates[0].content.parts[] | .text // empty] | join("")' ;;
+    esac
 }
 
 # --- Main ---
@@ -241,7 +261,7 @@ main() {
     echo "=== a16z Transcript Editor ==="
     echo "Input:  $input"
     echo "Output: $output_file"
-    echo "Model:  $MODEL"
+    echo "Model:  $PROVIDER / $MODEL"
     echo ""
 
     # Step 1: Convert to text
@@ -286,7 +306,7 @@ $example_content"
     # Step 5: Edit
     echo "[2/3] Editing transcript..."
     local edited
-    edited="$(call_claude "$system_content" "Please edit the following raw podcast transcript according to your instructions. This is a $podcast podcast transcript.
+    edited="$(call_llm "$system_content" "Please edit the following raw podcast transcript according to your instructions. This is a $podcast podcast transcript.
 
 $raw_text")"
 
@@ -316,7 +336,7 @@ $raw_text
 $edited"
 
         local review
-        review="$(call_claude "$review_system" "$review_input")"
+        review="$(call_llm "$review_system" "$review_input")"
 
         echo ""
         echo "=== Review Results ==="

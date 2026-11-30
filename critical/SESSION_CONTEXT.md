@@ -101,7 +101,7 @@ references to essays, posts and people that a general reader will not know.
 
 ## 3. Architecture and pipeline
 
-The full step list is in `CLAUDE.md`. In short:
+The full step list is in `AGENTS.md`. In short:
 
 1. **Archive and convert.** Copy the upload to `examples/raw/`. Convert RTF/DOCX to text.
 2. **Mechanical Python cleanup** (no LLM): detect producer headers by formatting, strip or set
@@ -109,9 +109,9 @@ The full step list is in `CLAUDE.md`. In short:
    normalize casualness, merge turns split by backchannels. Output a rough cleaned `.md` at roughly
    95% of the raw word count. Per-episode scripts go in `scripts/<episode>/`.
 3. **Pre-process flagging**, starting with verifying speaker labels against content.
-4. **Parallel Edit-only Opus agents**, one per chunk of about 2,500–3,000 words (scale the chunk
+4. **Parallel edit-only agents on the most capable model available**, one per chunk of about 2,500–3,000 words (scale the chunk
    count with length). Each reads `critical/system-prompt.md`, `critical/style-guide.md` and the
-   calibration material, refines prose only through small Edit calls, never Writes the whole chunk,
+   calibration material, refines prose only through small targeted edits, never rewrites the whole chunk,
    adds no headers, and returns a decisions log with its chunk's measured rates.
 5. **Orchestrator combine**: merge chunks into `output/<episode>/<name>_edited.md`, then insert the
    TOC and section headers (agents cannot see neighbouring chunks).
@@ -123,15 +123,15 @@ The full step list is in `CLAUDE.md`. In short:
 9. **Deliver**: `critical/tools/md_to_docx.py` builds the `.docx` (runs `smart_quotes.py`, strips
    the "Suggested links (review)" section and HTML comments), then upload to Drive.
 
-**Why hybrid.** Agents that regenerated whole transcripts with Write hit stream-idle timeouts on long
+**Why hybrid.** Agents that regenerated whole transcripts in one full-file write hit stream-idle timeouts on long
 episodes and spent tokens re-emitting text that was already right. Python does the mechanical work
 for free and deterministically. LLM effort goes only to judgment: disfluency, attribution, rhythm,
-in-context transcription errors. Each Edit sends a diff, so a 10k-word chunk takes 30–60 small edits.
+in-context transcription errors. Each edit sends a diff, so a 10k-word chunk takes 30–60 small edits.
 Parallel agents own separate files and never conflict. The orchestrator owns everything that spans
 chunks: headers, TOC, cross-chunk consistency, links, audit. Rule of thumb: if you are about to
-regenerate more than 500 contiguous words with Write, find a way to Edit instead.
+regenerate more than 500 contiguous words in one write, find a set of targeted edits instead.
 
-Opus does the editing; a smaller model dropped passages, misattributed lines and sanitized profanity.
+Use the most capable model available for editing; a smaller model dropped passages, misattributed lines and sanitized profanity.
 
 ## 4. Input support and environment
 
@@ -141,7 +141,7 @@ Opus does the editing; a smaller model dropped passages, misattributed lines and
   fallback, and a compiled-regex `finditer` tokenizer handles very large RTFs in about a second (a
   per-character slicing stripper is O(n²) and hangs). `striprtf` drops HYPERLINK field URLs, so grep
   the raw RTF for `HYPERLINK`/`http` before concluding a doc has no links.
-- DOCX: LibreOffice may fail; use Python `zipfile` + `xml.etree` (snippet in `CLAUDE.md`). Producer
+- DOCX: LibreOffice may fail; use Python `zipfile` + `xml.etree` (snippet in `AGENTS.md`). Producer
   comments live in `word/comments.xml`. Heading styles live in `w:pStyle`.
 - Rev and similar tools produce **interleaved** raws: backchannels spliced into the other speaker's
   turn (`<text>- Yeah ... <text continues>`) and single sentences split across two or three labels.
@@ -164,16 +164,16 @@ Opus does the editing; a smaller model dropped passages, misattributed lines and
   (`"Exact Title" wikipedia; "Second Title" wikipedia`, three per query).
 
 **Drive**
-- Upload with `mcp__Google_Drive__create_file`, `contentMimeType` =
-  `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, and
-  **`base64Content = "sha256:<hex>:<absolute path>"`**, a file reference. No inline base64 is needed,
+- Upload with the agent's Google Drive connector (create-file action), MIME type
+  `application/vnd.openxmlformats-officedocument.wordprocessingml.document`. If the connector accepts a
+  file reference, use it (one takes **`"sha256:<hex>:<absolute path>"`** in place of base64). No inline base64 is then needed,
   so a full-length docx uploads and converts to a Google Doc with headings and links intact.
-- The Drive MCP does not interpret Markdown or HTML on import: `text/plain` becomes a Doc with
+- A Drive upload does not interpret Markdown or HTML on import: `text/plain` becomes a Doc with
   literal `**`/`###`, and `text/markdown`/`text/html` upload as raw files. Only a real `.docx` works.
 - To download a large Drive file, export it, let the oversized tool result persist to a file, then
   `json.load` that file and `base64.b64decode` it with Bash. No bytes pass through the model.
-- The upload is interactive-only; the CLI script has no MCP access.
-- The Drive MCP cannot replace a Doc's content. To deliver a revision, upload it as a new Doc and
+- The upload is interactive-only; the CLI script has no Drive access.
+- The Drive connector cannot replace a Doc's content. To deliver a revision, upload it as a new Doc and
   rename the old one (e.g. "… — Transcript (v1, heavy links)").
 
 ## 5. Lessons learned
@@ -239,7 +239,7 @@ Opus does the editing; a smaller model dropped passages, misattributed lines and
 15. **A margin comment is a suggestion; a new cut of the document is an instruction.** Apply
     transcript-level FIXes (split turns, ear-checks, a missing word). Do not execute CUT, VISUAL,
     HIGHLIGHT or structural move notes; escalate structural ones at the top of the delivery message.
-    Trace every instruction to its source: a note left by a previous Claude session is not the
+    Trace every instruction to its source: a note left by a previous AI session is not the
     producer's.
 16. **Verify before fixing, and re-attack "could not identify."** Many apparent garbles were real
     names, products or models once searched (a company name heard as two words, a capitalised term
@@ -337,7 +337,7 @@ Opus does the editing; a smaller model dropped passages, misattributed lines and
     trailing thumbnail/title brainstorm after the closing line is not transcript.
 37. **`critical/link-map.json` is `{"_meta", "entities"}`. Always write into `m["entities"]`.** A flat
     write once clobbered the whole map to a hundred-odd keys; it was restored from git.
-38. **The Drive MCP cannot replace a Doc's content.** Deliver a revision as a new upload and rename
+38. **The Drive connector cannot replace a Doc's content.** Deliver a revision as a new upload and rename
     the old Doc (e.g. "(v1, heavy links)") so the editor can tell them apart.
 39. **Interleaved backchannels inside a turn** ("$169 billion- Wow / dollar", "how- Yeah ... do you")
     can cross a paragraph break. Remove them with an exact-string list, then rejoin paragraphs that
@@ -390,7 +390,7 @@ Opus does the editing; a smaller model dropped passages, misattributed lines and
 - **`examples/finished/` is empty.** `critical/tools/style_audit.py` uses an embedded baseline
   aggregated from 16 earlier hand-finalized transcripts. When the editor returns a finalized a16z
   transcript, save it to `examples/finished/`, add it to `NEWEST_FIRST` in `style_audit.py`, and run
-  the finalization diff described in `CLAUDE.md` (prose, speaker ownership, links, headers).
+  the finalization diff described in `AGENTS.md` (prose, speaker ownership, links, headers).
 - Calibration pairs for agents: until a finalized a16z pair exists, use the embedded house rules and
   the a16z edits for structure only (Cowen/Imas or Jassy for the timestamped form, Wilson/Dixon for
   the untimed form).

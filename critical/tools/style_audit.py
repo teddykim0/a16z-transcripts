@@ -78,7 +78,7 @@ def prose_of_md(md: str) -> str:
     body = body.split("## Suggested links")[0]
     # HTML comments are annotations, not prose: decisions/link logs, figure and
     # timestamp markers, and any producer comments carried over from the source.
-    # Leaving them in skews every rate (they are Claude-written, not the speakers').
+    # Leaving them in skews every rate (they are AI-written, not the speakers').
     body = re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL)
     body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body)     # unwrap links
     body = re.sub(r"(?m)^#{1,6} .*$", "", body)

@@ -373,30 +373,30 @@ Before editing, do a normalization pass on the raw transcript:
 
 ## Model Strategy
 
-When editing with Claude Code agents:
+When editing with an AI coding agent:
 
-- **ALWAYS parallelize the refinement across subagents. A single-threaded pass measurably under-edits.** When a cut was refined by hand in the main context instead, it applied the high-frequency edits at roughly a third of the rate: sentence-initial conjunctions removed 23% (parallel agents: 32–33%), tic "right?" 0% (28%), filler "I mean" 0% (49–55%). The output *looked* fine and retention was normal. The shortfall was invisible until measured against a prior agent-run cut, and it needed a 29-edit top-up. If you ever fall back to a hand pass, treat it as provisional: measure it against a prior agent-run transcript and top up before delivering.
-- **Opus** handles both editing and review. Its editorial judgment is essential for preserving personality, getting attributions right and knowing what to keep.
-- **Split the mechanically cleaned transcript into 4–5 chunks** (~2,500–3,000 words each) and run Opus agents in parallel. Too many small chunks create seams; too few time out. **For longer episodes, add chunks rather than growing them**, keeping each at ~2,500–3,200 words (8–9 chunks for 2h45m+). Split only where the preceding turn ends in sentence-final punctuation.
+- **ALWAYS parallelize the refinement across sub-agents (or separate sessions, one per chunk, if the tool has no sub-agents). A single-threaded pass measurably under-edits.** When a cut was refined by hand in the main context instead, it applied the high-frequency edits at roughly a third of the rate: sentence-initial conjunctions removed 23% (parallel agents: 32–33%), tic "right?" 0% (28%), filler "I mean" 0% (49–55%). The output *looked* fine and retention was normal. The shortfall was invisible until measured against a prior agent-run cut, and it needed a 29-edit top-up. If you ever fall back to a hand pass, treat it as provisional: measure it against a prior agent-run transcript and top up before delivering.
+- **Use the most capable model available** for both editing and review. Strong editorial judgment is essential for preserving personality, getting attributions right and knowing what to keep.
+- **Split the mechanically cleaned transcript into 4–5 chunks** (~2,500–3,000 words each) and run the agents in parallel. Too many small chunks create seams; too few time out. **For longer episodes, add chunks rather than growing them**, keeping each at ~2,500–3,200 words (8–9 chunks for 2h45m+). Split only where the preceding turn ends in sentence-final punctuation.
 - **Brief hygiene.** Put the episode's measured per-1,000 rates (conjunctions, "I think", em-dash, ellipsis, colon) and the targets in the brief as numbers, so agents report their chunk's rate and decline to manufacture changes when already on target. Derive any per-chunk topic summary from the chunk file itself, not from an outline. Trace every instruction to its source: never pass on a margin note from a prior session as if it were the editor's or the producer's.
 - Always run a review pass after editing, and check every decisions log for anything flagged as uncertain before combining.
 
 ## Pipeline: Don't Regenerate, Edit
 
-**Editing agents must use the Edit tool only. Never Write a whole chunk from scratch.** Regenerating prose with an LLM:
+**Editing agents make targeted edits only (find-and-replace or patch). Never rewrite a whole chunk from scratch.** Regenerating prose with an LLM:
 
 - Is expensive (output tokens scale with word count)
-- Times out on long episodes (a single Write hits stream limits at ~6–10k words)
+- Times out on long episodes (a single full-file write hits stream limits at ~6–10k words)
 - Risks dropping content the model didn't deem important
 - Loses the speaker's exact phrasing, even where it didn't need changing
 
 The pipeline:
 
 1. **Python mechanical cleanup** (no LLM tokens): strip timestamps, normalize speaker labels, apply known transcription fixes via regex, normalize casualness, merge consecutive same-speaker turns split by short backchannels, drop standalone backchannel-only turns. Result: a cleaned `.md` at ~95% of the raw word count.
-2. **LLM Edit-only refinement** (parallel Opus agents on chunk files): each agent applies ~30–60 small Edit calls to smooth disfluencies, fix in-context transcription errors, resolve attribution and break long turns into paragraphs. Each Edit sends only a diff.
+2. **LLM refinement, targeted edits only** (parallel agents on chunk files): each agent applies ~30–60 small edits to smooth disfluencies, fix in-context transcription errors, resolve attribution and break long turns into paragraphs. Each edit sends only a diff.
 3. **The orchestrator combines** the refined chunks and inserts the TOC and section headers (agents can't see neighboring chunks, so they can't pick consistent boundaries).
 
-**Quick rule:** if you're about to regenerate more than 500 contiguous words with Write, stop. Find the smallest set of Edits that achieves the same change.
+**Quick rule:** if you're about to regenerate more than 500 contiguous words in one write, stop. Find the smallest set of edits that achieves the same change.
 
 **A producer re-cut is re-edited, not ported.** Re-run the pipeline (extract, clean, dispatch agents) on the new cut. A port of the earlier edit onto a re-cut was once rejected outright: it shipped a hybrid of old and new sentences and had silently substituted one sentence for its neighbour. Port only when agents cannot be run at all; then normalize everything the edit changes (number words, for example) before matching, and run an adjacent-duplicate scan and a repeated-sentence count on the output. Carry verified links forward. Re-apply transcriber-split-turn fixes and merge consecutive same-speaker turns that the producer's trim creates, every time.
 

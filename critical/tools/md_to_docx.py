@@ -4,7 +4,7 @@
 Why: pasting Markdown into Google Docs leaves literal `**name**` / `### header`.
 Uploading a .docx with real bold runs, Heading 3 styles, and clickable hyperlinks
 to Drive lets the editor open it in Google Docs with formatting intact (the Drive
-MCP create_file tool does not interpret Markdown or HTML on import — only this
+Drive create-file upload does not interpret Markdown or HTML on import — only this
 .docx path preserves formatting reliably).
 
 Handled:

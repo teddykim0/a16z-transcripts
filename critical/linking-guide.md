@@ -42,7 +42,7 @@ and say so in the delivery message.
 ## Where this runs in the pipeline
 
 After chunks are combined and the TOC and section headers are inserted, before the `.docx`
-delivery. **Edit tool only**: never rewrite the file. Inline Markdown links become real hyperlinks when
+delivery. **Targeted edits only**: never rewrite the file. Inline Markdown links become real hyperlinks when
 `critical/tools/md_to_docx.py` converts the file for delivery.
 
 Insert links **after** every spelling arbitration and **before** `critical/tools/smart_quotes.py` curls
@@ -147,7 +147,7 @@ The a16z default is always a primary source. Wikipedia appears only in the excep
 | **Referenced real-world event** (funding, policy, hire, lawsuit, acquisition, launch) | A **news article** about that event, at the first mention | a $3B raise → techcrunch; an acquisition → theverge/cnbc; a state AI bill → natlawreview; export controls → axios/csis | |
 | **Company announcement / milestone** | The company's **own announcement** (newsroom, blog post), else news | a program launch → the company's press post | |
 | **Shareholder letter / memo / filing** | The letter or filing itself | an annual shareholder letter → the company's IR PDF; an S-1 → sec.gov | |
-| **Product / feature / service** | Official product page | Claude Code → claude.com/product/claude-code; Trainium → aws.amazon.com/ai/machine-learning/trainium | |
+| **Product / feature / service** | Official product page | Trainium → aws.amazon.com/ai/machine-learning/trainium | |
 | **Named essay / thesis / idea with an author** | The **primary source** on the author's own site | "The Bitter Lesson" → incompleteideas.net; an a16z essay → a16z.com/... | |
 | **Book** | **Amazon short link** (`link.amazon/…`; `amzn.to` on earlier finals), title italicized | `[*Guns, Germs, and Steel*](https://link.amazon/...)` | |
 | **Fund / firm / startup** | The **fund page or homepage** | a fund → its fund page; a startup → its homepage | Wikipedia only if the editor asks |
